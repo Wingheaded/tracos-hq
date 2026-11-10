@@ -5,7 +5,7 @@ import path from "node:path";
 import OpenAI from "openai";
 import { proposeCrmWrite } from "@/lib/approvals";
 import { isApprovalType } from "@/lib/approval";
-import { SPECIALISTS, type Channel, type SpecialistName, type UserName } from "@/lib/constants";
+import { GESTOR, isGestor, SPECIALISTS, type Channel, type SpecialistName, type UserName } from "@/lib/constants";
 import { lisbonDateLine, settleActivityDueDate } from "@/lib/dates";
 import { prefersEnglish, REPLY_LANGUAGE_RULE } from "@/lib/locale";
 import { isInvalidKeyError, llmClient } from "@/lib/llm";
@@ -169,7 +169,7 @@ async function channelTranscript(channel: Channel, threadId?: number): Promise<O
   for (const message of await recentMessages(channel, 12, threadId)) {
     const text = message.content.trim();
     if (!text) continue;
-    if (message.author_type === "agent" && message.author === "Orchestrator") {
+    if (message.author_type === "agent" && isGestor(message.author)) {
       transcript.push({ role: "assistant", content: text });
       continue;
     }
@@ -477,7 +477,7 @@ export async function answerOrchestrator(input: {
     try {
       let usedTool = false;
       for (let round = 0; round < MAX_ROUNDS; round++) {
-        if (Date.now() > deadline) throw new Error("O Orchestrator demorou demasiado. Tenta outra vez.");
+        if (Date.now() > deadline) throw new Error("O Gestor demorou demasiado. Tenta outra vez.");
         if (usedTool) input.onStatus?.("A juntar as respostas…");
         const completion = await client.chat.completions.create(
           {
@@ -489,7 +489,7 @@ export async function answerOrchestrator(input: {
           { signal: AbortSignal.timeout(90_000) },
         );
         const message = completion.choices[0]?.message;
-        if (!message) throw new Error("The Orchestrator returned nothing.");
+        if (!message) throw new Error("The Gestor returned nothing.");
 
         const calls = message.tool_calls ?? [];
         if (calls.length > 0) {
@@ -539,7 +539,7 @@ export async function answerOrchestrator(input: {
         break;
       }
     } catch (error) {
-      if (isTimeout(error)) throw new Error("O Orchestrator demorou demasiado. Tenta outra vez.");
+      if (isTimeout(error)) throw new Error("O Gestor demorou demasiado. Tenta outra vez.");
       if (answer.length > 0 || !isInvalidKeyError(error)) throw error;
       answer = fallback;
     }
@@ -559,9 +559,39 @@ export async function answerOrchestrator(input: {
 
   return await insertAgentMessage({
     channel: input.channel,
-    author: "Orchestrator",
+    author: GESTOR,
     content: answer.trim(),
     threadId: input.threadId,
     meta: Object.keys(metaObj).length > 0 ? metaObj : null,
   });
+}
+
+/*
+  Porta única para o Pipedrive.
+
+  Só este ficheiro (o Gestor) e lib/approvals.ts (a fila de aprovações do
+  Gestor) podem importar lib/pipedrive.ts. O ESLint recusa qualquer outro
+  import (eslint.config.mjs) e a regra está escrita no AGENTS.md.
+
+  Os outros agentes e os ecrãs não falam com o Pipedrive: entregam ao Gestor
+  o que querem ver lá, pelas duas funções abaixo. Um agente novo (por exemplo
+  o de email) faz o mesmo.
+*/
+
+/** Entrega ao Gestor uma nota, atividade ou lead. Fica na fila à espera de aprovação humana. */
+export async function gestorProposeCrmWrite(...args: Parameters<typeof proposeCrmWrite>) {
+  return proposeCrmWrite(...args);
+}
+
+/** Pede ao Gestor as organizações do Pipedrive com este nome. Só leitura. */
+export async function gestorSearchOrganizations(query: string): Promise<{ id: number; name: string }[]> {
+  const hits = await crmSearch(query);
+  const seen = new Set<number>();
+  const organizations: { id: number; name: string }[] = [];
+  for (const hit of hits) {
+    if (hit.organizationId === null || !hit.organizationName || seen.has(hit.organizationId)) continue;
+    seen.add(hit.organizationId);
+    organizations.push({ id: hit.organizationId, name: hit.organizationName });
+  }
+  return organizations;
 }

@@ -12,6 +12,12 @@ This block is written and re-added by `next dev` — verify at `node_modules/nex
 
 Never change the Pipedrive account structure (fields, pipelines, stages, users) and never delete Pipedrive records without asking José first in the chat. Records may only be created through the app's approval flow. This applies to the test account now and to the real Traços Pipedrive later.
 
+## Only the Gestor touches Pipedrive
+
+The agent called **Gestor** (code in `lib/orchestrator.ts`; it was named Orchestrator until 2026-11-10) is the only one that reads or writes Pipedrive. `lib/pipedrive.ts` may be imported only by `lib/orchestrator.ts` and by `lib/approvals.ts` (the Gestor's approval queue). ESLint enforces it (`eslint.config.mjs`): run `npx eslint app components lib` before you finish.
+
+Any other agent or screen hands its request to the Gestor with `gestorProposeCrmWrite` or `gestorSearchOrganizations` from `lib/orchestrator.ts`. A new agent (email, for example) does the same. Do not give another agent CRM tools and do not add a route that calls Pipedrive directly.
+
 ## Secrets
 
 Never print, commit or paste the values in `.env.local`. Use `.env.example` for variable names.

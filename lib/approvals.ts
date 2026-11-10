@@ -13,8 +13,6 @@ import {
   createCrmNote,
   createCrmOrganization,
   createCrmPerson,
-  crmGetClient,
-  crmSearch,
   findCrmDuplicate,
   pipedriveWritesEnabled,
   websiteHost,
@@ -38,7 +36,6 @@ export type ProposeCrmResult =
   | { status: "pending"; approval: ApprovalRecord }
   | { status: "duplicate"; message: string; match: CrmMatch; noteOffer: NoteOffer; messageId: number };
 
-const TEST_SUBJECT = "Visit Casa Maré on Thursday";
 
 function positiveId(value: unknown, label: string): number | undefined {
   if (value === undefined || value === null || value === "") return undefined;
@@ -543,35 +540,5 @@ export async function decideApproval(
   return withClaim(id, taken, decision, decidedBy);
 }
 
-function upcomingThursday(from = new Date()): string {
-  const date = new Date(from.getFullYear(), from.getMonth(), from.getDate());
-  const daysUntilThursday = (4 - date.getDay() + 7) % 7;
-  date.setDate(date.getDate() + daysUntilThursday);
-  const month = String(date.getMonth() + 1).padStart(2, "0");
-  const day = String(date.getDate()).padStart(2, "0");
-  return `${date.getFullYear()}-${month}-${day}`;
-}
-
-export async function proposeCasaMareVisit(createdBy?: string): Promise<ApprovalRecord> {
-  const matches = await crmSearch("Casa Maré");
-  const organization = matches.find((match) => match.type === "organization" && /casa maré/i.test(match.name));
-  if (!organization) throw new Error("A Casa Maré não foi encontrada no Pipedrive.");
-  const client = await crmGetClient(organization.id);
-  const deal = client.deals.find((item) => item.status === "open") ?? client.deals[0];
-  if (!deal) throw new Error("A Casa Maré não tem um negócio.");
-
-  const result = await proposeCrmWrite(
-    "activity",
-    {
-      subject: TEST_SUBJECT,
-      type: "meeting",
-      due_date: upcomingThursday(),
-      org_id: organization.id,
-      deal_id: deal.id,
-    },
-    `Atividade de teste para ${deal.title}.`,
-    createdBy,
-  );
-  if (result.status !== "pending") throw new Error("Não foi possível criar a aprovação de teste.");
-  return result.approval;
-}
+// O interruptor das escritas lê-se por aqui, para as rotas não importarem lib/pipedrive.ts.
+export { pipedriveWritesEnabled };

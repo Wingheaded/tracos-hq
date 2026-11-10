@@ -48,7 +48,7 @@ function detail(approval: ApprovalRecord) {
   return parts.join(" · ");
 }
 
-export function ApprovalsScreen({ allowTestApproval = false }: { allowTestApproval?: boolean }) {
+export function ApprovalsScreen() {
   const actor = useCurrentUser();
   const [approvals, setApprovals] = useState<ApprovalRecord[] | null>(null);
   const [writesOn, setWritesOn] = useState<boolean | null>(null);
@@ -74,25 +74,6 @@ export function ApprovalsScreen({ allowTestApproval = false }: { allowTestApprov
       });
     return () => controller.abort();
   }, []);
-
-  async function createTest() {
-    setBusy("test");
-    setError(null);
-    try {
-      const response = await fetch("/api/approvals/test", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ createdBy: actor }),
-      });
-      const data = (await response.json()) as { approval?: ApprovalRecord; error?: string };
-      if (!response.ok || !data.approval) throw new Error(data.error ?? "Não foi possível criar a aprovação de teste.");
-      setApprovals((current) => [data.approval!, ...(current ?? [])]);
-    } catch (cause: unknown) {
-      setError(cause instanceof Error ? cause.message : "Não foi possível criar a aprovação de teste.");
-    } finally {
-      setBusy(null);
-    }
-  }
 
   async function addLead(event: FormEvent) {
     event.preventDefault();
@@ -257,16 +238,6 @@ export function ApprovalsScreen({ allowTestApproval = false }: { allowTestApprov
           <>
             <div className="mt-4 flex flex-wrap items-center justify-between gap-3">
               <p className="text-sm text-muted">Notas, atividades e leads do CRM pendentes. Nada é escrito no Pipedrive até aprovares.</p>
-              {allowTestApproval ? (
-                <button
-                  type="button"
-                  onClick={() => void createTest()}
-                  disabled={busy !== null}
-                  className="ti-btn ti-btn--ghost disabled:opacity-50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-graphite"
-                >
-                  {busy === "test" ? "A criar…" : "Criar aprovação de teste"}
-                </button>
-              ) : null}
             </div>
             {writesOn === false ? (
               <p className="mt-3 max-w-2xl text-sm leading-6 text-graphite">
@@ -345,9 +316,7 @@ export function ApprovalsScreen({ allowTestApproval = false }: { allowTestApprov
               <p className="mt-8 text-sm text-muted">A carregar aprovações…</p>
             ) : pending.length === 0 && decided.length === 0 ? (
               <p className="mt-8 max-w-md text-sm leading-6 text-muted">
-                {allowTestApproval
-                  ? "Ainda não há aprovações. Cria uma atividade de teste para o negócio da Casa Maré."
-                  : "Ainda não há aprovações."}
+                Ainda não há aprovações.
               </p>
             ) : (
               <div className="mt-6 space-y-8">

@@ -1,6 +1,6 @@
 import fs from "node:fs";
 import path from "node:path";
-import { SPECIALISTS, type SpecialistName } from "@/lib/constants";
+import { isGestor, SPECIALISTS, type SpecialistName } from "@/lib/constants";
 import type { Channel } from "@/lib/constants";
 import { prefersEnglish, REPLY_LANGUAGE_RULE } from "@/lib/locale";
 import { isInvalidKeyError, llmClient } from "@/lib/llm";
@@ -117,7 +117,7 @@ async function specialistTranscript(channel: Channel, agent: SpecialistName, fal
       transcript.push({ role: "assistant", content: text });
       continue;
     }
-    if (message.author_type === "human" || message.author === "Orchestrator") {
+    if (message.author_type === "human" || isGestor(message.author)) {
       transcript.push({ role: "user", content: `${message.author}: ${text}` });
     }
   }

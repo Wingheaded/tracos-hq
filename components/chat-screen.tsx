@@ -6,7 +6,7 @@ import { LeadTable } from "@/components/lead-table";
 import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useMemo, useRef, useState, type FormEvent } from "react";
-import { AGENTS, CHANNELS, type Channel } from "@/lib/constants";
+import { AGENTS, CHANNELS, GESTOR, type Channel } from "@/lib/constants";
 import {
   consultedNames,
   leadTable,
@@ -390,10 +390,10 @@ export function ChatScreen() {
       const specialists =
         namedSpecialists.length > 0
           ? namedSpecialists
-          : follow && follow !== "Orchestrator" && follow !== "Leads"
+          : follow && follow !== GESTOR && follow !== "Leads"
             ? [follow]
             : [];
-      const wantsOrchestrator = namedOrchestrator || follow === "Orchestrator";
+      const wantsOrchestrator = namedOrchestrator || follow === GESTOR;
       const wantsLeads = target === "leads" && (namedLeads || follow === "Leads");
       if (specialists.length === 0 && !wantsOrchestrator && !wantsLeads) return;
 
@@ -479,10 +479,10 @@ export function ChatScreen() {
       }
       if (wantsOrchestrator) {
         await streamReply(
-          "Orchestrator",
+          GESTOR,
           "/api/orchestrator",
           { channel: target, author, content, continued: !namedOrchestrator },
-          "O Orchestrator não conseguiu responder.",
+          "O Gestor não conseguiu responder.",
           namedOrchestrator ? null : "A continuar a conversa…",
         );
       }
@@ -582,7 +582,7 @@ export function ChatScreen() {
     );
   }
 
-  const mentionHint = channel === "leads" ? "Menciona @Leads." : "Menciona @Orchestrator ou um especialista.";
+  const mentionHint = channel === "leads" ? "Menciona @Leads." : "Menciona @Gestor ou um especialista.";
 
   return (
     <div className="flex h-dvh flex-col bg-paper text-ink md:flex-row">
@@ -681,8 +681,8 @@ export function ChatScreen() {
               {channel === "leads"
                 ? "Ainda não há mensagens em #leads. Menciona @Leads, por exemplo: encontra hotéis no Algarve que renovaram recentemente."
                 : room
-                  ? `Esta sala é só sobre ${room.name}. Escreve aqui o que se passa com o cliente, ou menciona @Orchestrator para ver o histórico e pedir uma proposta.`
-                  : `Ainda não há mensagens em ${label}. Menciona @Orchestrator ou um especialista: @Daniel, @Tomás, @Maya, @André, @Inês.`}
+                  ? `Esta sala é só sobre ${room.name}. Escreve aqui o que se passa com o cliente, ou menciona @Gestor para ver o histórico e pedir uma proposta.`
+                  : `Ainda não há mensagens em ${label}. Menciona @Gestor ou um especialista: @Daniel, @Tomás, @Maya, @André, @Inês.`}
             </p>
           ) : (
             <ol>

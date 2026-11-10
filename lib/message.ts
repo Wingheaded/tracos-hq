@@ -1,4 +1,4 @@
-import { isSpecialistName, SPECIALISTS, type Channel, type SpecialistName } from "@/lib/constants";
+import { GESTOR, isGestor, isSpecialistName, SPECIALISTS, type Channel, type SpecialistName } from "@/lib/constants";
 import { limitLeadSegments } from "@/lib/lead-parse";
 
 export type AuthorType = "human" | "agent";
@@ -22,7 +22,7 @@ export type SpecialistStreamEvent =
   | { type: "message"; message: Message }
   | { type: "error"; error: string };
 
-const ORCHESTRATOR_MENTION = /(?:^|[^\p{L}\p{N}_])@Orchestrator(?![\p{L}\p{N}_])/iu;
+const ORCHESTRATOR_MENTION = /(?:^|[^\p{L}\p{N}_])@(?:Gestor|Orchestrator)(?![\p{L}\p{N}_])/iu;
 const LEADS_MENTION = /(?:^|[^\p{L}\p{N}_])@Leads(?![\p{L}\p{N}_])/iu;
 
 export function mentionsOrchestrator(content: string): boolean {
@@ -33,7 +33,7 @@ export function mentionsLeads(content: string): boolean {
   return LEADS_MENTION.test(content);
 }
 
-export type ContinuableAgent = "Orchestrator" | "Leads" | SpecialistName;
+export type ContinuableAgent = typeof GESTOR | "Leads" | SpecialistName;
 
 const FOLLOW_UP_MS = 2 * 60 * 60 * 1000;
 
@@ -42,7 +42,7 @@ export function continuationAgent(messages: Message[], channel: Channel): Contin
   for (let index = messages.length - 1; index >= 0; index -= 1) {
     const message = messages[index];
     if (message.author_type !== "agent") continue;
-    if (message.author === "Orchestrator" || message.author === "Leads" || isSpecialistName(message.author)) {
+    if (isGestor(message.author) || message.author === "Leads" || isSpecialistName(message.author)) {
       agentIndex = index;
       break;
     }
@@ -65,7 +65,7 @@ export function continuationAgent(messages: Message[], channel: Channel): Contin
   }
   if (humansSince === 0 || humansSince > 6) return null;
 
-  return agent.author as ContinuableAgent;
+  return isGestor(agent.author) ? GESTOR : (agent.author as ContinuableAgent);
 }
 
 export function mentionedSpecialists(content: string): SpecialistName[] {

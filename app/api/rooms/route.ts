@@ -1,21 +1,14 @@
 import { currentActor, enterFirst } from "@/lib/actor";
-import { crmSearch } from "@/lib/pipedrive";
+import { gestorSearchOrganizations } from "@/lib/orchestrator";
 import { createRoom, listRooms } from "@/lib/rooms";
 
 // GET /api/rooms            -> salas de cliente existentes
-// GET /api/rooms?search=xx  -> organizações do Pipedrive com esse nome (só leitura)
+// GET /api/rooms?search=xx  -> organizações do Pipedrive com esse nome (só leitura, pedidas ao Gestor)
 export async function GET(request: Request) {
   const search = new URL(request.url).searchParams.get("search");
   if (search !== null) {
     try {
-      const hits = await crmSearch(search);
-      const seen = new Set<number>();
-      const organizations: { id: number; name: string }[] = [];
-      for (const hit of hits) {
-        if (hit.organizationId === null || !hit.organizationName || seen.has(hit.organizationId)) continue;
-        seen.add(hit.organizationId);
-        organizations.push({ id: hit.organizationId, name: hit.organizationName });
-      }
+      const organizations = await gestorSearchOrganizations(search);
       return Response.json({ organizations: organizations.slice(0, 8) }, { headers: { "Cache-Control": "no-store" } });
     } catch {
       // Sem Pipedrive a sala cria-se na mesma, só com o nome.

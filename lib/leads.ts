@@ -9,7 +9,7 @@ import { attachSearchMessage, readStoredLead, saveSearch, setLeadStatus } from "
 import { REPLY_LANGUAGE_RULE } from "@/lib/locale";
 import { leadTable, type Message } from "@/lib/message";
 import { insertAgentMessage, readMessage, recentMessages } from "@/lib/messages";
-import { proposeCrmWrite } from "@/lib/approvals";
+import { gestorProposeCrmWrite } from "@/lib/orchestrator";
 import { llmConfig } from "@/lib/llm";
 import { isTimeout } from "@/lib/timeout";
 
@@ -181,7 +181,8 @@ export async function proposeSelectedLeads(input: {
       break;
     }
     try {
-      const result = await proposeCrmWrite(
+      // O Leads não fala com o Pipedrive: entrega a lead ao Gestor.
+      const result = await gestorProposeCrmWrite(
         "lead",
         {
           company: stored.company,

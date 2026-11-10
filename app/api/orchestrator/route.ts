@@ -30,7 +30,7 @@ export async function POST(request: Request) {
   if (!isChannel(channel)) return Response.json({ error: "Canal desconhecido." }, { status: 400 });
   if (!content) return Response.json({ error: "Escreve uma mensagem antes de enviar." }, { status: 400 });
   if (!continued && !mentionsOrchestrator(content)) {
-    return Response.json({ error: "O Orchestrator não foi mencionado." }, { status: 400 });
+    return Response.json({ error: "O Gestor não foi mencionado." }, { status: 400 });
   }
 
   const encoder = new TextEncoder();
@@ -65,7 +65,7 @@ export async function POST(request: Request) {
             wake = null;
           },
           (error: unknown) => {
-            const detail = error instanceof Error ? error.message : "O Orchestrator não conseguiu responder.";
+            const detail = error instanceof Error ? error.message : "O Gestor não conseguiu responder.";
             const safe = /api key|bearer|authorization|token/i.test(detail)
               ? "O pedido ao modelo falhou."
               : detail.slice(0, 300);

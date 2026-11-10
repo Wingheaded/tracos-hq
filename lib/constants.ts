@@ -22,8 +22,18 @@ export const USERS = ["Paulo", "Nelson", "João", "Joana", "Célia", "José"] as
 
 export type UserName = (typeof USERS)[number];
 
+// O agente que coordena os outros e o único que fala com o Pipedrive.
+// Chamava-se "Orchestrator" até 10/11/2026: o nome antigo continua a ser aceite
+// nas menções e nas mensagens já guardadas.
+export const GESTOR = "Gestor";
+const GESTOR_OLD_NAME = "Orchestrator";
+
+export function isGestor(author: string): boolean {
+  return author === GESTOR || author === GESTOR_OLD_NAME;
+}
+
 export const AGENTS = [
-  { name: "Orchestrator", detail: "Gestor" },
+  { name: GESTOR, detail: "Pipedrive e equipa" },
   { name: "Daniel", detail: "Iluminação" },
   { name: "Tomás", detail: "Acústica" },
   { name: "Maya", detail: "Exterior" },

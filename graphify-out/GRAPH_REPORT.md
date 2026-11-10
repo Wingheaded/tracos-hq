@@ -5,12 +5,12 @@
 - Verdict: corpus is large enough that graph structure adds value.
 
 ## Summary
-- 644 nodes · 1367 edges · 43 communities (33 shown, 10 thin omitted)
-- Extraction: 97% EXTRACTED · 3% INFERRED · 0% AMBIGUOUS · INFERRED: 37 edges (avg confidence: 0.94)
+- 638 nodes · 1352 edges · 39 communities (29 shown, 10 thin omitted)
+- Extraction: 97% EXTRACTED · 3% INFERRED · 0% AMBIGUOUS · INFERRED: 36 edges (avg confidence: 0.93)
 - Token cost: 0 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `eb507688`
+- Built from commit: `17e38ee3`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
@@ -36,17 +36,13 @@
 - [[_COMMUNITY_Community 18|Community 18]]
 - [[_COMMUNITY_Community 20|Community 20]]
 - [[_COMMUNITY_Community 21|Community 21]]
-- [[_COMMUNITY_Community 22|Community 22]]
-- [[_COMMUNITY_Community 23|Community 23]]
 - [[_COMMUNITY_Community 24|Community 24]]
 - [[_COMMUNITY_Community 25|Community 25]]
 - [[_COMMUNITY_Community 26|Community 26]]
-- [[_COMMUNITY_Community 27|Community 27]]
 - [[_COMMUNITY_Community 28|Community 28]]
 - [[_COMMUNITY_Community 29|Community 29]]
 - [[_COMMUNITY_Community 30|Community 30]]
 - [[_COMMUNITY_Community 31|Community 31]]
-- [[_COMMUNITY_Community 32|Community 32]]
 - [[_COMMUNITY_Community 33|Community 33]]
 - [[_COMMUNITY_Community 34|Community 34]]
 - [[_COMMUNITY_Community 35|Community 35]]
@@ -61,8 +57,8 @@
 ## God Nodes (most connected - your core abstractions)
 1. `db()` - 43 edges
 2. `currentActor()` - 22 edges
-3. `proposeCrmWrite()` - 20 edges
-4. `enterFirst()` - 19 edges
+3. `enterFirst()` - 19 edges
+4. `proposeCrmWrite()` - 19 edges
 5. `createInPipedrive()` - 17 edges
 6. `compilerOptions` - 16 edges
 7. `ChatScreen()` - 15 edges
@@ -71,16 +67,16 @@
 10. `isChannel()` - 14 edges
 
 ## Surprising Connections (you probably didn't know these)
-- `Rationale: Server-Side CRM Duplicate Prevention (Normalize company name, email, and domain before proposing leads to Pipedrive)` --rationale_for--> `proposeSelectedLeads()`  [INFERRED]
-  README.md → lib/leads.ts
-- `Rationale: Server-Side CRM Duplicate Prevention (Normalize company name, email, and domain before proposing leads to Pipedrive)` --rationale_for--> `findCrmDuplicate()`  [EXTRACTED]
-  README.md → lib/pipedrive.ts
 - `ApprovalsScreen()` --calls--> `POST()`  [INFERRED]
   components/approvals-screen.tsx → app/api/approvals/[id]/route.ts
 - `ApprovalsScreen()` --calls--> `GET()`  [INFERRED]
   components/approvals-screen.tsx → app/api/approvals/route.ts
 - `ApprovalsScreen()` --calls--> `POST()`  [INFERRED]
   components/approvals-screen.tsx → app/api/approvals/route.ts
+- `ChatScreen()` --calls--> `POST()`  [INFERRED]
+  components/chat-screen.tsx → app/api/approvals/route.ts
+- `ApprovalsScreen()` --calls--> `POST()`  [INFERRED]
+  components/approvals-screen.tsx → app/api/approvals/test/route.ts
 
 ## Import Cycles
 - None detected.
@@ -102,35 +98,35 @@
 - **Human-Gated Pipedrive CRM Approval Flow** — components_chat_screen_chatscreen, components_lead_table_leadtable, id_quote_detail_quotedetail, components_approvals_screen_approvalsscreen, propose_route_post, approvals_route_get, approvals_route_post, id_route_post, lib_approvals_proposecrmwrite, lib_approvals_decideapproval [EXTRACTED 1.00]
 - **Commercial Quote & Price Table Flow** — components_catalog_quotes_admin_catalogquotesadmin, id_page_quotedetailpage, id_quote_detail_quotedetail, quotes_route_get, quotes_route_post, id_route_get, id_route_patch, lib_quotes_listquotes, lib_quotes_addpriceitem, lib_quotes_getquotebyid, lib_quotes_updatequoteheader [EXTRACTED 1.00]
 
-## Communities (43 total, 10 thin omitted)
+## Communities (39 total, 10 thin omitted)
 
 ### Community 0 - "Community 0"
-Cohesion: 0.11
-Nodes (42): GET(), POST(), APPROVAL_TYPES, ApprovalRecord, ApprovalStatus, ApprovalType, CrmMatch, CrmMatchKind (+34 more)
+Cohesion: 0.06
+Nodes (76): GET(), POST(), APPROVAL_TYPES, ApprovalRecord, ApprovalStatus, ApprovalType, CrmMatch, CrmMatchKind (+68 more)
 
 ### Community 1 - "Community 1"
-Cohesion: 0.07
-Nodes (44): LeadsAdmin(), GET(), cleanContact(), extractJsonObject(), httpUrl(), limitLeadSegments(), ParsedLead, parseLeadDocument() (+36 more)
+Cohesion: 0.10
+Nodes (31): cleanContact(), extractJsonObject(), httpUrl(), limitLeadSegments(), ParsedLead, parseLeadDocument(), SECTORS, SEGMENT_CUES (+23 more)
 
 ### Community 2 - "Community 2"
-Cohesion: 0.07
-Nodes (36): Casa Maré Flagship Demo Scenario (Lobby echo + rooftop bar multi-specialist consultation & CRM visit logging), 5-Minute Hackathon Pitch Script (kit/pitch/pitch-5min.md), Traços HQ Project Overview & Architecture (README.md), lisbonDateLine(), DUMMY_KEYS, env(), isInvalidKeyError(), keyIsUsable() (+28 more)
+Cohesion: 0.06
+Nodes (50): GET(), proposeCasaMareVisit(), upcomingThursday(), Channel, lisbonDateLine(), productionNotFound(), DUMMY_KEYS, env() (+42 more)
 
 ### Community 3 - "Community 3"
-Cohesion: 0.12
-Nodes (28): CatalogQuotesAdmin(), QuoteDetailPage(), formatEur(), QuoteDetail(), GET(), PATCH(), BaseChannel, isSpecialistName() (+20 more)
+Cohesion: 0.13
+Nodes (27): CatalogQuotesAdmin(), QuoteDetailPage(), formatEur(), QuoteDetail(), GET(), PATCH(), SpecialistName, SPECIALISTS (+19 more)
 
 ### Community 4 - "Community 4"
-Cohesion: 0.12
-Nodes (34): POST(), POST(), currentActor(), enterFirst(), isBaseChannel(), isChannel(), proposeSelectedLeads(), mentionedSpecialists() (+26 more)
+Cohesion: 0.14
+Nodes (28): POST(), GET(), POST(), currentActor(), enterFirst(), isBaseChannel(), isChannel(), leadsCsv() (+20 more)
 
 ### Community 5 - "Community 5"
-Cohesion: 0.15
-Nodes (24): normalizePayload(), optionalLeadId(), positiveId(), requiredText(), storedDueDate(), addDays(), collectHits(), explicitIsoDate() (+16 more)
+Cohesion: 0.12
+Nodes (27): AdminPage(), ApprovalsScreen(), detail(), headline(), STATUS_LABEL, textValue(), TYPE_LABEL, LeadsAdmin() (+19 more)
 
 ### Community 6 - "Community 6"
-Cohesion: 0.17
-Nodes (22): createAccounts(), hasAccounts(), passwordMatches(), readLogin(), readPasswordMap(), isUserName(), UserName, USERS (+14 more)
+Cohesion: 0.11
+Nodes (34): logout(), useCurrentUser(), createAccounts(), hasAccounts(), passwordMatches(), readLogin(), readPasswordMap(), BaseChannel (+26 more)
 
 ### Community 7 - "Community 7"
 Cohesion: 0.11
@@ -153,8 +149,8 @@ Cohesion: 0.33
 Nodes (5): leads, note, query, researched_on, verified_on
 
 ### Community 12 - "Community 12"
-Cohesion: 0.22
-Nodes (8): agent, human_owner, name, segment, brands, comparison, price_policy, scope
+Cohesion: 0.20
+Nodes (9): agent, human_owner, name, segment, brands, comparison, price_policy, scope (+1 more)
 
 ### Community 13 - "Community 13"
 Cohesion: 0.22
@@ -173,20 +169,12 @@ Cohesion: 0.33
 Nodes (4): aboreto, figtree, metadata, viewport
 
 ### Community 17 - "Community 17"
-Cohesion: 0.50
-Nodes (4): Cursor Build Brief & MVP Specification (kit/BRIEF.md), Hackathon Step-by-Step Event Guide (kit/GUIA-EVENTO.md), Hackathon Kit Manifest & Data Provenance (kit/README.md), 00-ler-o-kit.txt (Cursor Step 0 Prompt)
+Cohesion: 0.20
+Nodes (9): Cursor Build Brief & MVP Specification (kit/BRIEF.md), Hackathon Step-by-Step Event Guide (kit/GUIA-EVENTO.md), Hackathon Kit Manifest & Data Provenance (kit/README.md), 5-Minute Hackathon Pitch Script (kit/pitch/pitch-5min.md), 00-ler-o-kit.txt (Cursor Step 0 Prompt), Rules (GDPR), System prompt: Leads agent, Task (+1 more)
 
 ### Community 18 - "Community 18"
 Cohesion: 0.07
 Nodes (27): 1.1 Criar a pasta do projeto, 1.2 Abrir no Cursor, 1.3 Primeiro prompt: ler o kit, sem construir nada, 1.4 Chaves, 3.1 Congelar o código (5 min), 3.2 Limpar e preparar os dados da demo (20 min), 3.3 Fazer a demo completa uma vez, a cronometrar (15 min), 3.4 Gravar o vídeo de segurança (20 min) (+19 more)
-
-### Community 22 - "Community 22"
-Cohesion: 0.36
-Nodes (8): RoomChannel, roomIdFromChannel(), createRoom(), readRoom(), Room, roomForChannel(), RoomSummary, withChannel()
-
-### Community 23 - "Community 23"
-Cohesion: 0.09
-Nodes (43): GET(), createInPipedrive(), proposeCasaMareVisit(), upcomingThursday(), websiteForCrm(), productionNotFound(), runTool(), asList() (+35 more)
 
 ### Community 24 - "Community 24"
 Cohesion: 0.22
@@ -200,10 +188,6 @@ Nodes (9): Agents (server side, `app/api/...`), BRIEF for Cursor: Traços HQ, Bu
 Cohesion: 0.20
 Nodes (9): Demo, Design rules, Repository map, Run it locally, Stack, The problem, Traços HQ, What it does (+1 more)
 
-### Community 27 - "Community 27"
-Cohesion: 0.33
-Nodes (6): CRM rules, How you work, Rules, System prompt: Orchestrator, Tools, Your team
-
 ### Community 28 - "Community 28"
 Cohesion: 0.25
 Nodes (7): 1. The problem [0:00 to 0:45], 2. The solution [0:45 to 1:30], 3. Live demo [1:30 to 3:30], 4. How it is built [3:30 to 4:00], 5. Impact and next steps [4:00 to 4:40], Likely jury questions, Traços HQ: 5-minute pitch (English)
@@ -216,10 +200,6 @@ Nodes (4): graphify, Pipedrive rule, Secrets, This is NOT the Next.js you know
 Cohesion: 0.40
 Nodes (4): De onde vieram os dados, Decisões fechadas a 2026-10-25, Kit para levar: hackathon SpaceXAI (26–27/10/2026), O que era para confirmar (histórico)
 
-### Community 32 - "Community 32"
-Cohesion: 0.40
-Nodes (4): Rules (GDPR), System prompt: Leads agent, Task, Who Traços sells to
-
 ### Community 33 - "Community 33"
 Cohesion: 0.40
 Nodes (4): Hard rules, How you answer, System prompt: product specialist (template), Your knowledge
@@ -230,27 +210,27 @@ Nodes (3): 1. Mapa de Pastas por Segmento e Comercial, 2. Como adicionar novos p
 
 ### Community 42 - "Community 42"
 Cohesion: 0.07
-Nodes (25): AdminPage(), Home(), AgentMarkdown(), components, ApprovalsScreen(), detail(), headline(), STATUS_LABEL (+17 more)
+Nodes (31): Home(), AgentMarkdown(), components, ChatMessage, ChatScreen(), EMPTY_MESSAGES, formatDay(), LoadState (+23 more)
 
 ## Knowledge Gaps
-- **223 isolated node(s):** `PreToolUse`, `PreToolUse`, `figtree`, `aboreto`, `metadata` (+218 more)
+- **224 isolated node(s):** `The problem`, `What it does`, `Design rules`, `Why a custom app and not only Grok Bot`, `Demo` (+219 more)
   These have ≤1 connection - possible missing edges or undocumented components.
 - **10 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
 
 ## Suggested Questions
 _Questions this graph is uniquely positioned to answer:_
 
-- **Why does `readCatalog()` connect `Community 2` to `Community 10`, `Community 12`, `Community 13`, `Community 14`, `Community 15`?**
-  _High betweenness centrality (0.086) - this node is a cross-community bridge._
-- **Why does `db()` connect `Community 0` to `Community 1`, `Community 3`, `Community 4`, `Community 6`, `Community 7`, `Community 22`, `Community 23`?**
+- **Why does `readCatalog()` connect `Community 12` to `Community 2`, `Community 10`, `Community 13`, `Community 14`, `Community 15`?**
+  _High betweenness centrality (0.087) - this node is a cross-community bridge._
+- **Why does `db()` connect `Community 3` to `Community 0`, `Community 1`, `Community 2`, `Community 4`, `Community 6`, `Community 7`?**
   _High betweenness centrality (0.053) - this node is a cross-community bridge._
-- **Why does `Backend` connect `Community 7` to `Community 0`?**
+- **Why does `Backend` connect `Community 7` to `Community 3`?**
   _High betweenness centrality (0.030) - this node is a cross-community bridge._
-- **What connects `PreToolUse`, `PreToolUse`, `figtree` to the rest of the system?**
-  _224 weakly-connected nodes found - possible documentation gaps or missing edges._
+- **What connects `The problem`, `What it does`, `Design rules` to the rest of the system?**
+  _225 weakly-connected nodes found - possible documentation gaps or missing edges._
 - **Should `Community 0` be split into smaller, more focused modules?**
-  _Cohesion score 0.10707070707070707 - nodes in this community are weakly interconnected._
+  _Cohesion score 0.059018367961457395 - nodes in this community are weakly interconnected._
 - **Should `Community 1` be split into smaller, more focused modules?**
-  _Cohesion score 0.07077922077922078 - nodes in this community are weakly interconnected._
+  _Cohesion score 0.10476190476190476 - nodes in this community are weakly interconnected._
 - **Should `Community 2` be split into smaller, more focused modules?**
-  _Cohesion score 0.07030527289546716 - nodes in this community are weakly interconnected._
+  _Cohesion score 0.06060606060606061 - nodes in this community are weakly interconnected._

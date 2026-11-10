@@ -1,9 +1,9 @@
 import { currentActor, enterFirst } from "@/lib/actor";
 import { isApprovalType } from "@/lib/approval";
-import { listApprovals, proposeCrmWrite } from "@/lib/approvals";
+import { listApprovals, pipedriveWritesEnabled } from "@/lib/approvals";
 import { isChannel, type Channel } from "@/lib/constants";
 import { markNoteOfferProposed } from "@/lib/messages";
-import { pipedriveWritesEnabled } from "@/lib/pipedrive";
+import { gestorProposeCrmWrite } from "@/lib/orchestrator";
 
 export async function GET() {
   return Response.json(
@@ -30,7 +30,7 @@ export async function POST(request: Request) {
   const messageId = typeof record.messageId === "number" ? record.messageId : undefined;
 
   try {
-    const result = await proposeCrmWrite(record.type, record.payload, reason, createdBy, channel);
+    const result = await gestorProposeCrmWrite(record.type, record.payload, reason, createdBy, channel);
     if (result.status === "duplicate") {
       return Response.json(
         {

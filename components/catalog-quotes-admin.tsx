@@ -166,13 +166,13 @@ export function CatalogQuotesAdmin() {
         <div className="flex flex-wrap items-center justify-between gap-2">
           <h2 className="text-base font-medium">Orçamentos / Cotações Preparadas ({quotes.length})</h2>
           <p className="text-xs text-muted">
-            Podes pedir no chat: &ldquo;@Orchestrator prepara orçamento para Casa Maré com 6 cadeiras Bitta e 2 sofás Riva&rdquo;
+            Podes pedir no chat: &ldquo;@Gestor prepara orçamento para Casa Maré com 6 cadeiras Bitta e 2 sofás Riva&rdquo;
           </p>
         </div>
 
         {quotes.length === 0 ? (
           <p className="mt-3 text-sm text-muted">
-            Ainda não há orçamentos gravados. Pede ao @Orchestrator no canal #clients para gerar uma cotação.
+            Ainda não há orçamentos gravados. Pede ao @Gestor no canal #clients para gerar uma cotação.
           </p>
         ) : (
           <ul className="mt-3 divide-y divide-line border-y border-line bg-surface">

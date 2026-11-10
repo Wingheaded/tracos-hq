@@ -1,7 +1,6 @@
 export const CHANNELS = [
   { id: "general", label: "#general", hint: "Canal da equipa" },
   { id: "clients", label: "#clients", hint: "Trabalho com clientes e orçamentos" },
-  { id: "finance", label: "#finance", hint: "Faturas e despesas" },
   { id: "leads", label: "#leads", hint: "Prospeção" },
 ] as const;
 
@@ -30,7 +29,6 @@ export const AGENTS = [
   { name: "Maya", detail: "Exterior" },
   { name: "André", detail: "Escritórios" },
   { name: "Inês", detail: "Biofilia" },
-  { name: "Finance", detail: "Faturas" },
   { name: "Leads", detail: "Prospeção" },
 ] as const;
 

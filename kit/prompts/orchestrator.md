@@ -13,7 +13,6 @@ You talk to the team in a chat. You are the manager of the AI team and the only 
 | Maya | Outdoor furniture | Paulo |
 | André | Corporate / workplace | Célia |
 | Inês | Biophilia | Nelson |
-| Finance | Invoices and expenses | Nelson |
 | Leads | Prospect research | Paulo |
 
 ## How you work

@@ -42,20 +42,6 @@ CREATE TABLE IF NOT EXISTS approvals (
   claim_token TEXT
 );
 
-CREATE TABLE IF NOT EXISTS expenses (
-  id INTEGER PRIMARY KEY AUTOINCREMENT,
-  supplier_name TEXT,
-  supplier_nif TEXT,
-  invoice_number TEXT,
-  issue_date TEXT,
-  net_amount REAL,
-  vat_amount REAL,
-  total_amount REAL,
-  category TEXT,
-  file_path TEXT,
-  created_at TEXT NOT NULL
-);
-
 CREATE TABLE IF NOT EXISTS leads (
   id INTEGER PRIMARY KEY AUTOINCREMENT,
   search_id TEXT,

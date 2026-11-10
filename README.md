@@ -23,7 +23,6 @@ A chat with channels and @mentions, like Slack, where people and agents talk in 
 | **André** | Corporate and workplace specialist |
 | **Inês** | Biophilia specialist |
 | **Leads** | Searches the web (Grok web search) for companies that fit, with the reason and the source, and turns the chosen ones into CRM leads. |
-| **Finance** | On the roadmap: reads invoice photos and PDFs into expense entries. |
 
 The five specialists answer only from the brands' catalogues (`kit/catalog/`). Prices are marked as indicative and confirmed by the human owner of each segment.
 

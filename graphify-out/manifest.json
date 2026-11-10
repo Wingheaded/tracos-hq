@@ -164,11 +164,6 @@
     "ast_hash": "ffd62c43e1733ca4c29bd35ef047d88b",
     "semantic_hash": "ffd62c43e1733ca4c29bd35ef047d88b"
   },
-  "kit/invoices/answer-key.json": {
-    "mtime": 1792916286.9789832,
-    "ast_hash": "759c9333b4acd7eae68e3c0205bf78c3",
-    "semantic_hash": "759c9333b4acd7eae68e3c0205bf78c3"
-  },
   "kit/leads/backup-search-algarve-hotels.json": {
     "mtime": 1792918889.1065989,
     "ast_hash": "372cd3fee062f59728954c5dd9c504a4",
@@ -195,8 +190,8 @@
     "semantic_hash": "2ba4703faed043ea384894be86192b32"
   },
   "lib/constants.ts": {
-    "mtime": 1794323391.3380513,
-    "ast_hash": "4c406b07e10f8ad3154f52343a7a86c3",
+    "mtime": 1794330817.3820436,
+    "ast_hash": "be64a773ee800d07d5542fac7efc32e9",
     "semantic_hash": ""
   },
   "lib/dates.ts": {
@@ -205,13 +200,13 @@
     "semantic_hash": "9a509646ddacd2ddd34f993b5ef78e31"
   },
   "lib/db-postgres.ts": {
-    "mtime": 1794323391.3400607,
-    "ast_hash": "b6ffd1f93cbc845f3ad0e5abf7e43d31",
+    "mtime": 1794330817.3845584,
+    "ast_hash": "5c92ac26d5b0662bd071a9b207ec11e6",
     "semantic_hash": ""
   },
   "lib/db-sqlite.ts": {
-    "mtime": 1794327870.9960063,
-    "ast_hash": "a2ad647bda553dbead76c3cd3c0ee228",
+    "mtime": 1794330817.4045656,
+    "ast_hash": "1aa456474eb9104caa257d23c4321d75",
     "semantic_hash": ""
   },
   "lib/db-types.ts": {
@@ -315,8 +310,8 @@
     "semantic_hash": "8f539a4a4497c1cae0b836d87ce22a51"
   },
   "supabase/schema.sql": {
-    "mtime": 1794323391.3400607,
-    "ast_hash": "152b8f1221a84483c1288d713492a402",
+    "mtime": 1794330817.4143324,
+    "ast_hash": "3dcd9ab9a16919dd571794f2b81edd39",
     "semantic_hash": ""
   },
   "tsconfig.json": {
@@ -330,9 +325,9 @@
     "semantic_hash": ""
   },
   "README.md": {
-    "mtime": 1793036834.585907,
-    "ast_hash": "2c3b8c1c81224fa03e9fd42f03cc81b0",
-    "semantic_hash": "2c3b8c1c81224fa03e9fd42f03cc81b0"
+    "mtime": 1794330817.3835495,
+    "ast_hash": "3147e13338583a9403eb661b3bc18081",
+    "semantic_hash": ""
   },
   "kit/BRIEF.md": {
     "mtime": 1792916286.863513,
@@ -404,20 +399,15 @@
     "ast_hash": "9ec8e9965291e3d9fb8b3e911b253ac0",
     "semantic_hash": "9ec8e9965291e3d9fb8b3e911b253ac0"
   },
-  "kit/prompts/finance.md": {
-    "mtime": 1792916286.7985208,
-    "ast_hash": "742b71bf23567fe8266f34ed5bf332f7",
-    "semantic_hash": "742b71bf23567fe8266f34ed5bf332f7"
-  },
   "kit/prompts/leads.md": {
     "mtime": 1792916286.7985208,
     "ast_hash": "ddb234b5ac2f8a45973b99f9625f96bc",
     "semantic_hash": "ddb234b5ac2f8a45973b99f9625f96bc"
   },
   "kit/prompts/orchestrator.md": {
-    "mtime": 1793645976.5856936,
-    "ast_hash": "37d978e265c0cf6f33a0de92a9c40af2",
-    "semantic_hash": "37d978e265c0cf6f33a0de92a9c40af2"
+    "mtime": 1794330817.3835495,
+    "ast_hash": "5980e0a1db837674388e8f34c930e223",
+    "semantic_hash": ""
   },
   "kit/prompts/specialist.md": {
     "mtime": 1792916286.7985208,
@@ -447,46 +437,6 @@
   "CLAUDE.md": {
     "mtime": 1794311488.2120068,
     "ast_hash": "8a6643a420fdad6bfb583523bc6cef16",
-    "semantic_hash": ""
-  },
-  "kit/invoices/01-fuel.pdf": {
-    "mtime": 1792916286.874907,
-    "ast_hash": "cecbca760d458b38e1deb92d43ae95c4",
-    "semantic_hash": ""
-  },
-  "kit/invoices/02-lunch-client.pdf": {
-    "mtime": 1792916286.8855326,
-    "ast_hash": "24c7df01e9eb5f77be78ced403f31bbe",
-    "semantic_hash": ""
-  },
-  "kit/invoices/03-hotel.pdf": {
-    "mtime": 1792916286.8967316,
-    "ast_hash": "0caa9f6ef7277938e1983a5841b9f507",
-    "semantic_hash": ""
-  },
-  "kit/invoices/04-courier.pdf": {
-    "mtime": 1792916286.9026856,
-    "ast_hash": "6749db450f470ea76b0a1f82032a7f0d",
-    "semantic_hash": ""
-  },
-  "kit/invoices/05-office.pdf": {
-    "mtime": 1792916286.9158466,
-    "ast_hash": "653fdca27ea6975a378debd5462c7611",
-    "semantic_hash": ""
-  },
-  "kit/invoices/06-software.pdf": {
-    "mtime": 1792916286.9234886,
-    "ast_hash": "c6e9a0d8e1eca551ab5dea8b1d299f76",
-    "semantic_hash": ""
-  },
-  "kit/invoices/07-catalogue-print.pdf": {
-    "mtime": 1792916286.9373763,
-    "ast_hash": "c6618e285c80696267daf8d0e8fb7b6f",
-    "semantic_hash": ""
-  },
-  "kit/invoices/08-wrong-total.pdf": {
-    "mtime": 1792916286.946354,
-    "ast_hash": "52decceba3fd6d500fe7d64263ef3722",
     "semantic_hash": ""
   },
   "kit/images/archipanels-aqua.jpg": {
@@ -647,21 +597,6 @@
   "kit/images/vondom-ulm.jpg": {
     "mtime": 1792916286.8510606,
     "ast_hash": "007c10c2de993f2424dc9b6293cefe30",
-    "semantic_hash": ""
-  },
-  "kit/invoices/01-fuel-photo.jpg": {
-    "mtime": 1792916286.9530807,
-    "ast_hash": "bfb594cba26e3deca4a6f3ab7c85758a",
-    "semantic_hash": ""
-  },
-  "kit/invoices/02-lunch-client-photo.jpg": {
-    "mtime": 1792916286.962012,
-    "ast_hash": "5851275d52291e1206a3521414591c7e",
-    "semantic_hash": ""
-  },
-  "kit/invoices/05-office-photo.jpg": {
-    "mtime": 1792916286.9686863,
-    "ast_hash": "1fb45c6cc4f731799d4614124756eb1f",
     "semantic_hash": ""
   },
   "public/brand/logo.png": {

@@ -369,7 +369,7 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "admin_page",
-      "community": 3,
+      "community": 42,
       "norm_label": "page.tsx"
     },
     {
@@ -379,7 +379,7 @@
       "source_location": "L3",
       "_origin": "ast",
       "id": "admin_page_adminpage",
-      "community": 3,
+      "community": 42,
       "norm_label": "adminpage()"
     },
     {
@@ -529,7 +529,7 @@
       "source_location": "L16",
       "_origin": "ast",
       "id": "leads_route_get",
-      "community": 4,
+      "community": 1,
       "norm_label": "get()"
     },
     {
@@ -559,7 +559,7 @@
       "source_location": "L7",
       "_origin": "ast",
       "id": "messages_route_get",
-      "community": 4,
+      "community": 42,
       "norm_label": "get()"
     },
     {
@@ -729,7 +729,7 @@
       "source_location": "L60",
       "_origin": "ast",
       "id": "session_route_delete",
-      "community": 6,
+      "community": 42,
       "norm_label": "delete()"
     },
     {
@@ -739,7 +739,7 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "specialists_route",
-      "community": 1,
+      "community": 4,
       "norm_label": "route.ts"
     },
     {
@@ -749,7 +749,7 @@
       "source_location": "L8",
       "_origin": "ast",
       "id": "specialists_route_post",
-      "community": 1,
+      "community": 4,
       "norm_label": "post()"
     },
     {
@@ -869,7 +869,7 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "app_page",
-      "community": 1,
+      "community": 42,
       "norm_label": "page.tsx"
     },
     {
@@ -879,7 +879,7 @@
       "source_location": "L3",
       "_origin": "ast",
       "id": "app_page_home",
-      "community": 1,
+      "community": 42,
       "norm_label": "home()"
     },
     {
@@ -939,7 +939,7 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "components_agent_markdown",
-      "community": 1,
+      "community": 42,
       "norm_label": "agent-markdown.tsx"
     },
     {
@@ -949,7 +949,7 @@
       "source_location": "L7",
       "_origin": "ast",
       "id": "components_agent_markdown_components",
-      "community": 1,
+      "community": 42,
       "norm_label": "components"
     },
     {
@@ -959,7 +959,7 @@
       "source_location": "L27",
       "_origin": "ast",
       "id": "components_agent_markdown_agentmarkdown",
-      "community": 1,
+      "community": 42,
       "norm_label": "agentmarkdown()"
     },
     {
@@ -969,7 +969,7 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "components_approvals_screen",
-      "community": 5,
+      "community": 42,
       "norm_label": "approvals-screen.tsx"
     },
     {
@@ -979,7 +979,7 @@
       "source_location": "L13",
       "_origin": "ast",
       "id": "components_approvals_screen_textvalue",
-      "community": 5,
+      "community": 42,
       "norm_label": "textvalue()"
     },
     {
@@ -989,7 +989,7 @@
       "source_location": "L18",
       "_origin": "ast",
       "id": "components_approvals_screen_type_label",
-      "community": 5,
+      "community": 42,
       "norm_label": "type_label"
     },
     {
@@ -999,7 +999,7 @@
       "source_location": "L19",
       "_origin": "ast",
       "id": "components_approvals_screen_status_label",
-      "community": 5,
+      "community": 42,
       "norm_label": "status_label"
     },
     {
@@ -1009,7 +1009,7 @@
       "source_location": "L26",
       "_origin": "ast",
       "id": "components_approvals_screen_headline",
-      "community": 5,
+      "community": 42,
       "norm_label": "headline()"
     },
     {
@@ -1019,7 +1019,7 @@
       "source_location": "L32",
       "_origin": "ast",
       "id": "components_approvals_screen_detail",
-      "community": 5,
+      "community": 42,
       "norm_label": "detail()"
     },
     {
@@ -1029,7 +1029,7 @@
       "source_location": "L51",
       "_origin": "ast",
       "id": "components_approvals_screen_approvalsscreen",
-      "community": 3,
+      "community": 42,
       "norm_label": "approvalsscreen()"
     },
     {
@@ -1039,7 +1039,7 @@
       "source_location": "L365",
       "_origin": "ast",
       "id": "components_approvals_screen_approvallist",
-      "community": 5,
+      "community": 42,
       "norm_label": "approvallist()"
     },
     {
@@ -1079,7 +1079,7 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "components_chat_screen",
-      "community": 1,
+      "community": 42,
       "norm_label": "chat-screen.tsx"
     },
     {
@@ -1089,7 +1089,7 @@
       "source_location": "L35",
       "_origin": "ast",
       "id": "components_chat_screen_formattime",
-      "community": 1,
+      "community": 42,
       "norm_label": "formattime()"
     },
     {
@@ -1099,7 +1099,7 @@
       "source_location": "L46",
       "_origin": "ast",
       "id": "components_chat_screen_formatday",
-      "community": 1,
+      "community": 42,
       "norm_label": "formatday()"
     },
     {
@@ -1109,7 +1109,7 @@
       "source_location": "L52",
       "_origin": "ast",
       "id": "components_chat_screen_agentdetail",
-      "community": 1,
+      "community": 42,
       "norm_label": "agentdetail()"
     },
     {
@@ -1119,7 +1119,7 @@
       "source_location": "L56",
       "_origin": "ast",
       "id": "components_chat_screen_chatmessage",
-      "community": 1,
+      "community": 42,
       "norm_label": "chatmessage"
     },
     {
@@ -1129,7 +1129,7 @@
       "source_location": "L58",
       "_origin": "ast",
       "id": "components_chat_screen_empty_messages",
-      "community": 1,
+      "community": 42,
       "norm_label": "empty_messages"
     },
     {
@@ -1139,7 +1139,7 @@
       "source_location": "L60",
       "_origin": "ast",
       "id": "components_chat_screen_loadstate",
-      "community": 1,
+      "community": 42,
       "norm_label": "loadstate"
     },
     {
@@ -1149,7 +1149,7 @@
       "source_location": "L66",
       "_origin": "ast",
       "id": "components_chat_screen_scope",
-      "community": 1,
+      "community": 42,
       "norm_label": "scope"
     },
     {
@@ -1159,7 +1159,7 @@
       "source_location": "L69",
       "_origin": "ast",
       "id": "components_chat_screen_mergemessages",
-      "community": 1,
+      "community": 42,
       "norm_label": "mergemessages()"
     },
     {
@@ -1169,7 +1169,7 @@
       "source_location": "L76",
       "_origin": "ast",
       "id": "components_chat_screen_withoutduplicates",
-      "community": 1,
+      "community": 42,
       "norm_label": "withoutduplicates()"
     },
     {
@@ -1179,7 +1179,7 @@
       "source_location": "L85",
       "_origin": "ast",
       "id": "components_chat_screen_readspecialiststream",
-      "community": 1,
+      "community": 42,
       "norm_label": "readspecialiststream()"
     },
     {
@@ -1189,7 +1189,7 @@
       "source_location": "L108",
       "_origin": "ast",
       "id": "components_chat_screen_chatscreen",
-      "community": 1,
+      "community": 42,
       "norm_label": "chatscreen()"
     },
     {
@@ -1199,7 +1199,7 @@
       "source_location": "L811",
       "_origin": "ast",
       "id": "components_chat_screen_channelbutton",
-      "community": 1,
+      "community": 42,
       "norm_label": "channelbutton()"
     },
     {
@@ -1209,7 +1209,7 @@
       "source_location": "L834",
       "_origin": "ast",
       "id": "components_chat_screen_composer",
-      "community": 1,
+      "community": 42,
       "norm_label": "composer()"
     },
     {
@@ -1219,7 +1219,7 @@
       "source_location": "L912",
       "_origin": "ast",
       "id": "components_chat_screen_newroomform",
-      "community": 1,
+      "community": 42,
       "norm_label": "newroomform()"
     },
     {
@@ -1229,7 +1229,7 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "components_current_user",
-      "community": 6,
+      "community": 42,
       "norm_label": "current-user.tsx"
     },
     {
@@ -1239,7 +1239,7 @@
       "source_location": "L6",
       "_origin": "ast",
       "id": "components_current_user_usecurrentuser",
-      "community": 6,
+      "community": 42,
       "norm_label": "usecurrentuser()"
     },
     {
@@ -1249,7 +1249,7 @@
       "source_location": "L26",
       "_origin": "ast",
       "id": "components_current_user_logout",
-      "community": 6,
+      "community": 42,
       "norm_label": "logout()"
     },
     {
@@ -1279,7 +1279,7 @@
       "source_location": "L16",
       "_origin": "ast",
       "id": "components_lead_table_leadtable",
-      "community": 1,
+      "community": 42,
       "norm_label": "leadtable()"
     },
     {
@@ -1319,7 +1319,7 @@
       "source_location": "L30",
       "_origin": "ast",
       "id": "components_leads_admin_leadsadmin",
-      "community": 4,
+      "community": 1,
       "norm_label": "leadsadmin()"
     },
     {
@@ -1843,16 +1843,6 @@
       "norm_label": "index.json"
     },
     {
-      "label": "answer-key.json",
-      "file_type": "code",
-      "source_file": "kit/invoices/answer-key.json",
-      "source_location": "L1",
-      "_origin": "ast",
-      "id": "invoices_answer_key",
-      "community": 17,
-      "norm_label": "answer-key.json"
-    },
-    {
       "label": "backup-search-algarve-hotels.json",
       "file_type": "code",
       "source_file": "kit/leads/backup-search-algarve-hotels.json",
@@ -2149,7 +2139,7 @@
       "source_location": "L43",
       "_origin": "ast",
       "id": "lib_approvals_positiveid",
-      "community": 0,
+      "community": 5,
       "norm_label": "positiveid()"
     },
     {
@@ -2159,7 +2149,7 @@
       "source_location": "L51",
       "_origin": "ast",
       "id": "lib_approvals_requiredtext",
-      "community": 0,
+      "community": 5,
       "norm_label": "requiredtext()"
     },
     {
@@ -2189,7 +2179,7 @@
       "source_location": "L73",
       "_origin": "ast",
       "id": "lib_approvals_storedduedate",
-      "community": 0,
+      "community": 5,
       "norm_label": "storedduedate()"
     },
     {
@@ -2199,7 +2189,7 @@
       "source_location": "L79",
       "_origin": "ast",
       "id": "lib_approvals_optionalleadid",
-      "community": 0,
+      "community": 5,
       "norm_label": "optionalleadid()"
     },
     {
@@ -2209,7 +2199,7 @@
       "source_location": "L83",
       "_origin": "ast",
       "id": "lib_approvals_normalizepayload",
-      "community": 0,
+      "community": 5,
       "norm_label": "normalizepayload()"
     },
     {
@@ -2319,7 +2309,7 @@
       "source_location": "L302",
       "_origin": "ast",
       "id": "lib_approvals_websiteforcrm",
-      "community": 0,
+      "community": 23,
       "norm_label": "websiteforcrm()"
     },
     {
@@ -2329,7 +2319,7 @@
       "source_location": "L307",
       "_origin": "ast",
       "id": "lib_approvals_createinpipedrive",
-      "community": 0,
+      "community": 23,
       "norm_label": "createinpipedrive()"
     },
     {
@@ -2459,14 +2449,14 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "lib_constants_channels",
-      "community": 1,
+      "community": 42,
       "norm_label": "channels"
     },
     {
       "label": "BaseChannel",
       "file_type": "code",
       "source_file": "lib/constants.ts",
-      "source_location": "L8",
+      "source_location": "L7",
       "_origin": "ast",
       "id": "lib_constants_basechannel",
       "community": 3,
@@ -2476,7 +2466,7 @@
       "label": "RoomChannel",
       "file_type": "code",
       "source_file": "lib/constants.ts",
-      "source_location": "L11",
+      "source_location": "L10",
       "_origin": "ast",
       "id": "lib_constants_roomchannel",
       "community": 22,
@@ -2486,17 +2476,17 @@
       "label": "Channel",
       "file_type": "code",
       "source_file": "lib/constants.ts",
-      "source_location": "L13",
+      "source_location": "L12",
       "_origin": "ast",
       "id": "lib_constants_channel",
-      "community": 2,
+      "community": 0,
       "norm_label": "channel"
     },
     {
       "label": "roomIdFromChannel()",
       "file_type": "code",
       "source_file": "lib/constants.ts",
-      "source_location": "L17",
+      "source_location": "L16",
       "_origin": "ast",
       "id": "lib_constants_roomidfromchannel",
       "community": 22,
@@ -2506,7 +2496,7 @@
       "label": "USERS",
       "file_type": "code",
       "source_file": "lib/constants.ts",
-      "source_location": "L22",
+      "source_location": "L21",
       "_origin": "ast",
       "id": "lib_constants_users",
       "community": 6,
@@ -2516,7 +2506,7 @@
       "label": "UserName",
       "file_type": "code",
       "source_file": "lib/constants.ts",
-      "source_location": "L24",
+      "source_location": "L23",
       "_origin": "ast",
       "id": "lib_constants_username",
       "community": 6,
@@ -2526,17 +2516,17 @@
       "label": "AGENTS",
       "file_type": "code",
       "source_file": "lib/constants.ts",
-      "source_location": "L26",
+      "source_location": "L25",
       "_origin": "ast",
       "id": "lib_constants_agents",
-      "community": 1,
+      "community": 42,
       "norm_label": "agents"
     },
     {
       "label": "SPECIALISTS",
       "file_type": "code",
       "source_file": "lib/constants.ts",
-      "source_location": "L37",
+      "source_location": "L35",
       "_origin": "ast",
       "id": "lib_constants_specialists",
       "community": 3,
@@ -2546,7 +2536,7 @@
       "label": "SpecialistName",
       "file_type": "code",
       "source_file": "lib/constants.ts",
-      "source_location": "L45",
+      "source_location": "L43",
       "_origin": "ast",
       "id": "lib_constants_specialistname",
       "community": 3,
@@ -2556,17 +2546,17 @@
       "label": "isSpecialistName()",
       "file_type": "code",
       "source_file": "lib/constants.ts",
-      "source_location": "L47",
+      "source_location": "L45",
       "_origin": "ast",
       "id": "lib_constants_isspecialistname",
-      "community": 1,
+      "community": 3,
       "norm_label": "isspecialistname()"
     },
     {
       "label": "isBaseChannel()",
       "file_type": "code",
       "source_file": "lib/constants.ts",
-      "source_location": "L51",
+      "source_location": "L49",
       "_origin": "ast",
       "id": "lib_constants_isbasechannel",
       "community": 4,
@@ -2576,7 +2566,7 @@
       "label": "isChannel()",
       "file_type": "code",
       "source_file": "lib/constants.ts",
-      "source_location": "L55",
+      "source_location": "L53",
       "_origin": "ast",
       "id": "lib_constants_ischannel",
       "community": 4,
@@ -2586,7 +2576,7 @@
       "label": "isUserName()",
       "file_type": "code",
       "source_file": "lib/constants.ts",
-      "source_location": "L59",
+      "source_location": "L57",
       "_origin": "ast",
       "id": "lib_constants_isusername",
       "community": 6,
@@ -2816,7 +2806,7 @@
       "label": "Sql",
       "file_type": "code",
       "source_file": "lib/db-postgres.ts",
-      "source_location": "L137",
+      "source_location": "L123",
       "_origin": "ast",
       "id": "lib_db_postgres_sql",
       "community": 7,
@@ -2826,7 +2816,7 @@
       "label": "globalForPg",
       "file_type": "code",
       "source_file": "lib/db-postgres.ts",
-      "source_location": "L139",
+      "source_location": "L125",
       "_origin": "ast",
       "id": "lib_db_postgres_globalforpg",
       "community": 7,
@@ -2836,7 +2826,7 @@
       "label": "connectionString()",
       "file_type": "code",
       "source_file": "lib/db-postgres.ts",
-      "source_location": "L141",
+      "source_location": "L127",
       "_origin": "ast",
       "id": "lib_db_postgres_connectionstring",
       "community": 7,
@@ -2846,7 +2836,7 @@
       "label": "client()",
       "file_type": "code",
       "source_file": "lib/db-postgres.ts",
-      "source_location": "L147",
+      "source_location": "L133",
       "_origin": "ast",
       "id": "lib_db_postgres_client",
       "community": 7,
@@ -2856,7 +2846,7 @@
       "label": "toPg()",
       "file_type": "code",
       "source_file": "lib/db-postgres.ts",
-      "source_location": "L169",
+      "source_location": "L155",
       "_origin": "ast",
       "id": "lib_db_postgres_topg",
       "community": 7,
@@ -2866,7 +2856,7 @@
       "label": "asExecutor()",
       "file_type": "code",
       "source_file": "lib/db-postgres.ts",
-      "source_location": "L174",
+      "source_location": "L160",
       "_origin": "ast",
       "id": "lib_db_postgres_asexecutor",
       "community": 7,
@@ -2876,7 +2866,7 @@
       "label": "executor()",
       "file_type": "code",
       "source_file": "lib/db-postgres.ts",
-      "source_location": "L192",
+      "source_location": "L178",
       "_origin": "ast",
       "id": "lib_db_postgres_executor",
       "community": 7,
@@ -2886,7 +2876,7 @@
       "label": "transaction()",
       "file_type": "code",
       "source_file": "lib/db-postgres.ts",
-      "source_location": "L196",
+      "source_location": "L182",
       "_origin": "ast",
       "id": "lib_db_postgres_transaction",
       "community": 7,
@@ -2896,7 +2886,7 @@
       "label": "migrate()",
       "file_type": "code",
       "source_file": "lib/db-postgres.ts",
-      "source_location": "L200",
+      "source_location": "L186",
       "_origin": "ast",
       "id": "lib_db_postgres_migrate",
       "community": 7,
@@ -2916,7 +2906,7 @@
       "label": "Sqlite",
       "file_type": "code",
       "source_file": "lib/db-sqlite.ts",
-      "source_location": "L135",
+      "source_location": "L121",
       "_origin": "ast",
       "id": "lib_db_sqlite_sqlite",
       "community": 7,
@@ -2926,7 +2916,7 @@
       "label": "globalForSqlite",
       "file_type": "code",
       "source_file": "lib/db-sqlite.ts",
-      "source_location": "L137",
+      "source_location": "L123",
       "_origin": "ast",
       "id": "lib_db_sqlite_globalforsqlite",
       "community": 7,
@@ -2936,7 +2926,7 @@
       "label": "file()",
       "file_type": "code",
       "source_file": "lib/db-sqlite.ts",
-      "source_location": "L139",
+      "source_location": "L125",
       "_origin": "ast",
       "id": "lib_db_sqlite_file",
       "community": 7,
@@ -2946,7 +2936,7 @@
       "label": "enqueue()",
       "file_type": "code",
       "source_file": "lib/db-sqlite.ts",
-      "source_location": "L151",
+      "source_location": "L137",
       "_origin": "ast",
       "id": "lib_db_sqlite_enqueue",
       "community": 7,
@@ -2956,7 +2946,7 @@
       "label": "query()",
       "file_type": "code",
       "source_file": "lib/db-sqlite.ts",
-      "source_location": "L161",
+      "source_location": "L147",
       "_origin": "ast",
       "id": "lib_db_sqlite_query",
       "community": 7,
@@ -2966,7 +2956,7 @@
       "label": "asExecutor()",
       "file_type": "code",
       "source_file": "lib/db-sqlite.ts",
-      "source_location": "L170",
+      "source_location": "L156",
       "_origin": "ast",
       "id": "lib_db_sqlite_asexecutor",
       "community": 7,
@@ -2976,7 +2966,7 @@
       "label": "executor()",
       "file_type": "code",
       "source_file": "lib/db-sqlite.ts",
-      "source_location": "L194",
+      "source_location": "L180",
       "_origin": "ast",
       "id": "lib_db_sqlite_executor",
       "community": 7,
@@ -2986,7 +2976,7 @@
       "label": "transaction()",
       "file_type": "code",
       "source_file": "lib/db-sqlite.ts",
-      "source_location": "L198",
+      "source_location": "L184",
       "_origin": "ast",
       "id": "lib_db_sqlite_transaction",
       "community": 7,
@@ -2996,7 +2986,7 @@
       "label": "migrate()",
       "file_type": "code",
       "source_file": "lib/db-sqlite.ts",
-      "source_location": "L213",
+      "source_location": "L199",
       "_origin": "ast",
       "id": "lib_db_sqlite_migrate",
       "community": 7,
@@ -3119,7 +3109,7 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "lib_lead_parse",
-      "community": 2,
+      "community": 1,
       "norm_label": "lead-parse.ts"
     },
     {
@@ -3129,7 +3119,7 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "lib_lead_parse_sectors",
-      "community": 2,
+      "community": 1,
       "norm_label": "sectors"
     },
     {
@@ -3139,7 +3129,7 @@
       "source_location": "L2",
       "_origin": "ast",
       "id": "lib_lead_parse_segments",
-      "community": 2,
+      "community": 1,
       "norm_label": "segments"
     },
     {
@@ -3149,7 +3139,7 @@
       "source_location": "L4",
       "_origin": "ast",
       "id": "lib_lead_parse_segment_cues",
-      "community": 2,
+      "community": 1,
       "norm_label": "segment_cues"
     },
     {
@@ -3169,7 +3159,7 @@
       "source_location": "L30",
       "_origin": "ast",
       "id": "lib_lead_parse_parsedlead",
-      "community": 2,
+      "community": 1,
       "norm_label": "parsedlead"
     },
     {
@@ -3179,7 +3169,7 @@
       "source_location": "L41",
       "_origin": "ast",
       "id": "lib_lead_parse_httpurl",
-      "community": 2,
+      "community": 1,
       "norm_label": "httpurl()"
     },
     {
@@ -3189,7 +3179,7 @@
       "source_location": "L54",
       "_origin": "ast",
       "id": "lib_lead_parse_cleancontact",
-      "community": 2,
+      "community": 1,
       "norm_label": "cleancontact()"
     },
     {
@@ -3199,7 +3189,7 @@
       "source_location": "L65",
       "_origin": "ast",
       "id": "lib_lead_parse_parseleaddocument",
-      "community": 2,
+      "community": 1,
       "norm_label": "parseleaddocument()"
     },
     {
@@ -3209,7 +3199,7 @@
       "source_location": "L98",
       "_origin": "ast",
       "id": "lib_lead_parse_extractjsonobject",
-      "community": 2,
+      "community": 1,
       "norm_label": "extractjsonobject()"
     },
     {
@@ -3279,7 +3269,7 @@
       "source_location": "L59",
       "_origin": "ast",
       "id": "lib_lead_records_savesearch",
-      "community": 2,
+      "community": 1,
       "norm_label": "savesearch()"
     },
     {
@@ -3289,7 +3279,7 @@
       "source_location": "L105",
       "_origin": "ast",
       "id": "lib_lead_records_attachsearchmessage",
-      "community": 2,
+      "community": 1,
       "norm_label": "attachsearchmessage()"
     },
     {
@@ -3329,7 +3319,7 @@
       "source_location": "L151",
       "_origin": "ast",
       "id": "lib_lead_records_listleadboard",
-      "community": 4,
+      "community": 1,
       "norm_label": "listleadboard()"
     },
     {
@@ -3349,7 +3339,7 @@
       "source_location": "L180",
       "_origin": "ast",
       "id": "lib_lead_records_leadscsv",
-      "community": 4,
+      "community": 1,
       "norm_label": "leadscsv()"
     },
     {
@@ -3359,7 +3349,7 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "lib_leads",
-      "community": 2,
+      "community": 1,
       "norm_label": "leads.ts"
     },
     {
@@ -3369,7 +3359,7 @@
       "source_location": "L18",
       "_origin": "ast",
       "id": "lib_leads_requesttext",
-      "community": 2,
+      "community": 1,
       "norm_label": "requesttext()"
     },
     {
@@ -3379,7 +3369,7 @@
       "source_location": "L22",
       "_origin": "ast",
       "id": "lib_leads_instructions",
-      "community": 2,
+      "community": 1,
       "norm_label": "instructions()"
     },
     {
@@ -3389,7 +3379,7 @@
       "source_location": "L32",
       "_origin": "ast",
       "id": "lib_leads_backupleads",
-      "community": 2,
+      "community": 1,
       "norm_label": "backupleads()"
     },
     {
@@ -3399,7 +3389,7 @@
       "source_location": "L39",
       "_origin": "ast",
       "id": "lib_leads_outputtext",
-      "community": 2,
+      "community": 1,
       "norm_label": "outputtext()"
     },
     {
@@ -3409,7 +3399,7 @@
       "source_location": "L59",
       "_origin": "ast",
       "id": "lib_leads_searchweb",
-      "community": 2,
+      "community": 1,
       "norm_label": "searchweb()"
     },
     {
@@ -3419,7 +3409,7 @@
       "source_location": "L90",
       "_origin": "ast",
       "id": "lib_leads_wantsfallback",
-      "community": 2,
+      "community": 1,
       "norm_label": "wantsfallback()"
     },
     {
@@ -3429,7 +3419,7 @@
       "source_location": "L94",
       "_origin": "ast",
       "id": "lib_leads_searchrequest",
-      "community": 2,
+      "community": 1,
       "norm_label": "searchrequest()"
     },
     {
@@ -3439,7 +3429,7 @@
       "source_location": "L108",
       "_origin": "ast",
       "id": "lib_leads_answerleads",
-      "community": 2,
+      "community": 1,
       "norm_label": "answerleads()"
     },
     {
@@ -3579,7 +3569,7 @@
       "source_location": "L6",
       "_origin": "ast",
       "id": "lib_message_message",
-      "community": 1,
+      "community": 42,
       "norm_label": "message"
     },
     {
@@ -3629,7 +3619,7 @@
       "source_location": "L40",
       "_origin": "ast",
       "id": "lib_message_continuationagent",
-      "community": 1,
+      "community": 3,
       "norm_label": "continuationagent()"
     },
     {
@@ -3639,7 +3629,7 @@
       "source_location": "L71",
       "_origin": "ast",
       "id": "lib_message_mentionedspecialists",
-      "community": 1,
+      "community": 4,
       "norm_label": "mentionedspecialists()"
     },
     {
@@ -3659,7 +3649,7 @@
       "source_location": "L92",
       "_origin": "ast",
       "id": "lib_message_quotecardsummary",
-      "community": 1,
+      "community": 2,
       "norm_label": "quotecardsummary"
     },
     {
@@ -3769,7 +3759,7 @@
       "source_location": "L241",
       "_origin": "ast",
       "id": "lib_message_consultednames",
-      "community": 1,
+      "community": 42,
       "norm_label": "consultednames()"
     },
     {
@@ -3809,7 +3799,7 @@
       "source_location": "L39",
       "_origin": "ast",
       "id": "lib_messages_recentmessages",
-      "community": 2,
+      "community": 4,
       "norm_label": "recentmessages()"
     },
     {
@@ -3839,7 +3829,7 @@
       "source_location": "L93",
       "_origin": "ast",
       "id": "lib_messages_insertagentmessage",
-      "community": 2,
+      "community": 4,
       "norm_label": "insertagentmessage()"
     },
     {
@@ -3909,7 +3899,7 @@
       "source_location": "L30",
       "_origin": "ast",
       "id": "lib_orchestrator_tools",
-      "community": 2,
+      "community": 4,
       "norm_label": "tools"
     },
     {
@@ -3949,7 +3939,7 @@
       "source_location": "L167",
       "_origin": "ast",
       "id": "lib_orchestrator_channeltranscript",
-      "community": 2,
+      "community": 4,
       "norm_label": "channeltranscript()"
     },
     {
@@ -4039,7 +4029,7 @@
       "source_location": "L274",
       "_origin": "ast",
       "id": "lib_orchestrator_toolcontent",
-      "community": 2,
+      "community": 4,
       "norm_label": "toolcontent()"
     },
     {
@@ -4049,7 +4039,7 @@
       "source_location": "L279",
       "_origin": "ast",
       "id": "lib_orchestrator_withoutleadingconsulted",
-      "community": 2,
+      "community": 4,
       "norm_label": "withoutleadingconsulted()"
     },
     {
@@ -4069,7 +4059,7 @@
       "source_location": "L428",
       "_origin": "ast",
       "id": "lib_orchestrator_answerorchestrator",
-      "community": 2,
+      "community": 4,
       "norm_label": "answerorchestrator()"
     },
     {
@@ -4279,7 +4269,7 @@
       "source_location": "L182",
       "_origin": "ast",
       "id": "lib_pipedrive_websitehost",
-      "community": 0,
+      "community": 23,
       "norm_label": "websitehost()"
     },
     {
@@ -4509,7 +4499,7 @@
       "source_location": "L67",
       "_origin": "ast",
       "id": "lib_quotes_searchpriceitems",
-      "community": 3,
+      "community": 23,
       "norm_label": "searchpriceitems()"
     },
     {
@@ -4839,7 +4829,7 @@
       "source_location": "L23",
       "_origin": "ast",
       "id": "lib_specialists_readcatalog",
-      "community": 12,
+      "community": 2,
       "norm_label": "readcatalog()"
     },
     {
@@ -4929,7 +4919,7 @@
       "source_location": "L181",
       "_origin": "ast",
       "id": "lib_specialists_answerspecialist",
-      "community": 1,
+      "community": 4,
       "norm_label": "answerspecialist()"
     },
     {
@@ -4939,7 +4929,7 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "lib_timeout",
-      "community": 2,
+      "community": 1,
       "norm_label": "timeout.ts"
     },
     {
@@ -4949,7 +4939,7 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "lib_timeout_istimeout",
-      "community": 2,
+      "community": 1,
       "norm_label": "istimeout()"
     },
     {
@@ -5736,7 +5726,7 @@
       "label": "Design rules",
       "file_type": "document",
       "source_file": "README.md",
-      "source_location": "L30",
+      "source_location": "L29",
       "_origin": "ast",
       "id": "readme_design_rules",
       "community": 26,
@@ -5746,7 +5736,7 @@
       "label": "Why a custom app and not only Grok Bot",
       "file_type": "document",
       "source_file": "README.md",
-      "source_location": "L37",
+      "source_location": "L36",
       "_origin": "ast",
       "id": "readme_why_a_custom_app_and_not_only_grok_bot",
       "community": 26,
@@ -5756,7 +5746,7 @@
       "label": "Demo",
       "file_type": "document",
       "source_file": "README.md",
-      "source_location": "L49",
+      "source_location": "L48",
       "_origin": "ast",
       "id": "readme_demo",
       "community": 26,
@@ -5766,7 +5756,7 @@
       "label": "Stack",
       "file_type": "document",
       "source_file": "README.md",
-      "source_location": "L57",
+      "source_location": "L56",
       "_origin": "ast",
       "id": "readme_stack",
       "community": 26,
@@ -5776,7 +5766,7 @@
       "label": "Run it locally",
       "file_type": "document",
       "source_file": "README.md",
-      "source_location": "L64",
+      "source_location": "L63",
       "_origin": "ast",
       "id": "readme_run_it_locally",
       "community": 26,
@@ -5786,7 +5776,7 @@
       "label": "Repository map",
       "file_type": "document",
       "source_file": "README.md",
-      "source_location": "L74",
+      "source_location": "L73",
       "_origin": "ast",
       "id": "readme_repository_map",
       "community": 26,
@@ -6343,46 +6333,6 @@
       "norm_label": "likely jury questions"
     },
     {
-      "label": "finance.md",
-      "file_type": "document",
-      "source_file": "kit/prompts/finance.md",
-      "source_location": "L1",
-      "_origin": "ast",
-      "id": "prompts_finance",
-      "community": 17,
-      "norm_label": "finance.md"
-    },
-    {
-      "label": "System prompt: Finance agent",
-      "file_type": "document",
-      "source_file": "kit/prompts/finance.md",
-      "source_location": "L1",
-      "_origin": "ast",
-      "id": "prompts_finance_system_prompt_finance_agent",
-      "community": 17,
-      "norm_label": "system prompt: finance agent"
-    },
-    {
-      "label": "Task",
-      "file_type": "document",
-      "source_file": "kit/prompts/finance.md",
-      "source_location": "L5",
-      "_origin": "ast",
-      "id": "prompts_finance_task",
-      "community": 17,
-      "norm_label": "task"
-    },
-    {
-      "label": "Rules",
-      "file_type": "document",
-      "source_file": "kit/prompts/finance.md",
-      "source_location": "L29",
-      "_origin": "ast",
-      "id": "prompts_finance_rules",
-      "community": 17,
-      "norm_label": "rules"
-    },
-    {
       "label": "leads.md",
       "file_type": "document",
       "source_file": "kit/prompts/leads.md",
@@ -6466,7 +6416,7 @@
       "label": "How you work",
       "file_type": "document",
       "source_file": "kit/prompts/orchestrator.md",
-      "source_location": "L19",
+      "source_location": "L18",
       "_origin": "ast",
       "id": "prompts_orchestrator_how_you_work",
       "community": 27,
@@ -6476,7 +6426,7 @@
       "label": "CRM rules",
       "file_type": "document",
       "source_file": "kit/prompts/orchestrator.md",
-      "source_location": "L29",
+      "source_location": "L28",
       "_origin": "ast",
       "id": "prompts_orchestrator_crm_rules",
       "community": 27,
@@ -6486,7 +6436,7 @@
       "label": "Rules",
       "file_type": "document",
       "source_file": "kit/prompts/orchestrator.md",
-      "source_location": "L35",
+      "source_location": "L34",
       "_origin": "ast",
       "id": "prompts_orchestrator_rules",
       "community": 27,
@@ -6496,7 +6446,7 @@
       "label": "Tools",
       "file_type": "document",
       "source_file": "kit/prompts/orchestrator.md",
-      "source_location": "L43",
+      "source_location": "L42",
       "_origin": "ast",
       "id": "prompts_orchestrator_tools",
       "community": 27,
@@ -6561,7 +6511,7 @@
       "captured_at": null,
       "author": null,
       "contributor": null,
-      "community": 23,
+      "community": 2,
       "norm_label": "tracos hq project overview & architecture (readme.md)",
       "id": "doc_readme"
     },
@@ -6613,7 +6563,7 @@
       "captured_at": null,
       "author": null,
       "contributor": null,
-      "community": 17,
+      "community": 2,
       "norm_label": "5-minute hackathon pitch script (kit/pitch/pitch-5min.md)",
       "id": "doc_pitch_5min"
     },
@@ -6626,7 +6576,7 @@
       "captured_at": null,
       "author": null,
       "contributor": null,
-      "community": 23,
+      "community": 2,
       "norm_label": "rationale: one door to the crm (only orchestrator touches pipedrive so crm data stays clean and consistent)",
       "id": "rationale_one_door_to_crm"
     },
@@ -6652,7 +6602,7 @@
       "captured_at": null,
       "author": null,
       "contributor": null,
-      "community": 23,
+      "community": 2,
       "norm_label": "rationale: server-side crm duplicate prevention (normalize company name, email, and domain before proposing leads to pipedrive)",
       "id": "rationale_no_crm_duplicates"
     },
@@ -6665,7 +6615,7 @@
       "captured_at": null,
       "author": null,
       "contributor": null,
-      "community": 23,
+      "community": 2,
       "norm_label": "rationale: custom next.js + xai api app vs grok bot (shared workspace, server-enforced guardrails, pay-per-use vs per-seat pricing, data ownership)",
       "id": "rationale_custom_app_vs_grok_bot"
     },
@@ -6678,7 +6628,7 @@
       "captured_at": null,
       "author": null,
       "contributor": null,
-      "community": 2,
+      "community": 1,
       "norm_label": "rationale: gdpr-safe public company prospecting (collect only company-level data with mandatory public source_url, never personal contacts)",
       "id": "rationale_gdpr_public_leads"
     },
@@ -6704,7 +6654,7 @@
       "captured_at": null,
       "author": null,
       "contributor": null,
-      "community": 17,
+      "community": 2,
       "norm_label": "casa mare flagship demo scenario (lobby echo + rooftop bar multi-specialist consultation & crm visit logging)",
       "id": "concept_casa_mare_demo"
     },
@@ -6848,7 +6798,7 @@
       "file_type": "document",
       "source_file": "kit/prompts/leads.md",
       "source_location": "L1",
-      "community": 2,
+      "community": 1,
       "norm_label": "leads.md",
       "id": "kit_prompts_leads_md"
     }
@@ -7913,9 +7863,9 @@
       "source_file": "app/api/leads/route.ts",
       "source_location": "L1",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "leads_route",
-      "target": "lib_messages",
-      "confidence_score": 1.0
+      "target": "lib_messages"
     },
     {
       "relation": "imports",
@@ -7924,9 +7874,9 @@
       "source_file": "app/api/leads/route.ts",
       "source_location": "L1",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "leads_route",
-      "target": "lib_messages_parsethreadid",
-      "confidence_score": 1.0
+      "target": "lib_messages_parsethreadid"
     },
     {
       "relation": "calls",
@@ -8111,9 +8061,9 @@
       "source_file": "app/api/messages/route.ts",
       "source_location": "L3",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "messages_route",
-      "target": "lib_messages_isthreadroot",
-      "confidence_score": 1.0
+      "target": "lib_messages_isthreadroot"
     },
     {
       "relation": "imports",
@@ -8362,9 +8312,9 @@
       "source_file": "app/api/orchestrator/route.ts",
       "source_location": "L1",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "orchestrator_route",
-      "target": "lib_messages",
-      "confidence_score": 1.0
+      "target": "lib_messages"
     },
     {
       "relation": "imports",
@@ -8373,9 +8323,9 @@
       "source_file": "app/api/orchestrator/route.ts",
       "source_location": "L1",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "orchestrator_route",
-      "target": "lib_messages_parsethreadid",
-      "confidence_score": 1.0
+      "target": "lib_messages_parsethreadid"
     },
     {
       "relation": "imports_from",
@@ -8874,9 +8824,9 @@
       "source_file": "app/api/rooms/route.ts",
       "source_location": "L1",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "rooms_route",
-      "target": "lib_actor",
-      "confidence_score": 1.0
+      "target": "lib_actor"
     },
     {
       "relation": "imports",
@@ -8885,9 +8835,9 @@
       "source_file": "app/api/rooms/route.ts",
       "source_location": "L1",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "rooms_route",
-      "target": "lib_actor_currentactor",
-      "confidence_score": 1.0
+      "target": "lib_actor_currentactor"
     },
     {
       "relation": "imports",
@@ -8896,9 +8846,9 @@
       "source_file": "app/api/rooms/route.ts",
       "source_location": "L1",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "rooms_route",
-      "target": "lib_actor_enterfirst",
-      "confidence_score": 1.0
+      "target": "lib_actor_enterfirst"
     },
     {
       "relation": "imports_from",
@@ -8907,9 +8857,9 @@
       "source_file": "app/api/rooms/route.ts",
       "source_location": "L2",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "rooms_route",
-      "target": "lib_pipedrive",
-      "confidence_score": 1.0
+      "target": "lib_pipedrive"
     },
     {
       "relation": "imports",
@@ -8918,9 +8868,9 @@
       "source_file": "app/api/rooms/route.ts",
       "source_location": "L2",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "rooms_route",
-      "target": "lib_pipedrive_crmsearch",
-      "confidence_score": 1.0
+      "target": "lib_pipedrive_crmsearch"
     },
     {
       "relation": "imports_from",
@@ -8929,9 +8879,9 @@
       "source_file": "app/api/rooms/route.ts",
       "source_location": "L3",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "rooms_route",
-      "target": "lib_rooms",
-      "confidence_score": 1.0
+      "target": "lib_rooms"
     },
     {
       "relation": "imports",
@@ -8940,9 +8890,9 @@
       "source_file": "app/api/rooms/route.ts",
       "source_location": "L3",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "rooms_route",
-      "target": "lib_rooms_createroom",
-      "confidence_score": 1.0
+      "target": "lib_rooms_createroom"
     },
     {
       "relation": "imports",
@@ -8951,9 +8901,9 @@
       "source_file": "app/api/rooms/route.ts",
       "source_location": "L3",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "rooms_route",
-      "target": "lib_rooms_listrooms",
-      "confidence_score": 1.0
+      "target": "lib_rooms_listrooms"
     },
     {
       "relation": "contains",
@@ -8961,9 +8911,9 @@
       "source_file": "app/api/rooms/route.ts",
       "source_location": "L7",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "rooms_route",
-      "target": "rooms_route_get",
-      "confidence_score": 1.0
+      "target": "rooms_route_get"
     },
     {
       "relation": "contains",
@@ -8971,9 +8921,9 @@
       "source_file": "app/api/rooms/route.ts",
       "source_location": "L28",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "rooms_route",
-      "target": "rooms_route_post",
-      "confidence_score": 1.0
+      "target": "rooms_route_post"
     },
     {
       "relation": "calls",
@@ -9462,9 +9412,9 @@
       "source_file": "app/api/specialists/route.ts",
       "source_location": "L1",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "specialists_route",
-      "target": "lib_messages",
-      "confidence_score": 1.0
+      "target": "lib_messages"
     },
     {
       "relation": "imports",
@@ -9473,9 +9423,9 @@
       "source_file": "app/api/specialists/route.ts",
       "source_location": "L1",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "specialists_route",
-      "target": "lib_messages_parsethreadid",
-      "confidence_score": 1.0
+      "target": "lib_messages_parsethreadid"
     },
     {
       "relation": "imports_from",
@@ -10305,9 +10255,9 @@
       "source_file": "components/chat-screen.tsx",
       "source_location": "L811",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "components_chat_screen",
-      "target": "components_chat_screen_channelbutton",
-      "confidence_score": 1.0
+      "target": "components_chat_screen_channelbutton"
     },
     {
       "relation": "contains",
@@ -10335,9 +10285,9 @@
       "source_file": "components/chat-screen.tsx",
       "source_location": "L834",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "components_chat_screen",
-      "target": "components_chat_screen_composer",
-      "confidence_score": 1.0
+      "target": "components_chat_screen_composer"
     },
     {
       "relation": "contains",
@@ -10355,9 +10305,9 @@
       "source_file": "components/chat-screen.tsx",
       "source_location": "L46",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "components_chat_screen",
-      "target": "components_chat_screen_formatday",
-      "confidence_score": 1.0
+      "target": "components_chat_screen_formatday"
     },
     {
       "relation": "contains",
@@ -10385,9 +10335,9 @@
       "source_file": "components/chat-screen.tsx",
       "source_location": "L69",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "components_chat_screen",
-      "target": "components_chat_screen_mergemessages",
-      "confidence_score": 1.0
+      "target": "components_chat_screen_mergemessages"
     },
     {
       "relation": "contains",
@@ -10395,9 +10345,9 @@
       "source_file": "components/chat-screen.tsx",
       "source_location": "L912",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "components_chat_screen",
-      "target": "components_chat_screen_newroomform",
-      "confidence_score": 1.0
+      "target": "components_chat_screen_newroomform"
     },
     {
       "relation": "contains",
@@ -10415,9 +10365,9 @@
       "source_file": "components/chat-screen.tsx",
       "source_location": "L66",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "components_chat_screen",
-      "target": "components_chat_screen_scope",
-      "confidence_score": 1.0
+      "target": "components_chat_screen_scope"
     },
     {
       "relation": "contains",
@@ -10425,9 +10375,9 @@
       "source_file": "components/chat-screen.tsx",
       "source_location": "L76",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "components_chat_screen",
-      "target": "components_chat_screen_withoutduplicates",
-      "confidence_score": 1.0
+      "target": "components_chat_screen_withoutduplicates"
     },
     {
       "relation": "imports_from",
@@ -10656,9 +10606,9 @@
       "source_file": "components/chat-screen.tsx",
       "source_location": "L23",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "components_chat_screen",
-      "target": "lib_rooms",
-      "confidence_score": 1.0
+      "target": "lib_rooms"
     },
     {
       "relation": "imports",
@@ -10667,9 +10617,9 @@
       "source_file": "components/chat-screen.tsx",
       "source_location": "L23",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "components_chat_screen",
-      "target": "lib_rooms_roomsummary",
-      "confidence_score": 1.0
+      "target": "lib_rooms_roomsummary"
     },
     {
       "relation": "calls",
@@ -10678,9 +10628,9 @@
       "source_file": "components/chat-screen.tsx",
       "source_location": "L756",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "components_chat_screen_chatscreen",
-      "target": "components_chat_screen_formatday",
-      "confidence_score": 1.0
+      "target": "components_chat_screen_formatday"
     },
     {
       "relation": "calls",
@@ -11539,36 +11489,6 @@
       "weight": 1.0,
       "source": "doc_kit_guia_evento",
       "target": "images_index"
-    },
-    {
-      "relation": "references",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "source_file": "kit/BRIEF.md",
-      "source_location": "L22",
-      "weight": 1.0,
-      "source": "doc_kit_brief",
-      "target": "invoices_answer_key"
-    },
-    {
-      "relation": "references",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "source_file": "kit/GUIA-EVENTO.md",
-      "source_location": "L185",
-      "weight": 1.0,
-      "source": "doc_kit_guia_evento",
-      "target": "invoices_answer_key"
-    },
-    {
-      "relation": "references",
-      "confidence": "INFERRED",
-      "confidence_score": 0.95,
-      "source_file": "kit/prompts/finance.md",
-      "source_location": "L9-L35",
-      "weight": 1.0,
-      "source": "prompts_finance",
-      "target": "invoices_answer_key"
     },
     {
       "relation": "references",
@@ -13583,9 +13503,9 @@
       "source_file": "lib/constants.ts",
       "source_location": "L8",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "lib_constants",
-      "target": "lib_constants_basechannel",
-      "confidence_score": 1.0
+      "target": "lib_constants_basechannel"
     },
     {
       "relation": "contains",
@@ -13613,9 +13533,9 @@
       "source_file": "lib/constants.ts",
       "source_location": "L51",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "lib_constants",
-      "target": "lib_constants_isbasechannel",
-      "confidence_score": 1.0
+      "target": "lib_constants_isbasechannel"
     },
     {
       "relation": "contains",
@@ -13653,9 +13573,9 @@
       "source_file": "lib/constants.ts",
       "source_location": "L11",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "lib_constants",
-      "target": "lib_constants_roomchannel",
-      "confidence_score": 1.0
+      "target": "lib_constants_roomchannel"
     },
     {
       "relation": "contains",
@@ -13663,9 +13583,9 @@
       "source_file": "lib/constants.ts",
       "source_location": "L17",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "lib_constants",
-      "target": "lib_constants_roomidfromchannel",
-      "confidence_score": 1.0
+      "target": "lib_constants_roomidfromchannel"
     },
     {
       "relation": "contains",
@@ -13769,9 +13689,9 @@
       "source_file": "lib/rooms.ts",
       "source_location": "L3",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "lib_rooms",
-      "target": "lib_constants",
-      "confidence_score": 1.0
+      "target": "lib_constants"
     },
     {
       "relation": "imports_from",
@@ -13802,9 +13722,9 @@
       "source_file": "lib/rooms.ts",
       "source_location": "L3",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "lib_rooms",
-      "target": "lib_constants_roomchannel",
-      "confidence_score": 1.0
+      "target": "lib_constants_roomchannel"
     },
     {
       "relation": "imports",
@@ -13868,9 +13788,9 @@
       "source_file": "lib/rooms.ts",
       "source_location": "L3",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "lib_rooms",
-      "target": "lib_constants_roomidfromchannel",
-      "confidence_score": 1.0
+      "target": "lib_constants_roomidfromchannel"
     },
     {
       "relation": "calls",
@@ -13923,9 +13843,9 @@
       "source_file": "lib/rooms.ts",
       "source_location": "L3",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "lib_rooms",
-      "target": "lib_constants_username",
-      "confidence_score": 1.0
+      "target": "lib_constants_username"
     },
     {
       "relation": "imports",
@@ -14055,9 +13975,9 @@
       "source_file": "lib/constants.ts",
       "source_location": "L56",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "lib_constants_ischannel",
-      "target": "lib_constants_isbasechannel",
-      "confidence_score": 1.0
+      "target": "lib_constants_isbasechannel"
     },
     {
       "relation": "imports",
@@ -15109,9 +15029,9 @@
       "source_file": "lib/rooms.ts",
       "source_location": "L4",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "lib_rooms",
-      "target": "lib_db",
-      "confidence_score": 1.0
+      "target": "lib_db"
     },
     {
       "relation": "calls",
@@ -15428,9 +15348,9 @@
       "source_file": "lib/rooms.ts",
       "source_location": "L4",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "lib_rooms",
-      "target": "lib_db_db",
-      "confidence_score": 1.0
+      "target": "lib_db_db"
     },
     {
       "relation": "calls",
@@ -16232,9 +16152,9 @@
       "source_file": "lib/leads.ts",
       "source_location": "L13",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "lib_leads",
-      "target": "lib_llm",
-      "confidence_score": 1.0
+      "target": "lib_llm"
     },
     {
       "relation": "imports",
@@ -16243,9 +16163,9 @@
       "source_file": "lib/leads.ts",
       "source_location": "L13",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "lib_leads",
-      "target": "lib_llm_llmconfig",
-      "confidence_score": 1.0
+      "target": "lib_llm_llmconfig"
     },
     {
       "relation": "imports_from",
@@ -16451,9 +16371,9 @@
       "source_file": "lib/leads.ts",
       "source_location": "L61",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "lib_leads_searchweb",
-      "target": "lib_llm_llmconfig",
-      "confidence_score": 1.0
+      "target": "lib_llm_llmconfig"
     },
     {
       "relation": "calls",
@@ -16558,9 +16478,9 @@
       "source_file": "lib/llm.ts",
       "source_location": "L36",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "lib_llm",
-      "target": "lib_llm_dummy_keys",
-      "confidence_score": 1.0
+      "target": "lib_llm_dummy_keys"
     },
     {
       "relation": "contains",
@@ -16568,9 +16488,9 @@
       "source_file": "lib/llm.ts",
       "source_location": "L50",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "lib_llm",
-      "target": "lib_llm_env",
-      "confidence_score": 1.0
+      "target": "lib_llm_env"
     },
     {
       "relation": "contains",
@@ -16578,9 +16498,9 @@
       "source_file": "lib/llm.ts",
       "source_location": "L75",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "lib_llm",
-      "target": "lib_llm_isinvalidkeyerror",
-      "confidence_score": 1.0
+      "target": "lib_llm_isinvalidkeyerror"
     },
     {
       "relation": "contains",
@@ -16588,9 +16508,9 @@
       "source_file": "lib/llm.ts",
       "source_location": "L55",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "lib_llm",
-      "target": "lib_llm_keyisusable",
-      "confidence_score": 1.0
+      "target": "lib_llm_keyisusable"
     },
     {
       "relation": "contains",
@@ -16598,9 +16518,9 @@
       "source_file": "lib/llm.ts",
       "source_location": "L69",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "lib_llm",
-      "target": "lib_llm_llmclient",
-      "confidence_score": 1.0
+      "target": "lib_llm_llmclient"
     },
     {
       "relation": "contains",
@@ -16608,9 +16528,9 @@
       "source_file": "lib/llm.ts",
       "source_location": "L60",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "lib_llm",
-      "target": "lib_llm_llmconfig",
-      "confidence_score": 1.0
+      "target": "lib_llm_llmconfig"
     },
     {
       "relation": "contains",
@@ -16618,9 +16538,9 @@
       "source_file": "lib/llm.ts",
       "source_location": "L26",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "lib_llm",
-      "target": "lib_llm_llmrole",
-      "confidence_score": 1.0
+      "target": "lib_llm_llmrole"
     },
     {
       "relation": "imports_from",
@@ -16629,9 +16549,9 @@
       "source_file": "lib/orchestrator.ts",
       "source_location": "L11",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "lib_orchestrator",
-      "target": "lib_llm",
-      "confidence_score": 1.0
+      "target": "lib_llm"
     },
     {
       "relation": "imports_from",
@@ -16640,9 +16560,9 @@
       "source_file": "lib/specialists.ts",
       "source_location": "L6",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "lib_specialists",
-      "target": "lib_llm",
-      "confidence_score": 1.0
+      "target": "lib_llm"
     },
     {
       "relation": "calls",
@@ -16651,9 +16571,9 @@
       "source_file": "lib/llm.ts",
       "source_location": "L62",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "lib_llm_llmconfig",
-      "target": "lib_llm_env",
-      "confidence_score": 1.0
+      "target": "lib_llm_env"
     },
     {
       "relation": "calls",
@@ -16662,9 +16582,9 @@
       "source_file": "lib/llm.ts",
       "source_location": "L65",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "lib_llm_llmconfig",
-      "target": "lib_llm_keyisusable",
-      "confidence_score": 1.0
+      "target": "lib_llm_keyisusable"
     },
     {
       "relation": "imports",
@@ -16673,9 +16593,9 @@
       "source_file": "lib/orchestrator.ts",
       "source_location": "L11",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "lib_orchestrator",
-      "target": "lib_llm_llmclient",
-      "confidence_score": 1.0
+      "target": "lib_llm_llmclient"
     },
     {
       "relation": "calls",
@@ -16695,9 +16615,9 @@
       "source_file": "lib/specialists.ts",
       "source_location": "L6",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "lib_specialists",
-      "target": "lib_llm_llmclient",
-      "confidence_score": 1.0
+      "target": "lib_llm_llmclient"
     },
     {
       "relation": "calls",
@@ -16717,9 +16637,9 @@
       "source_file": "lib/orchestrator.ts",
       "source_location": "L11",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "lib_orchestrator",
-      "target": "lib_llm_isinvalidkeyerror",
-      "confidence_score": 1.0
+      "target": "lib_llm_isinvalidkeyerror"
     },
     {
       "relation": "calls",
@@ -16739,9 +16659,9 @@
       "source_file": "lib/specialists.ts",
       "source_location": "L6",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "lib_specialists",
-      "target": "lib_llm_isinvalidkeyerror",
-      "confidence_score": 1.0
+      "target": "lib_llm_isinvalidkeyerror"
     },
     {
       "relation": "calls",
@@ -17177,9 +17097,9 @@
       "source_file": "lib/messages.ts",
       "source_location": "L67",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "lib_messages",
-      "target": "lib_messages_isthreadroot",
-      "confidence_score": 1.0
+      "target": "lib_messages_isthreadroot"
     },
     {
       "relation": "contains",
@@ -17207,9 +17127,9 @@
       "source_file": "lib/messages.ts",
       "source_location": "L13",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "lib_messages",
-      "target": "lib_messages_normalize",
-      "confidence_score": 1.0
+      "target": "lib_messages_normalize"
     },
     {
       "relation": "contains",
@@ -17227,9 +17147,9 @@
       "source_file": "lib/messages.ts",
       "source_location": "L142",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "lib_messages",
-      "target": "lib_messages_parsethreadid",
-      "confidence_score": 1.0
+      "target": "lib_messages_parsethreadid"
     },
     {
       "relation": "contains",
@@ -17290,9 +17210,9 @@
       "source_file": "lib/messages.ts",
       "source_location": "L116",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "lib_messages_insertagentmessage",
-      "target": "lib_messages_normalize",
-      "confidence_score": 1.0
+      "target": "lib_messages_normalize"
     },
     {
       "relation": "calls",
@@ -17301,9 +17221,9 @@
       "source_file": "lib/messages.ts",
       "source_location": "L90",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "lib_messages_posthumanmessage",
-      "target": "lib_messages_normalize",
-      "confidence_score": 1.0
+      "target": "lib_messages_normalize"
     },
     {
       "relation": "calls",
@@ -17312,9 +17232,9 @@
       "source_file": "lib/messages.ts",
       "source_location": "L123",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "lib_messages_readmessage",
-      "target": "lib_messages_normalize",
-      "confidence_score": 1.0
+      "target": "lib_messages_normalize"
     },
     {
       "relation": "calls",
@@ -17422,9 +17342,9 @@
       "source_file": "lib/messages.ts",
       "source_location": "L158",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "lib_messages_parsepostbody",
-      "target": "lib_messages_parsethreadid",
-      "confidence_score": 1.0
+      "target": "lib_messages_parsethreadid"
     },
     {
       "relation": "imports",
@@ -17701,9 +17621,9 @@
       "source_file": "lib/orchestrator.ts",
       "source_location": "L15",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "lib_orchestrator",
-      "target": "lib_rooms",
-      "confidence_score": 1.0
+      "target": "lib_rooms"
     },
     {
       "relation": "imports",
@@ -17712,9 +17632,9 @@
       "source_file": "lib/orchestrator.ts",
       "source_location": "L15",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "lib_orchestrator",
-      "target": "lib_rooms_roomforchannel",
-      "confidence_score": 1.0
+      "target": "lib_rooms_roomforchannel"
     },
     {
       "relation": "imports_from",
@@ -19175,9 +19095,9 @@
       "source_file": "lib/rooms.ts",
       "source_location": "L51",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "lib_rooms",
-      "target": "lib_rooms_createroom",
-      "confidence_score": 1.0
+      "target": "lib_rooms_createroom"
     },
     {
       "relation": "contains",
@@ -19185,9 +19105,9 @@
       "source_file": "lib/rooms.ts",
       "source_location": "L33",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "lib_rooms",
-      "target": "lib_rooms_listrooms",
-      "confidence_score": 1.0
+      "target": "lib_rooms_listrooms"
     },
     {
       "relation": "contains",
@@ -19195,9 +19115,9 @@
       "source_file": "lib/rooms.ts",
       "source_location": "L39",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "lib_rooms",
-      "target": "lib_rooms_readroom",
-      "confidence_score": 1.0
+      "target": "lib_rooms_readroom"
     },
     {
       "relation": "contains",
@@ -19205,9 +19125,9 @@
       "source_file": "lib/rooms.ts",
       "source_location": "L12",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "lib_rooms",
-      "target": "lib_rooms_room",
-      "confidence_score": 1.0
+      "target": "lib_rooms_room"
     },
     {
       "relation": "contains",
@@ -19215,9 +19135,9 @@
       "source_file": "lib/rooms.ts",
       "source_location": "L46",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "lib_rooms",
-      "target": "lib_rooms_roomforchannel",
-      "confidence_score": 1.0
+      "target": "lib_rooms_roomforchannel"
     },
     {
       "relation": "contains",
@@ -19225,9 +19145,9 @@
       "source_file": "lib/rooms.ts",
       "source_location": "L20",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "lib_rooms",
-      "target": "lib_rooms_roomsummary",
-      "confidence_score": 1.0
+      "target": "lib_rooms_roomsummary"
     },
     {
       "relation": "contains",
@@ -19235,9 +19155,9 @@
       "source_file": "lib/rooms.ts",
       "source_location": "L24",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "lib_rooms",
-      "target": "lib_rooms_withchannel",
-      "confidence_score": 1.0
+      "target": "lib_rooms_withchannel"
     },
     {
       "relation": "calls",
@@ -19246,9 +19166,9 @@
       "source_file": "lib/rooms.ts",
       "source_location": "L67",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "lib_rooms_createroom",
-      "target": "lib_rooms_withchannel",
-      "confidence_score": 1.0
+      "target": "lib_rooms_withchannel"
     },
     {
       "relation": "calls",
@@ -19257,9 +19177,9 @@
       "source_file": "lib/rooms.ts",
       "source_location": "L43",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "lib_rooms_readroom",
-      "target": "lib_rooms_withchannel",
-      "confidence_score": 1.0
+      "target": "lib_rooms_withchannel"
     },
     {
       "relation": "calls",
@@ -19268,9 +19188,9 @@
       "source_file": "lib/rooms.ts",
       "source_location": "L75",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "lib_rooms_createroom",
-      "target": "lib_rooms_readroom",
-      "confidence_score": 1.0
+      "target": "lib_rooms_readroom"
     },
     {
       "relation": "calls",
@@ -19279,9 +19199,9 @@
       "source_file": "lib/rooms.ts",
       "source_location": "L48",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "lib_rooms_roomforchannel",
-      "target": "lib_rooms_readroom",
-      "confidence_score": 1.0
+      "target": "lib_rooms_readroom"
     },
     {
       "relation": "contains",
@@ -21067,46 +20987,6 @@
       "source_location": "L21",
       "weight": 1.0,
       "source": "doc_kit_brief",
-      "target": "prompts_finance"
-    },
-    {
-      "relation": "contains",
-      "confidence": "EXTRACTED",
-      "source_file": "kit/prompts/finance.md",
-      "source_location": "L1",
-      "weight": 1.0,
-      "confidence_score": 1.0,
-      "source": "prompts_finance",
-      "target": "prompts_finance_system_prompt_finance_agent"
-    },
-    {
-      "relation": "contains",
-      "confidence": "EXTRACTED",
-      "source_file": "kit/prompts/finance.md",
-      "source_location": "L29",
-      "weight": 1.0,
-      "confidence_score": 1.0,
-      "source": "prompts_finance_system_prompt_finance_agent",
-      "target": "prompts_finance_rules"
-    },
-    {
-      "relation": "contains",
-      "confidence": "EXTRACTED",
-      "source_file": "kit/prompts/finance.md",
-      "source_location": "L5",
-      "weight": 1.0,
-      "confidence_score": 1.0,
-      "source": "prompts_finance_system_prompt_finance_agent",
-      "target": "prompts_finance_task"
-    },
-    {
-      "relation": "references",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "source_file": "kit/BRIEF.md",
-      "source_location": "L21",
-      "weight": 1.0,
-      "source": "doc_kit_brief",
       "target": "prompts_leads"
     },
     {
@@ -21668,5 +21548,5 @@
       "source_file": "app/quotes/[id]/quote-detail.tsx"
     }
   ],
-  "built_at_commit": "c1fe840d59b66b0e7c44e73d22c725ad7624758a"
+  "built_at_commit": "eb507688f49f6b1f6c769082604362380d38385a"
 }

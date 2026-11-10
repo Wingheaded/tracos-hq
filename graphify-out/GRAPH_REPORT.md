@@ -1,16 +1,16 @@
 # Graph Report - tracos-hq  (2026-11-10)
 
 ## Corpus Check
-- 81 files · ~139,132 words
+- 84 files · ~142,371 words
 - Verdict: corpus is large enough that graph structure adds value.
 
 ## Summary
-- 648 nodes · 1371 edges · 40 communities (33 shown, 7 thin omitted)
-- Extraction: 97% EXTRACTED · 3% INFERRED · 0% AMBIGUOUS · INFERRED: 47 edges (avg confidence: 0.93)
+- 649 nodes · 1374 edges · 42 communities (32 shown, 10 thin omitted)
+- Extraction: 97% EXTRACTED · 3% INFERRED · 0% AMBIGUOUS · INFERRED: 38 edges (avg confidence: 0.94)
 - Token cost: 0 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `0cdcf73c`
+- Built from commit: `c1fe840d`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
@@ -54,30 +54,32 @@
 - [[_COMMUNITY_Community 37|Community 37]]
 - [[_COMMUNITY_Community 38|Community 38]]
 - [[_COMMUNITY_Community 39|Community 39]]
+- [[_COMMUNITY_Community 40|Community 40]]
+- [[_COMMUNITY_Community 41|Community 41]]
 
 ## God Nodes (most connected - your core abstractions)
-1. `db()` - 37 edges
-2. `currentActor()` - 20 edges
+1. `db()` - 43 edges
+2. `currentActor()` - 22 edges
 3. `proposeCrmWrite()` - 20 edges
-4. `createInPipedrive()` - 18 edges
-5. `enterFirst()` - 17 edges
-6. `consultSpecialist()` - 16 edges
-7. `compilerOptions` - 16 edges
+4. `enterFirst()` - 19 edges
+5. `createInPipedrive()` - 17 edges
+6. `compilerOptions` - 16 edges
+7. `ChatScreen()` - 15 edges
 8. `answerOrchestrator()` - 15 edges
-9. `ChatScreen()` - 14 edges
-10. `isChannel()` - 13 edges
+9. `consultSpecialist()` - 15 edges
+10. `isChannel()` - 14 edges
 
 ## Surprising Connections (you probably didn't know these)
 - `Rationale: Server-Side CRM Duplicate Prevention (Normalize company name, email, and domain before proposing leads to Pipedrive)` --rationale_for--> `proposeSelectedLeads()`  [INFERRED]
   README.md → lib/leads.ts
-- `How to Add Catalogues & Price Tables (kit/COMO-ADICIONAR-CATALOGOS-E-PRECOS.md)` --references--> `listSegmentCatalogSummary()`  [INFERRED]
-  kit/COMO-ADICIONAR-CATALOGOS-E-PRECOS.md → lib/quotes.ts
-- `Rationale: Deterministic SQL Quotes vs Indicative Brand Ranges (Separate JSON product knowledge from audited SQL price_items so AI never invents quote totals)` --rationale_for--> `matchingPriceTableBlock()`  [INFERRED]
-  kit/COMO-ADICIONAR-CATALOGOS-E-PRECOS.md → lib/specialists.ts
-- `01-esqueleto-chat.txt (Cursor Step 1 Chat & SQLite Prompt)` --documents--> `SQL Table: messages`  [EXTRACTED]
-  kit/prompts-cursor/01-esqueleto-chat.txt → supabase/schema.sql
-- `07-leads.txt (Cursor Step 7 Leads Prompt)` --documents--> `SQL Table: leads`  [INFERRED]
-  kit/prompts-cursor/07-leads.txt → supabase/schema.sql
+- `ApprovalsScreen()` --calls--> `POST()`  [INFERRED]
+  components/approvals-screen.tsx → app/api/approvals/[id]/route.ts
+- `ApprovalsScreen()` --calls--> `GET()`  [INFERRED]
+  components/approvals-screen.tsx → app/api/approvals/route.ts
+- `ApprovalsScreen()` --calls--> `POST()`  [INFERRED]
+  components/approvals-screen.tsx → app/api/approvals/route.ts
+- `ChatScreen()` --calls--> `POST()`  [INFERRED]
+  components/chat-screen.tsx → app/api/approvals/route.ts
 
 ## Import Cycles
 - None detected.
@@ -99,39 +101,39 @@
 - **Human-Gated Pipedrive CRM Approval Flow** — components_chat_screen_chatscreen, components_lead_table_leadtable, id_quote_detail_quotedetail, components_approvals_screen_approvalsscreen, propose_route_post, approvals_route_get, approvals_route_post, id_route_post, lib_approvals_proposecrmwrite, lib_approvals_decideapproval [EXTRACTED 1.00]
 - **Commercial Quote & Price Table Flow** — components_catalog_quotes_admin_catalogquotesadmin, id_page_quotedetailpage, id_quote_detail_quotedetail, quotes_route_get, quotes_route_post, id_route_get, id_route_patch, lib_quotes_listquotes, lib_quotes_addpriceitem, lib_quotes_getquotebyid, lib_quotes_updatequoteheader [EXTRACTED 1.00]
 
-## Communities (40 total, 7 thin omitted)
+## Communities (42 total, 10 thin omitted)
 
 ### Community 0 - "Community 0"
-Cohesion: 0.06
-Nodes (81): Agent & Pipedrive Rules (AGENTS.md), Traços HQ Project Overview & Architecture (README.md), APPROVAL_TYPES, ApprovalRecord, ApprovalStatus, ApprovalType, CrmMatch, CrmMatchKind (+73 more)
+Cohesion: 0.10
+Nodes (49): GET(), POST(), APPROVAL_TYPES, ApprovalRecord, ApprovalStatus, ApprovalType, CrmMatch, CrmMatchKind (+41 more)
 
 ### Community 1 - "Community 1"
-Cohesion: 0.19
-Nodes (11): AuthorType, ContinuableAgent, LEAD_SEGMENT_LABEL, LEAD_STATUS_LABEL, LeadBoardSearch, leadStatus(), leadTable, LeadTableRow (+3 more)
+Cohesion: 0.06
+Nodes (40): Home(), AgentMarkdown(), components, ChatMessage, ChatScreen(), EMPTY_MESSAGES, formatDay(), LoadState (+32 more)
 
 ### Community 2 - "Community 2"
 Cohesion: 0.06
-Nodes (52): GET(), proposeCasaMareVisit(), upcomingThursday(), lisbonDateLine(), productionNotFound(), prefersEnglish(), REPLY_LANGUAGE_RULE, QuoteCardSummary (+44 more)
+Nodes (56): Channel, lisbonDateLine(), cleanContact(), extractJsonObject(), httpUrl(), ParsedLead, parseLeadDocument(), SECTORS (+48 more)
 
 ### Community 3 - "Community 3"
-Cohesion: 0.07
-Nodes (47): CatalogQuotesAdmin(), How to Add Catalogues & Price Tables (kit/COMO-ADICIONAR-CATALOGOS-E-PRECOS.md), QuoteDetailPage(), formatEur(), QuoteDetail(), GET(), PATCH(), SpecialistName (+39 more)
+Cohesion: 0.11
+Nodes (29): AdminPage(), ApprovalsScreen(), CatalogQuotesAdmin(), QuoteDetailPage(), formatEur(), QuoteDetail(), GET(), PATCH() (+21 more)
 
 ### Community 4 - "Community 4"
 Cohesion: 0.14
-Nodes (26): Home(), GET(), POST(), ChatScreen(), POST(), POST(), currentActor(), enterFirst() (+18 more)
+Nodes (29): LeadsAdmin(), POST(), GET(), POST(), currentActor(), enterFirst(), isBaseChannel(), isChannel() (+21 more)
 
 ### Community 5 - "Community 5"
-Cohesion: 0.10
-Nodes (33): AdminPage(), ApprovalsScreen(), detail(), headline(), STATUS_LABEL, textValue(), TYPE_LABEL, logout() (+25 more)
+Cohesion: 0.14
+Nodes (24): detail(), headline(), STATUS_LABEL, textValue(), TYPE_LABEL, addDays(), collectHits(), explicitIsoDate() (+16 more)
 
 ### Community 6 - "Community 6"
-Cohesion: 0.17
-Nodes (22): createAccounts(), hasAccounts(), passwordMatches(), readLogin(), readPasswordMap(), isUserName(), UserName, USERS (+14 more)
+Cohesion: 0.14
+Nodes (25): logout(), useCurrentUser(), createAccounts(), hasAccounts(), passwordMatches(), readLogin(), readPasswordMap(), isUserName() (+17 more)
 
 ### Community 7 - "Community 7"
 Cohesion: 0.11
-Nodes (23): Backend, databaseUrl(), ensureReady(), globalForDb, asExecutor(), client(), connectionString(), executor() (+15 more)
+Nodes (24): Backend, databaseUrl(), ensureReady(), globalForDb, asExecutor(), client(), connectionString(), executor() (+16 more)
 
 ### Community 8 - "Community 8"
 Cohesion: 0.07
@@ -154,16 +156,16 @@ Cohesion: 0.20
 Nodes (9): agent, human_owner, name, segment, brands, comparison, price_policy, scope (+1 more)
 
 ### Community 13 - "Community 13"
-Cohesion: 0.20
-Nodes (9): agent, human_owner, name, segment, brands, comparison, price_policy, scope (+1 more)
+Cohesion: 0.22
+Nodes (8): agent, human_owner, name, segment, brands, comparison, price_policy, scope
 
 ### Community 14 - "Community 14"
-Cohesion: 0.20
-Nodes (9): agent, human_owner, name, segment, brands, comparison, price_policy, scope (+1 more)
+Cohesion: 0.22
+Nodes (8): agent, human_owner, name, segment, brands, comparison, price_policy, scope
 
 ### Community 15 - "Community 15"
-Cohesion: 0.15
-Nodes (12): agent, human_owner, name, segment, brands, comparison, price_policy, price_samples (+4 more)
+Cohesion: 0.17
+Nodes (11): agent, human_owner, name, segment, brands, comparison, price_policy, price_samples (+3 more)
 
 ### Community 16 - "Community 16"
 Cohesion: 0.33
@@ -178,16 +180,16 @@ Cohesion: 0.07
 Nodes (27): 1.1 Criar a pasta do projeto, 1.2 Abrir no Cursor, 1.3 Primeiro prompt: ler o kit, sem construir nada, 1.4 Chaves, 3.1 Congelar o código (5 min), 3.2 Limpar e preparar os dados da demo (20 min), 3.3 Fazer a demo completa uma vez, a cronometrar (15 min), 3.4 Gravar o vídeo de segurança (20 min) (+19 more)
 
 ### Community 22 - "Community 22"
-Cohesion: 0.20
-Nodes (15): extractJsonObject(), attachSearchMessage(), saveSearch(), answerLeads(), backupLeads(), DUMMY_KEYS, instructions(), keyIsUsable() (+7 more)
+Cohesion: 0.36
+Nodes (8): RoomChannel, roomIdFromChannel(), createRoom(), readRoom(), Room, roomForChannel(), RoomSummary, withChannel()
 
 ### Community 23 - "Community 23"
-Cohesion: 0.13
-Nodes (11): AgentMarkdown(), components, ChatMessage, EMPTY_MESSAGES, LoadState, LeadTable(), SSE Agent Stream Protocol, AGENTS (+3 more)
+Cohesion: 0.08
+Nodes (43): GET(), Traços HQ Project Overview & Architecture (README.md), proposeCasaMareVisit(), upcomingThursday(), productionNotFound(), runTool(), asList(), config() (+35 more)
 
 ### Community 24 - "Community 24"
-Cohesion: 0.18
-Nodes (13): ParsedLead, asStatus(), LeadRow, parseSegments(), patchMessageStatus(), readStoredLead(), setLeadStatus(), STATUSES (+5 more)
+Cohesion: 0.22
+Nodes (7): databaseUrl, deleteOrder, envPath, insertOrder, sql, sqlite, sqlitePath
 
 ### Community 25 - "Community 25"
 Cohesion: 0.20
@@ -198,16 +200,12 @@ Cohesion: 0.20
 Nodes (9): Demo, Design rules, Repository map, Run it locally, Stack, The problem, Traços HQ, What it does (+1 more)
 
 ### Community 27 - "Community 27"
-Cohesion: 0.36
-Nodes (7): cleanContact(), httpUrl(), limitLeadSegments(), parseLeadDocument(), SECTORS, SEGMENT_CUES, SEGMENTS
+Cohesion: 0.33
+Nodes (6): CRM rules, How you work, Rules, System prompt: Orchestrator, Tools, Your team
 
 ### Community 28 - "Community 28"
 Cohesion: 0.25
 Nodes (7): 1. The problem [0:00 to 0:45], 2. The solution [0:45 to 1:30], 3. Live demo [1:30 to 3:30], 4. How it is built [3:30 to 4:00], 5. Impact and next steps [4:00 to 4:40], Likely jury questions, Traços HQ: 5-minute pitch (English)
-
-### Community 29 - "Community 29"
-Cohesion: 0.53
-Nodes (5): isSpecialistName(), continuationAgent(), mentionedSpecialists(), answerSpecialist(), POST()
 
 ### Community 30 - "Community 30"
 Cohesion: 0.40
@@ -230,24 +228,24 @@ Cohesion: 0.50
 Nodes (3): 1. Mapa de Pastas por Segmento e Comercial, 2. Como adicionar novos preços, Onde adicionar Catálogos e Tabelas de Preços na Traços HQ
 
 ## Knowledge Gaps
-- **229 isolated node(s):** `PreToolUse`, `PreToolUse`, `figtree`, `aboreto`, `metadata` (+224 more)
+- **225 isolated node(s):** `PreToolUse`, `PreToolUse`, `figtree`, `aboreto`, `metadata` (+220 more)
   These have ≤1 connection - possible missing edges or undocumented components.
-- **7 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
+- **10 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
 
 ## Suggested Questions
 _Questions this graph is uniquely positioned to answer:_
 
-- **Why does `readCatalog()` connect `Community 2` to `Community 10`, `Community 12`, `Community 13`, `Community 14`, `Community 15`?**
-  _High betweenness centrality (0.092) - this node is a cross-community bridge._
-- **Why does `db()` connect `Community 0` to `Community 2`, `Community 3`, `Community 4`, `Community 5`, `Community 6`, `Community 7`, `Community 22`, `Community 24`?**
-  _High betweenness centrality (0.040) - this node is a cross-community bridge._
-- **Why does `Cursor Build Brief & MVP Specification (kit/BRIEF.md)` connect `Community 17` to `Community 32`, `Community 33`, `Community 2`, `Community 11`?**
-  _High betweenness centrality (0.033) - this node is a cross-community bridge._
+- **Why does `readCatalog()` connect `Community 12` to `Community 2`, `Community 10`, `Community 13`, `Community 14`, `Community 15`?**
+  _High betweenness centrality (0.085) - this node is a cross-community bridge._
+- **Why does `db()` connect `Community 0` to `Community 1`, `Community 2`, `Community 3`, `Community 4`, `Community 6`, `Community 7`, `Community 22`?**
+  _High betweenness centrality (0.053) - this node is a cross-community bridge._
+- **Why does `Cursor Build Brief & MVP Specification (kit/BRIEF.md)` connect `Community 17` to `Community 32`, `Community 33`, `Community 11`, `Community 23`?**
+  _High betweenness centrality (0.031) - this node is a cross-community bridge._
 - **What connects `PreToolUse`, `PreToolUse`, `figtree` to the rest of the system?**
-  _230 weakly-connected nodes found - possible documentation gaps or missing edges._
+  _226 weakly-connected nodes found - possible documentation gaps or missing edges._
 - **Should `Community 0` be split into smaller, more focused modules?**
-  _Cohesion score 0.05581395348837209 - nodes in this community are weakly interconnected._
+  _Cohesion score 0.09803921568627451 - nodes in this community are weakly interconnected._
+- **Should `Community 1` be split into smaller, more focused modules?**
+  _Cohesion score 0.05819209039548023 - nodes in this community are weakly interconnected._
 - **Should `Community 2` be split into smaller, more focused modules?**
-  _Cohesion score 0.055178652193577565 - nodes in this community are weakly interconnected._
-- **Should `Community 3` be split into smaller, more focused modules?**
-  _Cohesion score 0.07456140350877193 - nodes in this community are weakly interconnected._
+  _Cohesion score 0.05875251509054326 - nodes in this community are weakly interconnected._

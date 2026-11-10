@@ -8,25 +8,14 @@ import { isApprovalType } from "@/lib/approval";
 import { SPECIALISTS, type Channel, type SpecialistName, type UserName } from "@/lib/constants";
 import { lisbonDateLine, settleActivityDueDate } from "@/lib/dates";
 import { prefersEnglish, REPLY_LANGUAGE_RULE } from "@/lib/locale";
+import { isInvalidKeyError, llmClient } from "@/lib/llm";
 import { isTimeout } from "@/lib/timeout";
 import { PRICE_PRESENTATION_RULE, consultSpecialist } from "@/lib/specialists";
 import { insertAgentMessage, recentMessages } from "@/lib/messages";
+import { roomForChannel } from "@/lib/rooms";
 import type { Message, QuoteCardSummary } from "@/lib/message";
 import { crmGetClient, crmSearch } from "@/lib/pipedrive";
 import { createQuoteDraft, searchPriceItems, type CreateQuoteLineInput } from "@/lib/quotes";
-
-const DUMMY_KEYS = new Set([
-  "changeme",
-  "change-me",
-  "your-key",
-  "your_key",
-  "your-api-key",
-  "todo",
-  "xxx",
-  "xai-xxx",
-  "sk-xxx",
-  "replace-me",
-]);
 
 const CONSULTED_SEGMENT: Record<SpecialistName, string> = {
   Daniel: "iluminação",
@@ -156,23 +145,6 @@ const tools: OpenAI.Chat.Completions.ChatCompletionTool[] = [
   },
 ];
 
-function keyIsUsable(key: string | undefined): key is string {
-  if (!key) return false;
-  const trimmed = key.trim();
-  if (!trimmed) return false;
-  return !DUMMY_KEYS.has(trimmed.toLowerCase());
-}
-
-function isInvalidKeyError(error: unknown) {
-  if (error instanceof OpenAI.APIError && (error.status === 401 || error.status === 403)) return true;
-  if (typeof error === "object" && error && "status" in error) {
-    const status = Number((error as { status?: number }).status);
-    if (status === 401 || status === 403) return true;
-  }
-  if (!(error instanceof Error)) return false;
-  return /api key|unauthorized|authentication/i.test(error.message);
-}
-
 function safeError(error: unknown) {
   const detail = error instanceof Error ? error.message : "The tool failed.";
   if (/api key|bearer|authorization|token/i.test(detail)) return "The request failed.";
@@ -187,14 +159,14 @@ async function emitText(text: string, onDelta: (text: string) => void) {
   }
 }
 
-function systemPrompt() {
+function systemPrompt(roomContext = "") {
   const prompt = fs.readFileSync(path.join(process.cwd(), "kit", "prompts", "orchestrator.md"), "utf8").trim();
-  return `${prompt}\n\n${lisbonDateLine()}\n\n${PRICE_PRESENTATION_RULE}\n\n${REPLY_LANGUAGE_RULE}\n\nThe channel transcript follows. Answer the latest message and use earlier messages as context. If the latest message is only a greeting or a check that you are there, and an earlier request is still open, continue that request. Do not ask again for something the user already answered.`;
+  return `${prompt}\n\n${lisbonDateLine()}\n\n${PRICE_PRESENTATION_RULE}\n\n${REPLY_LANGUAGE_RULE}\n\nThe channel transcript follows. Answer the latest message and use earlier messages as context. If the latest message is only a greeting or a check that you are there, and an earlier request is still open, continue that request. Do not ask again for something the user already answered.${roomContext}`;
 }
 
-async function channelTranscript(channel: Channel): Promise<OpenAI.Chat.Completions.ChatCompletionMessageParam[]> {
+async function channelTranscript(channel: Channel, threadId?: number): Promise<OpenAI.Chat.Completions.ChatCompletionMessageParam[]> {
   const transcript: OpenAI.Chat.Completions.ChatCompletionMessageParam[] = [];
-  for (const message of await recentMessages(channel)) {
+  for (const message of await recentMessages(channel, 12, threadId)) {
     const text = message.content.trim();
     if (!text) continue;
     if (message.author_type === "agent" && message.author === "Orchestrator") {
@@ -457,12 +429,12 @@ export async function answerOrchestrator(input: {
   channel: Channel;
   content: string;
   createdBy: UserName;
+  threadId?: number;
   onDelta: (text: string) => void;
   onStatus?: (text: string) => void;
   onConsulted?: (names: string[]) => void;
 }): Promise<Message> {
-  const apiKey = process.env.XAI_API_KEY;
-  const model = process.env.XAI_MODEL?.trim();
+  const llm = llmClient("orchestrator");
   const english = prefersEnglish(input.content);
   const fallback = english
     ? "I can't reach the model right now, so I haven't consulted the team."
@@ -484,15 +456,21 @@ export async function answerOrchestrator(input: {
   };
 
   let answer = "";
-  if (!keyIsUsable(apiKey) || !model) {
+  if (!llm) {
     answer = fallback;
     await finish(answer);
   } else {
-    const client = new OpenAI({ apiKey: apiKey.trim(), baseURL: "https://api.x.ai/v1" });
+    const { client, model } = llm;
     const deadline = Date.now() + 180_000;
-    const transcript = await channelTranscript(input.channel);
+    const transcript = await channelTranscript(input.channel, input.threadId);
+    const room = await roomForChannel(input.channel);
+    const roomContext = room
+      ? `\n\nThis conversation happens in the room of the client "${room.name}"${
+          room.pipedrive_org_id ? ` (Pipedrive organization id ${room.pipedrive_org_id})` : ""
+        }. Unless the user names another client, every request is about this client. When you need CRM history, read this organization directly and do not ask which client.`
+      : "";
     const messages: OpenAI.Chat.Completions.ChatCompletionMessageParam[] = [
-      { role: "system", content: systemPrompt() },
+      { role: "system", content: systemPrompt(roomContext) },
       ...(transcript.length > 0 ? transcript : [{ role: "user" as const, content: input.content }]),
     ];
 
@@ -583,6 +561,7 @@ export async function answerOrchestrator(input: {
     channel: input.channel,
     author: "Orchestrator",
     content: answer.trim(),
+    threadId: input.threadId,
     meta: Object.keys(metaObj).length > 0 ? metaObj : null,
   });
 }

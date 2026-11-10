@@ -11,6 +11,8 @@ export type Message = {
   content: string;
   meta_json: string | null;
   created_at: string;
+  /** id da mensagem que abriu o assunto; null quando esta mensagem abre um assunto. */
+  thread_id: number | null;
 };
 
 export type SpecialistStreamEvent =

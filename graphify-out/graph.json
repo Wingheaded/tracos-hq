@@ -369,7 +369,7 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "admin_page",
-      "community": 5,
+      "community": 3,
       "norm_label": "page.tsx"
     },
     {
@@ -379,7 +379,7 @@
       "source_location": "L3",
       "_origin": "ast",
       "id": "admin_page_adminpage",
-      "community": 5,
+      "community": 3,
       "norm_label": "adminpage()"
     },
     {
@@ -409,7 +409,7 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "approvals_route",
-      "community": 4,
+      "community": 0,
       "norm_label": "route.ts"
     },
     {
@@ -419,7 +419,7 @@
       "source_location": "L8",
       "_origin": "ast",
       "id": "approvals_route_get",
-      "community": 4,
+      "community": 0,
       "norm_label": "get()"
     },
     {
@@ -429,7 +429,7 @@
       "source_location": "L15",
       "_origin": "ast",
       "id": "approvals_route_post",
-      "community": 4,
+      "community": 0,
       "norm_label": "post()"
     },
     {
@@ -439,7 +439,7 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "test_route",
-      "community": 2,
+      "community": 23,
       "norm_label": "route.ts"
     },
     {
@@ -449,7 +449,7 @@
       "source_location": "L5",
       "_origin": "ast",
       "id": "test_route_post",
-      "community": 2,
+      "community": 23,
       "norm_label": "post()"
     },
     {
@@ -459,7 +459,7 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "crm_test_route",
-      "community": 2,
+      "community": 23,
       "norm_label": "route.ts"
     },
     {
@@ -469,7 +469,7 @@
       "source_location": "L4",
       "_origin": "ast",
       "id": "crm_test_route_get",
-      "community": 2,
+      "community": 23,
       "norm_label": "get()"
     },
     {
@@ -516,7 +516,7 @@
       "label": "safeError()",
       "file_type": "code",
       "source_file": "app/api/leads/route.ts",
-      "source_location": "L9",
+      "source_location": "L10",
       "_origin": "ast",
       "id": "leads_route_safeerror",
       "community": 4,
@@ -526,17 +526,17 @@
       "label": "GET()",
       "file_type": "code",
       "source_file": "app/api/leads/route.ts",
-      "source_location": "L15",
+      "source_location": "L16",
       "_origin": "ast",
       "id": "leads_route_get",
-      "community": 5,
+      "community": 4,
       "norm_label": "get()"
     },
     {
       "label": "POST()",
       "file_type": "code",
       "source_file": "app/api/leads/route.ts",
-      "source_location": "L28",
+      "source_location": "L29",
       "_origin": "ast",
       "id": "leads_route_post",
       "community": 4,
@@ -556,7 +556,7 @@
       "label": "GET()",
       "file_type": "code",
       "source_file": "app/api/messages/route.ts",
-      "source_location": "L5",
+      "source_location": "L7",
       "_origin": "ast",
       "id": "messages_route_get",
       "community": 4,
@@ -566,7 +566,7 @@
       "label": "POST()",
       "file_type": "code",
       "source_file": "app/api/messages/route.ts",
-      "source_location": "L17",
+      "source_location": "L22",
       "_origin": "ast",
       "id": "messages_route_post",
       "community": 4,
@@ -586,7 +586,7 @@
       "label": "POST()",
       "file_type": "code",
       "source_file": "app/api/orchestrator/route.ts",
-      "source_location": "L8",
+      "source_location": "L9",
       "_origin": "ast",
       "id": "orchestrator_route_post",
       "community": 4,
@@ -629,7 +629,7 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "quotes_route",
-      "community": 4,
+      "community": 3,
       "norm_label": "route.ts"
     },
     {
@@ -649,6 +649,36 @@
       "source_location": "L31",
       "_origin": "ast",
       "id": "quotes_route_post",
+      "community": 3,
+      "norm_label": "post()"
+    },
+    {
+      "label": "route.ts",
+      "file_type": "code",
+      "source_file": "app/api/rooms/route.ts",
+      "source_location": "L1",
+      "_origin": "ast",
+      "id": "rooms_route",
+      "community": 4,
+      "norm_label": "route.ts"
+    },
+    {
+      "label": "GET()",
+      "file_type": "code",
+      "source_file": "app/api/rooms/route.ts",
+      "source_location": "L7",
+      "_origin": "ast",
+      "id": "rooms_route_get",
+      "community": 4,
+      "norm_label": "get()"
+    },
+    {
+      "label": "POST()",
+      "file_type": "code",
+      "source_file": "app/api/rooms/route.ts",
+      "source_location": "L28",
+      "_origin": "ast",
+      "id": "rooms_route_post",
       "community": 4,
       "norm_label": "post()"
     },
@@ -699,7 +729,7 @@
       "source_location": "L60",
       "_origin": "ast",
       "id": "session_route_delete",
-      "community": 5,
+      "community": 6,
       "norm_label": "delete()"
     },
     {
@@ -709,17 +739,17 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "specialists_route",
-      "community": 29,
+      "community": 1,
       "norm_label": "route.ts"
     },
     {
       "label": "POST()",
       "file_type": "code",
       "source_file": "app/api/specialists/route.ts",
-      "source_location": "L7",
+      "source_location": "L8",
       "_origin": "ast",
       "id": "specialists_route_post",
-      "community": 29,
+      "community": 1,
       "norm_label": "post()"
     },
     {
@@ -839,7 +869,7 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "app_page",
-      "community": 4,
+      "community": 1,
       "norm_label": "page.tsx"
     },
     {
@@ -849,7 +879,7 @@
       "source_location": "L3",
       "_origin": "ast",
       "id": "app_page_home",
-      "community": 4,
+      "community": 1,
       "norm_label": "home()"
     },
     {
@@ -909,7 +939,7 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "components_agent_markdown",
-      "community": 23,
+      "community": 1,
       "norm_label": "agent-markdown.tsx"
     },
     {
@@ -919,7 +949,7 @@
       "source_location": "L7",
       "_origin": "ast",
       "id": "components_agent_markdown_components",
-      "community": 23,
+      "community": 1,
       "norm_label": "components"
     },
     {
@@ -929,7 +959,7 @@
       "source_location": "L27",
       "_origin": "ast",
       "id": "components_agent_markdown_agentmarkdown",
-      "community": 23,
+      "community": 1,
       "norm_label": "agentmarkdown()"
     },
     {
@@ -999,7 +1029,7 @@
       "source_location": "L51",
       "_origin": "ast",
       "id": "components_approvals_screen_approvalsscreen",
-      "community": 5,
+      "community": 3,
       "norm_label": "approvalsscreen()"
     },
     {
@@ -1049,78 +1079,148 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "components_chat_screen",
-      "community": 23,
+      "community": 1,
       "norm_label": "chat-screen.tsx"
     },
     {
       "label": "formatTime()",
       "file_type": "code",
       "source_file": "components/chat-screen.tsx",
-      "source_location": "L24",
+      "source_location": "L35",
       "_origin": "ast",
       "id": "components_chat_screen_formattime",
-      "community": 23,
+      "community": 1,
       "norm_label": "formattime()"
+    },
+    {
+      "label": "formatDay()",
+      "file_type": "code",
+      "source_file": "components/chat-screen.tsx",
+      "source_location": "L46",
+      "_origin": "ast",
+      "id": "components_chat_screen_formatday",
+      "community": 1,
+      "norm_label": "formatday()"
     },
     {
       "label": "agentDetail()",
       "file_type": "code",
       "source_file": "components/chat-screen.tsx",
-      "source_location": "L35",
+      "source_location": "L52",
       "_origin": "ast",
       "id": "components_chat_screen_agentdetail",
-      "community": 23,
+      "community": 1,
       "norm_label": "agentdetail()"
     },
     {
       "label": "ChatMessage",
       "file_type": "code",
       "source_file": "components/chat-screen.tsx",
-      "source_location": "L39",
+      "source_location": "L56",
       "_origin": "ast",
       "id": "components_chat_screen_chatmessage",
-      "community": 23,
+      "community": 1,
       "norm_label": "chatmessage"
     },
     {
       "label": "EMPTY_MESSAGES",
       "file_type": "code",
       "source_file": "components/chat-screen.tsx",
-      "source_location": "L41",
+      "source_location": "L58",
       "_origin": "ast",
       "id": "components_chat_screen_empty_messages",
-      "community": 23,
+      "community": 1,
       "norm_label": "empty_messages"
     },
     {
       "label": "LoadState",
       "file_type": "code",
       "source_file": "components/chat-screen.tsx",
-      "source_location": "L43",
+      "source_location": "L60",
       "_origin": "ast",
       "id": "components_chat_screen_loadstate",
-      "community": 23,
+      "community": 1,
       "norm_label": "loadstate"
+    },
+    {
+      "label": "Scope",
+      "file_type": "code",
+      "source_file": "components/chat-screen.tsx",
+      "source_location": "L66",
+      "_origin": "ast",
+      "id": "components_chat_screen_scope",
+      "community": 1,
+      "norm_label": "scope"
+    },
+    {
+      "label": "mergeMessages()",
+      "file_type": "code",
+      "source_file": "components/chat-screen.tsx",
+      "source_location": "L69",
+      "_origin": "ast",
+      "id": "components_chat_screen_mergemessages",
+      "community": 1,
+      "norm_label": "mergemessages()"
+    },
+    {
+      "label": "withoutDuplicates()",
+      "file_type": "code",
+      "source_file": "components/chat-screen.tsx",
+      "source_location": "L76",
+      "_origin": "ast",
+      "id": "components_chat_screen_withoutduplicates",
+      "community": 1,
+      "norm_label": "withoutduplicates()"
     },
     {
       "label": "readSpecialistStream()",
       "file_type": "code",
       "source_file": "components/chat-screen.tsx",
-      "source_location": "L49",
+      "source_location": "L85",
       "_origin": "ast",
       "id": "components_chat_screen_readspecialiststream",
-      "community": 23,
+      "community": 1,
       "norm_label": "readspecialiststream()"
     },
     {
       "label": "ChatScreen()",
       "file_type": "code",
       "source_file": "components/chat-screen.tsx",
-      "source_location": "L72",
+      "source_location": "L108",
       "_origin": "ast",
       "id": "components_chat_screen_chatscreen",
-      "community": 4,
+      "community": 1,
       "norm_label": "chatscreen()"
+    },
+    {
+      "label": "ChannelButton()",
+      "file_type": "code",
+      "source_file": "components/chat-screen.tsx",
+      "source_location": "L811",
+      "_origin": "ast",
+      "id": "components_chat_screen_channelbutton",
+      "community": 1,
+      "norm_label": "channelbutton()"
+    },
+    {
+      "label": "Composer()",
+      "file_type": "code",
+      "source_file": "components/chat-screen.tsx",
+      "source_location": "L834",
+      "_origin": "ast",
+      "id": "components_chat_screen_composer",
+      "community": 1,
+      "norm_label": "composer()"
+    },
+    {
+      "label": "NewRoomForm()",
+      "file_type": "code",
+      "source_file": "components/chat-screen.tsx",
+      "source_location": "L912",
+      "_origin": "ast",
+      "id": "components_chat_screen_newroomform",
+      "community": 1,
+      "norm_label": "newroomform()"
     },
     {
       "label": "current-user.tsx",
@@ -1129,7 +1229,7 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "components_current_user",
-      "community": 5,
+      "community": 6,
       "norm_label": "current-user.tsx"
     },
     {
@@ -1139,7 +1239,7 @@
       "source_location": "L6",
       "_origin": "ast",
       "id": "components_current_user_usecurrentuser",
-      "community": 5,
+      "community": 6,
       "norm_label": "usecurrentuser()"
     },
     {
@@ -1149,7 +1249,7 @@
       "source_location": "L26",
       "_origin": "ast",
       "id": "components_current_user_logout",
-      "community": 5,
+      "community": 6,
       "norm_label": "logout()"
     },
     {
@@ -1179,7 +1279,7 @@
       "source_location": "L16",
       "_origin": "ast",
       "id": "components_lead_table_leadtable",
-      "community": 23,
+      "community": 1,
       "norm_label": "leadtable()"
     },
     {
@@ -1219,7 +1319,7 @@
       "source_location": "L30",
       "_origin": "ast",
       "id": "components_leads_admin_leadsadmin",
-      "community": 5,
+      "community": 4,
       "norm_label": "leadsadmin()"
     },
     {
@@ -2169,7 +2269,7 @@
       "source_location": "L247",
       "_origin": "ast",
       "id": "lib_approvals_listapprovals",
-      "community": 4,
+      "community": 0,
       "norm_label": "listapprovals()"
     },
     {
@@ -2329,7 +2429,7 @@
       "source_location": "L546",
       "_origin": "ast",
       "id": "lib_approvals_upcomingthursday",
-      "community": 2,
+      "community": 23,
       "norm_label": "upcomingthursday()"
     },
     {
@@ -2339,7 +2439,7 @@
       "source_location": "L555",
       "_origin": "ast",
       "id": "lib_approvals_proposecasamarevisit",
-      "community": 2,
+      "community": 23,
       "norm_label": "proposecasamarevisit()"
     },
     {
@@ -2359,24 +2459,54 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "lib_constants_channels",
-      "community": 23,
+      "community": 1,
       "norm_label": "channels"
+    },
+    {
+      "label": "BaseChannel",
+      "file_type": "code",
+      "source_file": "lib/constants.ts",
+      "source_location": "L8",
+      "_origin": "ast",
+      "id": "lib_constants_basechannel",
+      "community": 3,
+      "norm_label": "basechannel"
+    },
+    {
+      "label": "RoomChannel",
+      "file_type": "code",
+      "source_file": "lib/constants.ts",
+      "source_location": "L11",
+      "_origin": "ast",
+      "id": "lib_constants_roomchannel",
+      "community": 22,
+      "norm_label": "roomchannel"
     },
     {
       "label": "Channel",
       "file_type": "code",
       "source_file": "lib/constants.ts",
-      "source_location": "L8",
+      "source_location": "L13",
       "_origin": "ast",
       "id": "lib_constants_channel",
-      "community": 4,
+      "community": 2,
       "norm_label": "channel"
+    },
+    {
+      "label": "roomIdFromChannel()",
+      "file_type": "code",
+      "source_file": "lib/constants.ts",
+      "source_location": "L17",
+      "_origin": "ast",
+      "id": "lib_constants_roomidfromchannel",
+      "community": 22,
+      "norm_label": "roomidfromchannel()"
     },
     {
       "label": "USERS",
       "file_type": "code",
       "source_file": "lib/constants.ts",
-      "source_location": "L10",
+      "source_location": "L22",
       "_origin": "ast",
       "id": "lib_constants_users",
       "community": 6,
@@ -2386,7 +2516,7 @@
       "label": "UserName",
       "file_type": "code",
       "source_file": "lib/constants.ts",
-      "source_location": "L12",
+      "source_location": "L24",
       "_origin": "ast",
       "id": "lib_constants_username",
       "community": 6,
@@ -2396,17 +2526,17 @@
       "label": "AGENTS",
       "file_type": "code",
       "source_file": "lib/constants.ts",
-      "source_location": "L14",
+      "source_location": "L26",
       "_origin": "ast",
       "id": "lib_constants_agents",
-      "community": 23,
+      "community": 1,
       "norm_label": "agents"
     },
     {
       "label": "SPECIALISTS",
       "file_type": "code",
       "source_file": "lib/constants.ts",
-      "source_location": "L25",
+      "source_location": "L37",
       "_origin": "ast",
       "id": "lib_constants_specialists",
       "community": 3,
@@ -2416,7 +2546,7 @@
       "label": "SpecialistName",
       "file_type": "code",
       "source_file": "lib/constants.ts",
-      "source_location": "L33",
+      "source_location": "L45",
       "_origin": "ast",
       "id": "lib_constants_specialistname",
       "community": 3,
@@ -2426,17 +2556,27 @@
       "label": "isSpecialistName()",
       "file_type": "code",
       "source_file": "lib/constants.ts",
-      "source_location": "L35",
+      "source_location": "L47",
       "_origin": "ast",
       "id": "lib_constants_isspecialistname",
-      "community": 29,
+      "community": 1,
       "norm_label": "isspecialistname()"
+    },
+    {
+      "label": "isBaseChannel()",
+      "file_type": "code",
+      "source_file": "lib/constants.ts",
+      "source_location": "L51",
+      "_origin": "ast",
+      "id": "lib_constants_isbasechannel",
+      "community": 4,
+      "norm_label": "isbasechannel()"
     },
     {
       "label": "isChannel()",
       "file_type": "code",
       "source_file": "lib/constants.ts",
-      "source_location": "L39",
+      "source_location": "L55",
       "_origin": "ast",
       "id": "lib_constants_ischannel",
       "community": 4,
@@ -2446,7 +2586,7 @@
       "label": "isUserName()",
       "file_type": "code",
       "source_file": "lib/constants.ts",
-      "source_location": "L43",
+      "source_location": "L59",
       "_origin": "ast",
       "id": "lib_constants_isusername",
       "community": 6,
@@ -2676,7 +2816,7 @@
       "label": "Sql",
       "file_type": "code",
       "source_file": "lib/db-postgres.ts",
-      "source_location": "L124",
+      "source_location": "L137",
       "_origin": "ast",
       "id": "lib_db_postgres_sql",
       "community": 7,
@@ -2686,7 +2826,7 @@
       "label": "globalForPg",
       "file_type": "code",
       "source_file": "lib/db-postgres.ts",
-      "source_location": "L126",
+      "source_location": "L139",
       "_origin": "ast",
       "id": "lib_db_postgres_globalforpg",
       "community": 7,
@@ -2696,7 +2836,7 @@
       "label": "connectionString()",
       "file_type": "code",
       "source_file": "lib/db-postgres.ts",
-      "source_location": "L128",
+      "source_location": "L141",
       "_origin": "ast",
       "id": "lib_db_postgres_connectionstring",
       "community": 7,
@@ -2706,7 +2846,7 @@
       "label": "client()",
       "file_type": "code",
       "source_file": "lib/db-postgres.ts",
-      "source_location": "L134",
+      "source_location": "L147",
       "_origin": "ast",
       "id": "lib_db_postgres_client",
       "community": 7,
@@ -2716,7 +2856,7 @@
       "label": "toPg()",
       "file_type": "code",
       "source_file": "lib/db-postgres.ts",
-      "source_location": "L155",
+      "source_location": "L169",
       "_origin": "ast",
       "id": "lib_db_postgres_topg",
       "community": 7,
@@ -2726,7 +2866,7 @@
       "label": "asExecutor()",
       "file_type": "code",
       "source_file": "lib/db-postgres.ts",
-      "source_location": "L160",
+      "source_location": "L174",
       "_origin": "ast",
       "id": "lib_db_postgres_asexecutor",
       "community": 7,
@@ -2736,7 +2876,7 @@
       "label": "executor()",
       "file_type": "code",
       "source_file": "lib/db-postgres.ts",
-      "source_location": "L178",
+      "source_location": "L192",
       "_origin": "ast",
       "id": "lib_db_postgres_executor",
       "community": 7,
@@ -2746,7 +2886,7 @@
       "label": "transaction()",
       "file_type": "code",
       "source_file": "lib/db-postgres.ts",
-      "source_location": "L182",
+      "source_location": "L196",
       "_origin": "ast",
       "id": "lib_db_postgres_transaction",
       "community": 7,
@@ -2756,10 +2896,10 @@
       "label": "migrate()",
       "file_type": "code",
       "source_file": "lib/db-postgres.ts",
-      "source_location": "L186",
+      "source_location": "L200",
       "_origin": "ast",
       "id": "lib_db_postgres_migrate",
-      "community": 3,
+      "community": 7,
       "norm_label": "migrate()"
     },
     {
@@ -2776,7 +2916,7 @@
       "label": "Sqlite",
       "file_type": "code",
       "source_file": "lib/db-sqlite.ts",
-      "source_location": "L126",
+      "source_location": "L135",
       "_origin": "ast",
       "id": "lib_db_sqlite_sqlite",
       "community": 7,
@@ -2786,7 +2926,7 @@
       "label": "globalForSqlite",
       "file_type": "code",
       "source_file": "lib/db-sqlite.ts",
-      "source_location": "L128",
+      "source_location": "L137",
       "_origin": "ast",
       "id": "lib_db_sqlite_globalforsqlite",
       "community": 7,
@@ -2796,7 +2936,7 @@
       "label": "file()",
       "file_type": "code",
       "source_file": "lib/db-sqlite.ts",
-      "source_location": "L130",
+      "source_location": "L139",
       "_origin": "ast",
       "id": "lib_db_sqlite_file",
       "community": 7,
@@ -2806,7 +2946,7 @@
       "label": "enqueue()",
       "file_type": "code",
       "source_file": "lib/db-sqlite.ts",
-      "source_location": "L140",
+      "source_location": "L151",
       "_origin": "ast",
       "id": "lib_db_sqlite_enqueue",
       "community": 7,
@@ -2816,7 +2956,7 @@
       "label": "query()",
       "file_type": "code",
       "source_file": "lib/db-sqlite.ts",
-      "source_location": "L150",
+      "source_location": "L161",
       "_origin": "ast",
       "id": "lib_db_sqlite_query",
       "community": 7,
@@ -2826,7 +2966,7 @@
       "label": "asExecutor()",
       "file_type": "code",
       "source_file": "lib/db-sqlite.ts",
-      "source_location": "L159",
+      "source_location": "L170",
       "_origin": "ast",
       "id": "lib_db_sqlite_asexecutor",
       "community": 7,
@@ -2836,7 +2976,7 @@
       "label": "executor()",
       "file_type": "code",
       "source_file": "lib/db-sqlite.ts",
-      "source_location": "L183",
+      "source_location": "L194",
       "_origin": "ast",
       "id": "lib_db_sqlite_executor",
       "community": 7,
@@ -2846,7 +2986,7 @@
       "label": "transaction()",
       "file_type": "code",
       "source_file": "lib/db-sqlite.ts",
-      "source_location": "L187",
+      "source_location": "L198",
       "_origin": "ast",
       "id": "lib_db_sqlite_transaction",
       "community": 7,
@@ -2856,10 +2996,10 @@
       "label": "migrate()",
       "file_type": "code",
       "source_file": "lib/db-sqlite.ts",
-      "source_location": "L202",
+      "source_location": "L213",
       "_origin": "ast",
       "id": "lib_db_sqlite_migrate",
-      "community": 3,
+      "community": 7,
       "norm_label": "migrate()"
     },
     {
@@ -2959,7 +3099,7 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "lib_dev_only",
-      "community": 2,
+      "community": 23,
       "norm_label": "dev-only.ts"
     },
     {
@@ -2969,7 +3109,7 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "lib_dev_only_productionnotfound",
-      "community": 2,
+      "community": 23,
       "norm_label": "productionnotfound()"
     },
     {
@@ -2979,7 +3119,7 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "lib_lead_parse",
-      "community": 27,
+      "community": 2,
       "norm_label": "lead-parse.ts"
     },
     {
@@ -2989,7 +3129,7 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "lib_lead_parse_sectors",
-      "community": 27,
+      "community": 2,
       "norm_label": "sectors"
     },
     {
@@ -2999,7 +3139,7 @@
       "source_location": "L2",
       "_origin": "ast",
       "id": "lib_lead_parse_segments",
-      "community": 27,
+      "community": 2,
       "norm_label": "segments"
     },
     {
@@ -3009,7 +3149,7 @@
       "source_location": "L4",
       "_origin": "ast",
       "id": "lib_lead_parse_segment_cues",
-      "community": 27,
+      "community": 2,
       "norm_label": "segment_cues"
     },
     {
@@ -3019,7 +3159,7 @@
       "source_location": "L15",
       "_origin": "ast",
       "id": "lib_lead_parse_limitleadsegments",
-      "community": 27,
+      "community": 1,
       "norm_label": "limitleadsegments()"
     },
     {
@@ -3029,7 +3169,7 @@
       "source_location": "L30",
       "_origin": "ast",
       "id": "lib_lead_parse_parsedlead",
-      "community": 24,
+      "community": 2,
       "norm_label": "parsedlead"
     },
     {
@@ -3039,7 +3179,7 @@
       "source_location": "L41",
       "_origin": "ast",
       "id": "lib_lead_parse_httpurl",
-      "community": 27,
+      "community": 2,
       "norm_label": "httpurl()"
     },
     {
@@ -3049,7 +3189,7 @@
       "source_location": "L54",
       "_origin": "ast",
       "id": "lib_lead_parse_cleancontact",
-      "community": 27,
+      "community": 2,
       "norm_label": "cleancontact()"
     },
     {
@@ -3059,7 +3199,7 @@
       "source_location": "L65",
       "_origin": "ast",
       "id": "lib_lead_parse_parseleaddocument",
-      "community": 27,
+      "community": 2,
       "norm_label": "parseleaddocument()"
     },
     {
@@ -3069,7 +3209,7 @@
       "source_location": "L98",
       "_origin": "ast",
       "id": "lib_lead_parse_extractjsonobject",
-      "community": 22,
+      "community": 2,
       "norm_label": "extractjsonobject()"
     },
     {
@@ -3079,7 +3219,7 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "lib_lead_records",
-      "community": 24,
+      "community": 1,
       "norm_label": "lead-records.ts"
     },
     {
@@ -3089,7 +3229,7 @@
       "source_location": "L14",
       "_origin": "ast",
       "id": "lib_lead_records_statuses",
-      "community": 24,
+      "community": 1,
       "norm_label": "statuses"
     },
     {
@@ -3099,7 +3239,7 @@
       "source_location": "L16",
       "_origin": "ast",
       "id": "lib_lead_records_leadrow",
-      "community": 24,
+      "community": 1,
       "norm_label": "leadrow"
     },
     {
@@ -3109,7 +3249,7 @@
       "source_location": "L30",
       "_origin": "ast",
       "id": "lib_lead_records_asstatus",
-      "community": 24,
+      "community": 1,
       "norm_label": "asstatus()"
     },
     {
@@ -3119,7 +3259,7 @@
       "source_location": "L34",
       "_origin": "ast",
       "id": "lib_lead_records_parsesegments",
-      "community": 24,
+      "community": 1,
       "norm_label": "parsesegments()"
     },
     {
@@ -3129,7 +3269,7 @@
       "source_location": "L44",
       "_origin": "ast",
       "id": "lib_lead_records_toboardlead",
-      "community": 24,
+      "community": 1,
       "norm_label": "toboardlead()"
     },
     {
@@ -3139,7 +3279,7 @@
       "source_location": "L59",
       "_origin": "ast",
       "id": "lib_lead_records_savesearch",
-      "community": 22,
+      "community": 2,
       "norm_label": "savesearch()"
     },
     {
@@ -3149,7 +3289,7 @@
       "source_location": "L105",
       "_origin": "ast",
       "id": "lib_lead_records_attachsearchmessage",
-      "community": 22,
+      "community": 2,
       "norm_label": "attachsearchmessage()"
     },
     {
@@ -3159,7 +3299,7 @@
       "source_location": "L110",
       "_origin": "ast",
       "id": "lib_lead_records_readstoredlead",
-      "community": 24,
+      "community": 1,
       "norm_label": "readstoredlead()"
     },
     {
@@ -3169,7 +3309,7 @@
       "source_location": "L117",
       "_origin": "ast",
       "id": "lib_lead_records_patchmessagestatus",
-      "community": 24,
+      "community": 0,
       "norm_label": "patchmessagestatus()"
     },
     {
@@ -3179,7 +3319,7 @@
       "source_location": "L139",
       "_origin": "ast",
       "id": "lib_lead_records_setleadstatus",
-      "community": 24,
+      "community": 0,
       "norm_label": "setleadstatus()"
     },
     {
@@ -3189,7 +3329,7 @@
       "source_location": "L151",
       "_origin": "ast",
       "id": "lib_lead_records_listleadboard",
-      "community": 5,
+      "community": 4,
       "norm_label": "listleadboard()"
     },
     {
@@ -3199,7 +3339,7 @@
       "source_location": "L175",
       "_origin": "ast",
       "id": "lib_lead_records_csvcell",
-      "community": 24,
+      "community": 1,
       "norm_label": "csvcell()"
     },
     {
@@ -3209,7 +3349,7 @@
       "source_location": "L180",
       "_origin": "ast",
       "id": "lib_lead_records_leadscsv",
-      "community": 5,
+      "community": 4,
       "norm_label": "leadscsv()"
     },
     {
@@ -3219,118 +3359,178 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "lib_leads",
-      "community": 22,
+      "community": 2,
       "norm_label": "leads.ts"
-    },
-    {
-      "label": "DUMMY_KEYS",
-      "file_type": "code",
-      "source_file": "lib/leads.ts",
-      "source_location": "L15",
-      "_origin": "ast",
-      "id": "lib_leads_dummy_keys",
-      "community": 22,
-      "norm_label": "dummy_keys"
-    },
-    {
-      "label": "keyIsUsable()",
-      "file_type": "code",
-      "source_file": "lib/leads.ts",
-      "source_location": "L30",
-      "_origin": "ast",
-      "id": "lib_leads_keyisusable",
-      "community": 22,
-      "norm_label": "keyisusable()"
     },
     {
       "label": "requestText()",
       "file_type": "code",
       "source_file": "lib/leads.ts",
-      "source_location": "L37",
+      "source_location": "L18",
       "_origin": "ast",
       "id": "lib_leads_requesttext",
-      "community": 22,
+      "community": 2,
       "norm_label": "requesttext()"
     },
     {
       "label": "instructions()",
       "file_type": "code",
       "source_file": "lib/leads.ts",
-      "source_location": "L41",
+      "source_location": "L22",
       "_origin": "ast",
       "id": "lib_leads_instructions",
-      "community": 22,
+      "community": 2,
       "norm_label": "instructions()"
     },
     {
       "label": "backupLeads()",
       "file_type": "code",
       "source_file": "lib/leads.ts",
-      "source_location": "L51",
+      "source_location": "L32",
       "_origin": "ast",
       "id": "lib_leads_backupleads",
-      "community": 22,
+      "community": 2,
       "norm_label": "backupleads()"
     },
     {
       "label": "outputText()",
       "file_type": "code",
       "source_file": "lib/leads.ts",
-      "source_location": "L58",
+      "source_location": "L39",
       "_origin": "ast",
       "id": "lib_leads_outputtext",
-      "community": 22,
+      "community": 2,
       "norm_label": "outputtext()"
     },
     {
       "label": "searchWeb()",
       "file_type": "code",
       "source_file": "lib/leads.ts",
-      "source_location": "L78",
+      "source_location": "L59",
       "_origin": "ast",
       "id": "lib_leads_searchweb",
-      "community": 22,
+      "community": 2,
       "norm_label": "searchweb()"
     },
     {
       "label": "wantsFallback()",
       "file_type": "code",
       "source_file": "lib/leads.ts",
-      "source_location": "L109",
+      "source_location": "L90",
       "_origin": "ast",
       "id": "lib_leads_wantsfallback",
-      "community": 22,
+      "community": 2,
       "norm_label": "wantsfallback()"
     },
     {
       "label": "searchRequest()",
       "file_type": "code",
       "source_file": "lib/leads.ts",
-      "source_location": "L113",
+      "source_location": "L94",
       "_origin": "ast",
       "id": "lib_leads_searchrequest",
-      "community": 22,
+      "community": 2,
       "norm_label": "searchrequest()"
     },
     {
       "label": "answerLeads()",
       "file_type": "code",
       "source_file": "lib/leads.ts",
-      "source_location": "L127",
+      "source_location": "L108",
       "_origin": "ast",
       "id": "lib_leads_answerleads",
-      "community": 22,
+      "community": 2,
       "norm_label": "answerleads()"
     },
     {
       "label": "proposeSelectedLeads()",
       "file_type": "code",
       "source_file": "lib/leads.ts",
-      "source_location": "L178",
+      "source_location": "L161",
       "_origin": "ast",
       "id": "lib_leads_proposeselectedleads",
-      "community": 24,
+      "community": 4,
       "norm_label": "proposeselectedleads()"
+    },
+    {
+      "label": "llm.ts",
+      "file_type": "code",
+      "source_file": "lib/llm.ts",
+      "source_location": "L1",
+      "_origin": "ast",
+      "id": "lib_llm",
+      "community": 2,
+      "norm_label": "llm.ts"
+    },
+    {
+      "label": "LlmRole",
+      "file_type": "code",
+      "source_file": "lib/llm.ts",
+      "source_location": "L26",
+      "_origin": "ast",
+      "id": "lib_llm_llmrole",
+      "community": 2,
+      "norm_label": "llmrole"
+    },
+    {
+      "label": "llmConfig",
+      "file_type": "code",
+      "source_file": "lib/llm.ts",
+      "source_location": "L60",
+      "_origin": "ast",
+      "id": "lib_llm_llmconfig",
+      "community": 2,
+      "norm_label": "llmconfig"
+    },
+    {
+      "label": "DUMMY_KEYS",
+      "file_type": "code",
+      "source_file": "lib/llm.ts",
+      "source_location": "L36",
+      "_origin": "ast",
+      "id": "lib_llm_dummy_keys",
+      "community": 2,
+      "norm_label": "dummy_keys"
+    },
+    {
+      "label": "env()",
+      "file_type": "code",
+      "source_file": "lib/llm.ts",
+      "source_location": "L50",
+      "_origin": "ast",
+      "id": "lib_llm_env",
+      "community": 2,
+      "norm_label": "env()"
+    },
+    {
+      "label": "keyIsUsable()",
+      "file_type": "code",
+      "source_file": "lib/llm.ts",
+      "source_location": "L55",
+      "_origin": "ast",
+      "id": "lib_llm_keyisusable",
+      "community": 2,
+      "norm_label": "keyisusable()"
+    },
+    {
+      "label": "llmClient()",
+      "file_type": "code",
+      "source_file": "lib/llm.ts",
+      "source_location": "L69",
+      "_origin": "ast",
+      "id": "lib_llm_llmclient",
+      "community": 2,
+      "norm_label": "llmclient()"
+    },
+    {
+      "label": "isInvalidKeyError()",
+      "file_type": "code",
+      "source_file": "lib/llm.ts",
+      "source_location": "L75",
+      "_origin": "ast",
+      "id": "lib_llm_isinvalidkeyerror",
+      "community": 2,
+      "norm_label": "isinvalidkeyerror()"
     },
     {
       "label": "locale.ts",
@@ -3379,14 +3579,14 @@
       "source_location": "L6",
       "_origin": "ast",
       "id": "lib_message_message",
-      "community": 23,
+      "community": 1,
       "norm_label": "message"
     },
     {
       "label": "SpecialistStreamEvent",
       "file_type": "code",
       "source_file": "lib/message.ts",
-      "source_location": "L16",
+      "source_location": "L18",
       "_origin": "ast",
       "id": "lib_message_specialiststreamevent",
       "community": 4,
@@ -3396,7 +3596,7 @@
       "label": "mentionsOrchestrator()",
       "file_type": "code",
       "source_file": "lib/message.ts",
-      "source_location": "L26",
+      "source_location": "L28",
       "_origin": "ast",
       "id": "lib_message_mentionsorchestrator",
       "community": 4,
@@ -3406,7 +3606,7 @@
       "label": "mentionsLeads()",
       "file_type": "code",
       "source_file": "lib/message.ts",
-      "source_location": "L30",
+      "source_location": "L32",
       "_origin": "ast",
       "id": "lib_message_mentionsleads",
       "community": 4,
@@ -3416,7 +3616,7 @@
       "label": "ContinuableAgent",
       "file_type": "code",
       "source_file": "lib/message.ts",
-      "source_location": "L34",
+      "source_location": "L36",
       "_origin": "ast",
       "id": "lib_message_continuableagent",
       "community": 1,
@@ -3426,27 +3626,27 @@
       "label": "continuationAgent()",
       "file_type": "code",
       "source_file": "lib/message.ts",
-      "source_location": "L38",
+      "source_location": "L40",
       "_origin": "ast",
       "id": "lib_message_continuationagent",
-      "community": 29,
+      "community": 1,
       "norm_label": "continuationagent()"
     },
     {
       "label": "mentionedSpecialists()",
       "file_type": "code",
       "source_file": "lib/message.ts",
-      "source_location": "L69",
+      "source_location": "L71",
       "_origin": "ast",
       "id": "lib_message_mentionedspecialists",
-      "community": 29,
+      "community": 1,
       "norm_label": "mentionedspecialists()"
     },
     {
       "label": "noteOffer",
       "file_type": "code",
       "source_file": "lib/message.ts",
-      "source_location": "L103",
+      "source_location": "L105",
       "_origin": "ast",
       "id": "lib_message_noteoffer",
       "community": 1,
@@ -3456,17 +3656,17 @@
       "label": "QuoteCardSummary",
       "file_type": "code",
       "source_file": "lib/message.ts",
-      "source_location": "L90",
+      "source_location": "L92",
       "_origin": "ast",
       "id": "lib_message_quotecardsummary",
-      "community": 2,
+      "community": 1,
       "norm_label": "quotecardsummary"
     },
     {
       "label": "positive()",
       "file_type": "code",
       "source_file": "lib/message.ts",
-      "source_location": "L99",
+      "source_location": "L101",
       "_origin": "ast",
       "id": "lib_message_positive",
       "community": 1,
@@ -3476,7 +3676,7 @@
       "label": "quoteCard()",
       "file_type": "code",
       "source_file": "lib/message.ts",
-      "source_location": "L128",
+      "source_location": "L130",
       "_origin": "ast",
       "id": "lib_message_quotecard",
       "community": 1,
@@ -3486,17 +3686,17 @@
       "label": "LeadRowStatus",
       "file_type": "code",
       "source_file": "lib/message.ts",
-      "source_location": "L151",
+      "source_location": "L153",
       "_origin": "ast",
       "id": "lib_message_leadrowstatus",
-      "community": 24,
+      "community": 1,
       "norm_label": "leadrowstatus"
     },
     {
       "label": "LEAD_STATUS_LABEL",
       "file_type": "code",
       "source_file": "lib/message.ts",
-      "source_location": "L153",
+      "source_location": "L155",
       "_origin": "ast",
       "id": "lib_message_lead_status_label",
       "community": 1,
@@ -3506,7 +3706,7 @@
       "label": "LEAD_SEGMENT_LABEL",
       "file_type": "code",
       "source_file": "lib/message.ts",
-      "source_location": "L160",
+      "source_location": "L162",
       "_origin": "ast",
       "id": "lib_message_lead_segment_label",
       "community": 1,
@@ -3516,7 +3716,7 @@
       "label": "LeadTableRow",
       "file_type": "code",
       "source_file": "lib/message.ts",
-      "source_location": "L168",
+      "source_location": "L170",
       "_origin": "ast",
       "id": "lib_message_leadtablerow",
       "community": 1,
@@ -3526,7 +3726,7 @@
       "label": "leadTable",
       "file_type": "code",
       "source_file": "lib/message.ts",
-      "source_location": "L204",
+      "source_location": "L206",
       "_origin": "ast",
       "id": "lib_message_leadtable",
       "community": 1,
@@ -3536,17 +3736,17 @@
       "label": "LeadBoardLead",
       "file_type": "code",
       "source_file": "lib/message.ts",
-      "source_location": "L184",
+      "source_location": "L186",
       "_origin": "ast",
       "id": "lib_message_leadboardlead",
-      "community": 24,
+      "community": 1,
       "norm_label": "leadboardlead"
     },
     {
       "label": "LeadBoardSearch",
       "file_type": "code",
       "source_file": "lib/message.ts",
-      "source_location": "L190",
+      "source_location": "L192",
       "_origin": "ast",
       "id": "lib_message_leadboardsearch",
       "community": 1,
@@ -3556,7 +3756,7 @@
       "label": "leadStatus()",
       "file_type": "code",
       "source_file": "lib/message.ts",
-      "source_location": "L199",
+      "source_location": "L201",
       "_origin": "ast",
       "id": "lib_message_leadstatus",
       "community": 1,
@@ -3566,10 +3766,10 @@
       "label": "consultedNames()",
       "file_type": "code",
       "source_file": "lib/message.ts",
-      "source_location": "L239",
+      "source_location": "L241",
       "_origin": "ast",
       "id": "lib_message_consultednames",
-      "community": 23,
+      "community": 1,
       "norm_label": "consultednames()"
     },
     {
@@ -3583,10 +3783,20 @@
       "norm_label": "messages.ts"
     },
     {
+      "label": "normalize()",
+      "file_type": "code",
+      "source_file": "lib/messages.ts",
+      "source_location": "L13",
+      "_origin": "ast",
+      "id": "lib_messages_normalize",
+      "community": 4,
+      "norm_label": "normalize()"
+    },
+    {
       "label": "listMessages()",
       "file_type": "code",
       "source_file": "lib/messages.ts",
-      "source_location": "L7",
+      "source_location": "L22",
       "_origin": "ast",
       "id": "lib_messages_listmessages",
       "community": 4,
@@ -3596,17 +3806,27 @@
       "label": "recentMessages()",
       "file_type": "code",
       "source_file": "lib/messages.ts",
-      "source_location": "L18",
+      "source_location": "L39",
       "_origin": "ast",
       "id": "lib_messages_recentmessages",
-      "community": 4,
+      "community": 2,
       "norm_label": "recentmessages()"
+    },
+    {
+      "label": "isThreadRoot()",
+      "file_type": "code",
+      "source_file": "lib/messages.ts",
+      "source_location": "L67",
+      "_origin": "ast",
+      "id": "lib_messages_isthreadroot",
+      "community": 4,
+      "norm_label": "isthreadroot()"
     },
     {
       "label": "postHumanMessage()",
       "file_type": "code",
       "source_file": "lib/messages.ts",
-      "source_location": "L23",
+      "source_location": "L76",
       "_origin": "ast",
       "id": "lib_messages_posthumanmessage",
       "community": 4,
@@ -3616,37 +3836,47 @@
       "label": "insertAgentMessage()",
       "file_type": "code",
       "source_file": "lib/messages.ts",
-      "source_location": "L39",
+      "source_location": "L93",
       "_origin": "ast",
       "id": "lib_messages_insertagentmessage",
-      "community": 0,
+      "community": 2,
       "norm_label": "insertagentmessage()"
     },
     {
       "label": "readMessage()",
       "file_type": "code",
       "source_file": "lib/messages.ts",
-      "source_location": "L63",
+      "source_location": "L119",
       "_origin": "ast",
       "id": "lib_messages_readmessage",
-      "community": 24,
+      "community": 4,
       "norm_label": "readmessage()"
     },
     {
       "label": "markNoteOfferProposed()",
       "file_type": "code",
       "source_file": "lib/messages.ts",
-      "source_location": "L70",
+      "source_location": "L126",
       "_origin": "ast",
       "id": "lib_messages_marknoteofferproposed",
-      "community": 4,
+      "community": 0,
       "norm_label": "marknoteofferproposed()"
+    },
+    {
+      "label": "parseThreadId()",
+      "file_type": "code",
+      "source_file": "lib/messages.ts",
+      "source_location": "L142",
+      "_origin": "ast",
+      "id": "lib_messages_parsethreadid",
+      "community": 4,
+      "norm_label": "parsethreadid()"
     },
     {
       "label": "parsePostBody()",
       "file_type": "code",
       "source_file": "lib/messages.ts",
-      "source_location": "L85",
+      "source_location": "L148",
       "_origin": "ast",
       "id": "lib_messages_parsepostbody",
       "community": 4,
@@ -3663,20 +3893,10 @@
       "norm_label": "orchestrator.ts"
     },
     {
-      "label": "DUMMY_KEYS",
-      "file_type": "code",
-      "source_file": "lib/orchestrator.ts",
-      "source_location": "L18",
-      "_origin": "ast",
-      "id": "lib_orchestrator_dummy_keys",
-      "community": 2,
-      "norm_label": "dummy_keys"
-    },
-    {
       "label": "CONSULTED_SEGMENT",
       "file_type": "code",
       "source_file": "lib/orchestrator.ts",
-      "source_location": "L31",
+      "source_location": "L20",
       "_origin": "ast",
       "id": "lib_orchestrator_consulted_segment",
       "community": 2,
@@ -3686,37 +3906,17 @@
       "label": "tools",
       "file_type": "code",
       "source_file": "lib/orchestrator.ts",
-      "source_location": "L41",
+      "source_location": "L30",
       "_origin": "ast",
       "id": "lib_orchestrator_tools",
       "community": 2,
       "norm_label": "tools"
     },
     {
-      "label": "keyIsUsable()",
-      "file_type": "code",
-      "source_file": "lib/orchestrator.ts",
-      "source_location": "L159",
-      "_origin": "ast",
-      "id": "lib_orchestrator_keyisusable",
-      "community": 2,
-      "norm_label": "keyisusable()"
-    },
-    {
-      "label": "isInvalidKeyError()",
-      "file_type": "code",
-      "source_file": "lib/orchestrator.ts",
-      "source_location": "L166",
-      "_origin": "ast",
-      "id": "lib_orchestrator_isinvalidkeyerror",
-      "community": 2,
-      "norm_label": "isinvalidkeyerror()"
-    },
-    {
       "label": "safeError()",
       "file_type": "code",
       "source_file": "lib/orchestrator.ts",
-      "source_location": "L176",
+      "source_location": "L148",
       "_origin": "ast",
       "id": "lib_orchestrator_safeerror",
       "community": 2,
@@ -3726,7 +3926,7 @@
       "label": "emitText()",
       "file_type": "code",
       "source_file": "lib/orchestrator.ts",
-      "source_location": "L182",
+      "source_location": "L154",
       "_origin": "ast",
       "id": "lib_orchestrator_emittext",
       "community": 2,
@@ -3736,7 +3936,7 @@
       "label": "systemPrompt()",
       "file_type": "code",
       "source_file": "lib/orchestrator.ts",
-      "source_location": "L190",
+      "source_location": "L162",
       "_origin": "ast",
       "id": "lib_orchestrator_systemprompt",
       "community": 2,
@@ -3746,7 +3946,7 @@
       "label": "channelTranscript()",
       "file_type": "code",
       "source_file": "lib/orchestrator.ts",
-      "source_location": "L195",
+      "source_location": "L167",
       "_origin": "ast",
       "id": "lib_orchestrator_channeltranscript",
       "community": 2,
@@ -3756,7 +3956,7 @@
       "label": "specialistFromTool()",
       "file_type": "code",
       "source_file": "lib/orchestrator.ts",
-      "source_location": "L209",
+      "source_location": "L181",
       "_origin": "ast",
       "id": "lib_orchestrator_specialistfromtool",
       "community": 2,
@@ -3766,7 +3966,7 @@
       "label": "consultedLabel()",
       "file_type": "code",
       "source_file": "lib/orchestrator.ts",
-      "source_location": "L218",
+      "source_location": "L190",
       "_origin": "ast",
       "id": "lib_orchestrator_consultedlabel",
       "community": 2,
@@ -3776,7 +3976,7 @@
       "label": "askingStatus()",
       "file_type": "code",
       "source_file": "lib/orchestrator.ts",
-      "source_location": "L222",
+      "source_location": "L194",
       "_origin": "ast",
       "id": "lib_orchestrator_askingstatus",
       "community": 2,
@@ -3786,7 +3986,7 @@
       "label": "statusForTool()",
       "file_type": "code",
       "source_file": "lib/orchestrator.ts",
-      "source_location": "L227",
+      "source_location": "L199",
       "_origin": "ast",
       "id": "lib_orchestrator_statusfortool",
       "community": 2,
@@ -3796,7 +3996,7 @@
       "label": "rememberClients()",
       "file_type": "code",
       "source_file": "lib/orchestrator.ts",
-      "source_location": "L252",
+      "source_location": "L224",
       "_origin": "ast",
       "id": "lib_orchestrator_rememberclients",
       "community": 2,
@@ -3806,7 +4006,7 @@
       "label": "parseArguments()",
       "file_type": "code",
       "source_file": "lib/orchestrator.ts",
-      "source_location": "L279",
+      "source_location": "L251",
       "_origin": "ast",
       "id": "lib_orchestrator_parsearguments",
       "community": 2,
@@ -3816,7 +4016,7 @@
       "label": "positiveId()",
       "file_type": "code",
       "source_file": "lib/orchestrator.ts",
-      "source_location": "L288",
+      "source_location": "L260",
       "_origin": "ast",
       "id": "lib_orchestrator_positiveid",
       "community": 2,
@@ -3826,7 +4026,7 @@
       "label": "clipText()",
       "file_type": "code",
       "source_file": "lib/orchestrator.ts",
-      "source_location": "L297",
+      "source_location": "L269",
       "_origin": "ast",
       "id": "lib_orchestrator_cliptext",
       "community": 2,
@@ -3836,7 +4036,7 @@
       "label": "toolContent()",
       "file_type": "code",
       "source_file": "lib/orchestrator.ts",
-      "source_location": "L302",
+      "source_location": "L274",
       "_origin": "ast",
       "id": "lib_orchestrator_toolcontent",
       "community": 2,
@@ -3846,7 +4046,7 @@
       "label": "withoutLeadingConsulted()",
       "file_type": "code",
       "source_file": "lib/orchestrator.ts",
-      "source_location": "L307",
+      "source_location": "L279",
       "_origin": "ast",
       "id": "lib_orchestrator_withoutleadingconsulted",
       "community": 2,
@@ -3856,17 +4056,17 @@
       "label": "runTool()",
       "file_type": "code",
       "source_file": "lib/orchestrator.ts",
-      "source_location": "L312",
+      "source_location": "L284",
       "_origin": "ast",
       "id": "lib_orchestrator_runtool",
-      "community": 2,
+      "community": 23,
       "norm_label": "runtool()"
     },
     {
       "label": "answerOrchestrator()",
       "file_type": "code",
       "source_file": "lib/orchestrator.ts",
-      "source_location": "L456",
+      "source_location": "L428",
       "_origin": "ast",
       "id": "lib_orchestrator_answerorchestrator",
       "community": 2,
@@ -3879,7 +4079,7 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "lib_pipedrive",
-      "community": 0,
+      "community": 23,
       "norm_label": "pipedrive.ts"
     },
     {
@@ -3889,7 +4089,7 @@
       "source_location": "L5",
       "_origin": "ast",
       "id": "lib_pipedrive_crmsearchhit",
-      "community": 0,
+      "community": 23,
       "norm_label": "crmsearchhit"
     },
     {
@@ -3899,7 +4099,7 @@
       "source_location": "L15",
       "_origin": "ast",
       "id": "lib_pipedrive_crmdeal",
-      "community": 0,
+      "community": 23,
       "norm_label": "crmdeal"
     },
     {
@@ -3909,7 +4109,7 @@
       "source_location": "L24",
       "_origin": "ast",
       "id": "lib_pipedrive_crmnote",
-      "community": 0,
+      "community": 23,
       "norm_label": "crmnote"
     },
     {
@@ -3919,7 +4119,7 @@
       "source_location": "L30",
       "_origin": "ast",
       "id": "lib_pipedrive_crmactivity",
-      "community": 0,
+      "community": 23,
       "norm_label": "crmactivity"
     },
     {
@@ -3929,7 +4129,7 @@
       "source_location": "L39",
       "_origin": "ast",
       "id": "lib_pipedrive_crmclient",
-      "community": 0,
+      "community": 23,
       "norm_label": "crmclient"
     },
     {
@@ -3939,7 +4139,7 @@
       "source_location": "L48",
       "_origin": "ast",
       "id": "lib_pipedrive_pipedriveconfig",
-      "community": 0,
+      "community": 23,
       "norm_label": "pipedriveconfig"
     },
     {
@@ -3949,7 +4149,7 @@
       "source_location": "L53",
       "_origin": "ast",
       "id": "lib_pipedrive_pipedrivewritesenabled",
-      "community": 4,
+      "community": 0,
       "norm_label": "pipedrivewritesenabled()"
     },
     {
@@ -3959,7 +4159,7 @@
       "source_location": "L58",
       "_origin": "ast",
       "id": "lib_pipedrive_config",
-      "community": 0,
+      "community": 23,
       "norm_label": "config()"
     },
     {
@@ -3969,7 +4169,7 @@
       "source_location": "L69",
       "_origin": "ast",
       "id": "lib_pipedrive_pipedriverequest",
-      "community": 0,
+      "community": 23,
       "norm_label": "pipedriverequest()"
     },
     {
@@ -3979,7 +4179,7 @@
       "source_location": "L111",
       "_origin": "ast",
       "id": "lib_pipedrive_pipedriveget",
-      "community": 0,
+      "community": 23,
       "norm_label": "pipedriveget()"
     },
     {
@@ -3989,7 +4189,7 @@
       "source_location": "L115",
       "_origin": "ast",
       "id": "lib_pipedrive_text",
-      "community": 0,
+      "community": 23,
       "norm_label": "text()"
     },
     {
@@ -3999,7 +4199,7 @@
       "source_location": "L121",
       "_origin": "ast",
       "id": "lib_pipedrive_plain",
-      "community": 0,
+      "community": 23,
       "norm_label": "plain()"
     },
     {
@@ -4009,7 +4209,7 @@
       "source_location": "L129",
       "_origin": "ast",
       "id": "lib_pipedrive_numberornull",
-      "community": 0,
+      "community": 23,
       "norm_label": "numberornull()"
     },
     {
@@ -4019,7 +4219,7 @@
       "source_location": "L133",
       "_origin": "ast",
       "id": "lib_pipedrive_firstcontact",
-      "community": 0,
+      "community": 23,
       "norm_label": "firstcontact()"
     },
     {
@@ -4029,7 +4229,7 @@
       "source_location": "L147",
       "_origin": "ast",
       "id": "lib_pipedrive_aslist",
-      "community": 0,
+      "community": 23,
       "norm_label": "aslist()"
     },
     {
@@ -4039,7 +4239,7 @@
       "source_location": "L152",
       "_origin": "ast",
       "id": "lib_pipedrive_definedfields",
-      "community": 0,
+      "community": 23,
       "norm_label": "definedfields()"
     },
     {
@@ -4049,7 +4249,7 @@
       "source_location": "L156",
       "_origin": "ast",
       "id": "lib_pipedrive_crmid",
-      "community": 0,
+      "community": 23,
       "norm_label": "crmid()"
     },
     {
@@ -4059,7 +4259,7 @@
       "source_location": "L162",
       "_origin": "ast",
       "id": "lib_pipedrive_foldname",
-      "community": 0,
+      "community": 23,
       "norm_label": "foldname()"
     },
     {
@@ -4069,7 +4269,7 @@
       "source_location": "L172",
       "_origin": "ast",
       "id": "lib_pipedrive_samecompanyname",
-      "community": 0,
+      "community": 23,
       "norm_label": "samecompanyname()"
     },
     {
@@ -4089,7 +4289,7 @@
       "source_location": "L196",
       "_origin": "ast",
       "id": "lib_pipedrive_emailhost",
-      "community": 0,
+      "community": 23,
       "norm_label": "emailhost()"
     },
     {
@@ -4099,7 +4299,7 @@
       "source_location": "L202",
       "_origin": "ast",
       "id": "lib_pipedrive_emailsfrom",
-      "community": 0,
+      "community": 23,
       "norm_label": "emailsfrom()"
     },
     {
@@ -4109,7 +4309,7 @@
       "source_location": "L221",
       "_origin": "ast",
       "id": "lib_pipedrive_createcrmnote",
-      "community": 0,
+      "community": 23,
       "norm_label": "createcrmnote()"
     },
     {
@@ -4119,7 +4319,7 @@
       "source_location": "L243",
       "_origin": "ast",
       "id": "lib_pipedrive_createcrmactivity",
-      "community": 0,
+      "community": 23,
       "norm_label": "createcrmactivity()"
     },
     {
@@ -4129,7 +4329,7 @@
       "source_location": "L272",
       "_origin": "ast",
       "id": "lib_pipedrive_organizationcontactfieldkeys",
-      "community": 0,
+      "community": 23,
       "norm_label": "organizationcontactfieldkeys()"
     },
     {
@@ -4139,7 +4339,7 @@
       "source_location": "L286",
       "_origin": "ast",
       "id": "lib_pipedrive_createcrmorganization",
-      "community": 0,
+      "community": 23,
       "norm_label": "createcrmorganization()"
     },
     {
@@ -4149,7 +4349,7 @@
       "source_location": "L313",
       "_origin": "ast",
       "id": "lib_pipedrive_createcrmperson",
-      "community": 0,
+      "community": 23,
       "norm_label": "createcrmperson()"
     },
     {
@@ -4159,7 +4359,7 @@
       "source_location": "L333",
       "_origin": "ast",
       "id": "lib_pipedrive_createcrmlead",
-      "community": 0,
+      "community": 23,
       "norm_label": "createcrmlead()"
     },
     {
@@ -4169,7 +4369,7 @@
       "source_location": "L351",
       "_origin": "ast",
       "id": "lib_pipedrive_duplicatehit",
-      "community": 0,
+      "community": 23,
       "norm_label": "duplicatehit"
     },
     {
@@ -4179,7 +4379,7 @@
       "source_location": "L361",
       "_origin": "ast",
       "id": "lib_pipedrive_searchduplicatehits",
-      "community": 0,
+      "community": 23,
       "norm_label": "searchduplicatehits()"
     },
     {
@@ -4189,7 +4389,7 @@
       "source_location": "L395",
       "_origin": "ast",
       "id": "lib_pipedrive_personemails",
-      "community": 0,
+      "community": 23,
       "norm_label": "personemails()"
     },
     {
@@ -4199,7 +4399,7 @@
       "source_location": "L401",
       "_origin": "ast",
       "id": "lib_pipedrive_organizationwebsite",
-      "community": 0,
+      "community": 23,
       "norm_label": "organizationwebsite()"
     },
     {
@@ -4209,7 +4409,7 @@
       "source_location": "L407",
       "_origin": "ast",
       "id": "lib_pipedrive_tomatch",
-      "community": 0,
+      "community": 23,
       "norm_label": "tomatch()"
     },
     {
@@ -4219,7 +4419,7 @@
       "source_location": "L411",
       "_origin": "ast",
       "id": "lib_pipedrive_findcrmduplicate",
-      "community": 0,
+      "community": 23,
       "norm_label": "findcrmduplicate()"
     },
     {
@@ -4229,7 +4429,7 @@
       "source_location": "L495",
       "_origin": "ast",
       "id": "lib_pipedrive_crmsearch",
-      "community": 2,
+      "community": 23,
       "norm_label": "crmsearch()"
     },
     {
@@ -4239,7 +4439,7 @@
       "source_location": "L534",
       "_origin": "ast",
       "id": "lib_pipedrive_crmgetclient",
-      "community": 2,
+      "community": 23,
       "norm_label": "crmgetclient()"
     },
     {
@@ -4309,7 +4509,7 @@
       "source_location": "L67",
       "_origin": "ast",
       "id": "lib_quotes_searchpriceitems",
-      "community": 2,
+      "community": 3,
       "norm_label": "searchpriceitems()"
     },
     {
@@ -4319,7 +4519,7 @@
       "source_location": "L117",
       "_origin": "ast",
       "id": "lib_quotes_createquotelineinput",
-      "community": 2,
+      "community": 3,
       "norm_label": "createquotelineinput"
     },
     {
@@ -4411,6 +4611,86 @@
       "id": "lib_quotes_listsegmentcatalogsummary",
       "community": 3,
       "norm_label": "listsegmentcatalogsummary()"
+    },
+    {
+      "label": "rooms.ts",
+      "file_type": "code",
+      "source_file": "lib/rooms.ts",
+      "source_location": "L1",
+      "_origin": "ast",
+      "id": "lib_rooms",
+      "community": 22,
+      "norm_label": "rooms.ts"
+    },
+    {
+      "label": "Room",
+      "file_type": "code",
+      "source_file": "lib/rooms.ts",
+      "source_location": "L12",
+      "_origin": "ast",
+      "id": "lib_rooms_room",
+      "community": 22,
+      "norm_label": "room"
+    },
+    {
+      "label": "RoomSummary",
+      "file_type": "code",
+      "source_file": "lib/rooms.ts",
+      "source_location": "L20",
+      "_origin": "ast",
+      "id": "lib_rooms_roomsummary",
+      "community": 22,
+      "norm_label": "roomsummary"
+    },
+    {
+      "label": "withChannel()",
+      "file_type": "code",
+      "source_file": "lib/rooms.ts",
+      "source_location": "L24",
+      "_origin": "ast",
+      "id": "lib_rooms_withchannel",
+      "community": 22,
+      "norm_label": "withchannel()"
+    },
+    {
+      "label": "listRooms()",
+      "file_type": "code",
+      "source_file": "lib/rooms.ts",
+      "source_location": "L33",
+      "_origin": "ast",
+      "id": "lib_rooms_listrooms",
+      "community": 4,
+      "norm_label": "listrooms()"
+    },
+    {
+      "label": "readRoom()",
+      "file_type": "code",
+      "source_file": "lib/rooms.ts",
+      "source_location": "L39",
+      "_origin": "ast",
+      "id": "lib_rooms_readroom",
+      "community": 22,
+      "norm_label": "readroom()"
+    },
+    {
+      "label": "roomForChannel()",
+      "file_type": "code",
+      "source_file": "lib/rooms.ts",
+      "source_location": "L46",
+      "_origin": "ast",
+      "id": "lib_rooms_roomforchannel",
+      "community": 22,
+      "norm_label": "roomforchannel()"
+    },
+    {
+      "label": "createRoom()",
+      "file_type": "code",
+      "source_file": "lib/rooms.ts",
+      "source_location": "L51",
+      "_origin": "ast",
+      "id": "lib_rooms_createroom",
+      "community": 22,
+      "norm_label": "createroom()"
     },
     {
       "label": "seed-prices.ts",
@@ -4533,20 +4813,10 @@
       "norm_label": "specialists.ts"
     },
     {
-      "label": "DUMMY_KEYS",
-      "file_type": "code",
-      "source_file": "lib/specialists.ts",
-      "source_location": "L15",
-      "_origin": "ast",
-      "id": "lib_specialists_dummy_keys",
-      "community": 2,
-      "norm_label": "dummy_keys"
-    },
-    {
       "label": "Specialist",
       "file_type": "code",
       "source_file": "lib/specialists.ts",
-      "source_location": "L28",
+      "source_location": "L15",
       "_origin": "ast",
       "id": "lib_specialists_specialist",
       "community": 2,
@@ -4556,7 +4826,7 @@
       "label": "specialistByName()",
       "file_type": "code",
       "source_file": "lib/specialists.ts",
-      "source_location": "L30",
+      "source_location": "L17",
       "_origin": "ast",
       "id": "lib_specialists_specialistbyname",
       "community": 2,
@@ -4566,17 +4836,17 @@
       "label": "readCatalog()",
       "file_type": "code",
       "source_file": "lib/specialists.ts",
-      "source_location": "L36",
+      "source_location": "L23",
       "_origin": "ast",
       "id": "lib_specialists_readcatalog",
-      "community": 2,
+      "community": 12,
       "norm_label": "readcatalog()"
     },
     {
       "label": "firstBrand()",
       "file_type": "code",
       "source_file": "lib/specialists.ts",
-      "source_location": "L41",
+      "source_location": "L28",
       "_origin": "ast",
       "id": "lib_specialists_firstbrand",
       "community": 2,
@@ -4586,7 +4856,7 @@
       "label": "placeholderReply()",
       "file_type": "code",
       "source_file": "lib/specialists.ts",
-      "source_location": "L48",
+      "source_location": "L35",
       "_origin": "ast",
       "id": "lib_specialists_placeholderreply",
       "community": 2,
@@ -4596,7 +4866,7 @@
       "label": "catalogForPrompt()",
       "file_type": "code",
       "source_file": "lib/specialists.ts",
-      "source_location": "L53",
+      "source_location": "L40",
       "_origin": "ast",
       "id": "lib_specialists_catalogforprompt",
       "community": 2,
@@ -4606,7 +4876,7 @@
       "label": "matchingPriceTableBlock()",
       "file_type": "code",
       "source_file": "lib/specialists.ts",
-      "source_location": "L68",
+      "source_location": "L55",
       "_origin": "ast",
       "id": "lib_specialists_matchingpricetableblock",
       "community": 2,
@@ -4616,37 +4886,17 @@
       "label": "systemPrompt()",
       "file_type": "code",
       "source_file": "lib/specialists.ts",
-      "source_location": "L100",
+      "source_location": "L87",
       "_origin": "ast",
       "id": "lib_specialists_systemprompt",
       "community": 2,
       "norm_label": "systemprompt()"
     },
     {
-      "label": "keyIsUsable()",
-      "file_type": "code",
-      "source_file": "lib/specialists.ts",
-      "source_location": "L116",
-      "_origin": "ast",
-      "id": "lib_specialists_keyisusable",
-      "community": 2,
-      "norm_label": "keyisusable()"
-    },
-    {
-      "label": "isInvalidKeyError()",
-      "file_type": "code",
-      "source_file": "lib/specialists.ts",
-      "source_location": "L123",
-      "_origin": "ast",
-      "id": "lib_specialists_isinvalidkeyerror",
-      "community": 2,
-      "norm_label": "isinvalidkeyerror()"
-    },
-    {
       "label": "emitText()",
       "file_type": "code",
       "source_file": "lib/specialists.ts",
-      "source_location": "L133",
+      "source_location": "L103",
       "_origin": "ast",
       "id": "lib_specialists_emittext",
       "community": 2,
@@ -4656,7 +4906,7 @@
       "label": "specialistTranscript()",
       "file_type": "code",
       "source_file": "lib/specialists.ts",
-      "source_location": "L141",
+      "source_location": "L111",
       "_origin": "ast",
       "id": "lib_specialists_specialisttranscript",
       "community": 2,
@@ -4666,7 +4916,7 @@
       "label": "consultSpecialist()",
       "file_type": "code",
       "source_file": "lib/specialists.ts",
-      "source_location": "L158",
+      "source_location": "L128",
       "_origin": "ast",
       "id": "lib_specialists_consultspecialist",
       "community": 2,
@@ -4676,10 +4926,10 @@
       "label": "answerSpecialist()",
       "file_type": "code",
       "source_file": "lib/specialists.ts",
-      "source_location": "L212",
+      "source_location": "L181",
       "_origin": "ast",
       "id": "lib_specialists_answerspecialist",
-      "community": 29,
+      "community": 1,
       "norm_label": "answerspecialist()"
     },
     {
@@ -4689,7 +4939,7 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "lib_timeout",
-      "community": 22,
+      "community": 2,
       "norm_label": "timeout.ts"
     },
     {
@@ -4699,7 +4949,7 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "lib_timeout_istimeout",
-      "community": 22,
+      "community": 2,
       "norm_label": "istimeout()"
     },
     {
@@ -5049,7 +5299,7 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "scripts_copy_sqlite_to_postgres",
-      "community": 3,
+      "community": 24,
       "norm_label": "copy-sqlite-to-postgres.mjs"
     },
     {
@@ -5059,7 +5309,7 @@
       "source_location": "L6",
       "_origin": "ast",
       "id": "scripts_copy_sqlite_to_postgres_envpath",
-      "community": 3,
+      "community": 24,
       "norm_label": "envpath"
     },
     {
@@ -5069,7 +5319,7 @@
       "source_location": "L18",
       "_origin": "ast",
       "id": "scripts_copy_sqlite_to_postgres_databaseurl",
-      "community": 3,
+      "community": 24,
       "norm_label": "databaseurl"
     },
     {
@@ -5079,7 +5329,7 @@
       "source_location": "L24",
       "_origin": "ast",
       "id": "scripts_copy_sqlite_to_postgres_sqlitepath",
-      "community": 3,
+      "community": 24,
       "norm_label": "sqlitepath"
     },
     {
@@ -5089,7 +5339,7 @@
       "source_location": "L30",
       "_origin": "ast",
       "id": "scripts_copy_sqlite_to_postgres_sqlite",
-      "community": 3,
+      "community": 24,
       "norm_label": "sqlite"
     },
     {
@@ -5099,7 +5349,7 @@
       "source_location": "L31",
       "_origin": "ast",
       "id": "scripts_copy_sqlite_to_postgres_sql",
-      "community": 3,
+      "community": 24,
       "norm_label": "sql"
     },
     {
@@ -5109,7 +5359,7 @@
       "source_location": "L33",
       "_origin": "ast",
       "id": "scripts_copy_sqlite_to_postgres_deleteorder",
-      "community": 3,
+      "community": 24,
       "norm_label": "deleteorder"
     },
     {
@@ -5119,7 +5369,7 @@
       "source_location": "L34",
       "_origin": "ast",
       "id": "scripts_copy_sqlite_to_postgres_insertorder",
-      "community": 3,
+      "community": 24,
       "norm_label": "insertorder"
     },
     {
@@ -5129,7 +5379,7 @@
       "source_location": "L36",
       "_origin": "ast",
       "id": "scripts_copy_sqlite_to_postgres_columns",
-      "community": 3,
+      "community": 24,
       "norm_label": "columns()"
     },
     {
@@ -6189,7 +6439,7 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "prompts_orchestrator",
-      "community": 2,
+      "community": 23,
       "norm_label": "orchestrator.md"
     },
     {
@@ -6199,7 +6449,7 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "prompts_orchestrator_system_prompt_orchestrator",
-      "community": 2,
+      "community": 27,
       "norm_label": "system prompt: orchestrator"
     },
     {
@@ -6209,7 +6459,7 @@
       "source_location": "L7",
       "_origin": "ast",
       "id": "prompts_orchestrator_your_team",
-      "community": 2,
+      "community": 27,
       "norm_label": "your team"
     },
     {
@@ -6219,7 +6469,7 @@
       "source_location": "L19",
       "_origin": "ast",
       "id": "prompts_orchestrator_how_you_work",
-      "community": 2,
+      "community": 27,
       "norm_label": "how you work"
     },
     {
@@ -6229,7 +6479,7 @@
       "source_location": "L29",
       "_origin": "ast",
       "id": "prompts_orchestrator_crm_rules",
-      "community": 2,
+      "community": 27,
       "norm_label": "crm rules"
     },
     {
@@ -6239,7 +6489,7 @@
       "source_location": "L35",
       "_origin": "ast",
       "id": "prompts_orchestrator_rules",
-      "community": 2,
+      "community": 27,
       "norm_label": "rules"
     },
     {
@@ -6249,7 +6499,7 @@
       "source_location": "L43",
       "_origin": "ast",
       "id": "prompts_orchestrator_tools",
-      "community": 2,
+      "community": 27,
       "norm_label": "tools"
     },
     {
@@ -6303,19 +6553,6 @@
       "norm_label": "hard rules"
     },
     {
-      "label": "Agent & Pipedrive Rules (AGENTS.md)",
-      "file_type": "document",
-      "source_file": "AGENTS.md",
-      "source_location": "L1-L17",
-      "source_url": null,
-      "captured_at": null,
-      "author": null,
-      "contributor": null,
-      "community": 0,
-      "norm_label": "agent & pipedrive rules (agents.md)",
-      "id": "doc_agents_md"
-    },
-    {
       "label": "Tra\u00e7os HQ Project Overview & Architecture (README.md)",
       "file_type": "document",
       "source_file": "README.md",
@@ -6324,7 +6561,7 @@
       "captured_at": null,
       "author": null,
       "contributor": null,
-      "community": 0,
+      "community": 23,
       "norm_label": "tracos hq project overview & architecture (readme.md)",
       "id": "doc_readme"
     },
@@ -6340,19 +6577,6 @@
       "community": 17,
       "norm_label": "cursor build brief & mvp specification (kit/brief.md)",
       "id": "doc_kit_brief"
-    },
-    {
-      "label": "How to Add Catalogues & Price Tables (kit/COMO-ADICIONAR-CATALOGOS-E-PRECOS.md)",
-      "file_type": "document",
-      "source_file": "kit/COMO-ADICIONAR-CATALOGOS-E-PRECOS.md",
-      "source_location": "L1-L26",
-      "source_url": null,
-      "captured_at": null,
-      "author": null,
-      "contributor": null,
-      "community": 3,
-      "norm_label": "how to add catalogues & price tables (kit/como-adicionar-catalogos-e-precos.md)",
-      "id": "doc_kit_catalogos_precos"
     },
     {
       "label": "Hackathon Step-by-Step Event Guide (kit/GUIA-EVENTO.md)",
@@ -6402,7 +6626,7 @@
       "captured_at": null,
       "author": null,
       "contributor": null,
-      "community": 0,
+      "community": 23,
       "norm_label": "rationale: one door to the crm (only orchestrator touches pipedrive so crm data stays clean and consistent)",
       "id": "rationale_one_door_to_crm"
     },
@@ -6428,22 +6652,9 @@
       "captured_at": null,
       "author": null,
       "contributor": null,
-      "community": 0,
+      "community": 23,
       "norm_label": "rationale: server-side crm duplicate prevention (normalize company name, email, and domain before proposing leads to pipedrive)",
       "id": "rationale_no_crm_duplicates"
-    },
-    {
-      "label": "Rationale: Deterministic SQL Quotes vs Indicative Brand Ranges (Separate JSON product knowledge from audited SQL price_items so AI never invents quote totals)",
-      "file_type": "rationale",
-      "source_file": "kit/COMO-ADICIONAR-CATALOGOS-E-PRECOS.md",
-      "source_location": "L3-L6",
-      "source_url": null,
-      "captured_at": null,
-      "author": null,
-      "contributor": null,
-      "community": 3,
-      "norm_label": "rationale: deterministic sql quotes vs indicative brand ranges (separate json product knowledge from audited sql price_items so ai never invents quote totals)",
-      "id": "rationale_dual_source_pricing"
     },
     {
       "label": "Rationale: Custom Next.js + xAI API App vs Grok Bot (Shared workspace, server-enforced guardrails, pay-per-use vs per-seat pricing, data ownership)",
@@ -6454,7 +6665,7 @@
       "captured_at": null,
       "author": null,
       "contributor": null,
-      "community": 0,
+      "community": 23,
       "norm_label": "rationale: custom next.js + xai api app vs grok bot (shared workspace, server-enforced guardrails, pay-per-use vs per-seat pricing, data ownership)",
       "id": "rationale_custom_app_vs_grok_bot"
     },
@@ -6467,35 +6678,9 @@
       "captured_at": null,
       "author": null,
       "contributor": null,
-      "community": 22,
+      "community": 2,
       "norm_label": "rationale: gdpr-safe public company prospecting (collect only company-level data with mandatory public source_url, never personal contacts)",
       "id": "rationale_gdpr_public_leads"
-    },
-    {
-      "label": "Rationale: Pipedrive Structure Protection Rule (Never alter Pipedrive schema or delete records without explicit confirmation)",
-      "file_type": "rationale",
-      "source_file": "AGENTS.md",
-      "source_location": "L11-L14",
-      "source_url": null,
-      "captured_at": null,
-      "author": null,
-      "contributor": null,
-      "community": 0,
-      "norm_label": "rationale: pipedrive structure protection rule (never alter pipedrive schema or delete records without explicit confirmation)",
-      "id": "rationale_pipedrive_structure_protection"
-    },
-    {
-      "label": "Lighting Segment (@Daniel, owner Jo\u00e3o: Vibia, a\u00b7emotional light, LZF Lamps, Ol\u00e9 Lighting, Roger Pradier, Alfilux)",
-      "file_type": "concept",
-      "source_file": "kit/catalog/daniel-lighting.json",
-      "source_location": "L1-L355",
-      "source_url": null,
-      "captured_at": null,
-      "author": "Jo\u00e3o",
-      "contributor": null,
-      "community": 13,
-      "norm_label": "lighting segment (@daniel, owner joao: vibia, a\u00b7emotional light, lzf lamps, ole lighting, roger pradier, alfilux)",
-      "id": "concept_segment_lighting"
     },
     {
       "label": "Acoustics Segment (@Tom\u00e1s, owner Joana: ECOcero, Greenarea acoustic, Archipanels, Feltouch)",
@@ -6511,45 +6696,6 @@
       "id": "concept_segment_acoustics"
     },
     {
-      "label": "Outdoor Furniture Segment (@Maya, owner Paulo: Kettal, Kettal Pavilions, iSiMAR, Vondom, esTABLEes, Infiniti, Parentesi Quadra)",
-      "file_type": "concept",
-      "source_file": "kit/catalog/maya-outdoor.json",
-      "source_location": "L1-L325",
-      "source_url": null,
-      "captured_at": null,
-      "author": "Paulo",
-      "contributor": null,
-      "community": 15,
-      "norm_label": "outdoor furniture segment (@maya, owner paulo: kettal, kettal pavilions, isimar, vondom, establees, infiniti, parentesi quadra)",
-      "id": "concept_segment_outdoor"
-    },
-    {
-      "label": "Corporate & Workplace Segment (@Andr\u00e9, owner C\u00e9lia: Kettal Workplace, Ofitres, Chameleon, Kriskadecor, Fellowes, Dile, Made Design, Belt\u00e1 Frajumar, Suinta, Konektra)",
-      "file_type": "concept",
-      "source_file": "kit/catalog/andre-corporate.json",
-      "source_location": "L1-L393",
-      "source_url": null,
-      "captured_at": null,
-      "author": "C\u00e9lia",
-      "contributor": null,
-      "community": 12,
-      "norm_label": "corporate & workplace segment (@andre, owner celia: kettal workplace, ofitres, chameleon, kriskadecor, fellowes, dile, made design, belta frajumar, suinta, konektra)",
-      "id": "concept_segment_workplace"
-    },
-    {
-      "label": "Biophilia Segment (@In\u00eas, owner Nelson: Greenarea, Gretthel)",
-      "file_type": "concept",
-      "source_file": "kit/catalog/ines-biophilia.json",
-      "source_location": "L1-L87",
-      "source_url": null,
-      "captured_at": null,
-      "author": "Nelson",
-      "contributor": null,
-      "community": 14,
-      "norm_label": "biophilia segment (@ines, owner nelson: greenarea, gretthel)",
-      "id": "concept_segment_biophilia"
-    },
-    {
       "label": "Casa Mar\u00e9 Flagship Demo Scenario (Lobby echo + rooftop bar multi-specialist consultation & CRM visit logging)",
       "file_type": "concept",
       "source_file": "README.md",
@@ -6561,149 +6707,6 @@
       "community": 17,
       "norm_label": "casa mare flagship demo scenario (lobby echo + rooftop bar multi-specialist consultation & crm visit logging)",
       "id": "concept_casa_mare_demo"
-    },
-    {
-      "label": "schema.sql (Supabase PostgreSQL DDL)",
-      "file_type": "code",
-      "source_file": "supabase/schema.sql",
-      "source_location": "L1",
-      "source_url": null,
-      "captured_at": null,
-      "author": null,
-      "contributor": null,
-      "community": 3,
-      "norm_label": "schema.sql (supabase postgresql ddl)",
-      "id": "supabase_schema"
-    },
-    {
-      "label": "SQL Table: messages",
-      "file_type": "code",
-      "source_file": "supabase/schema.sql",
-      "source_location": "L4",
-      "source_url": null,
-      "captured_at": null,
-      "author": null,
-      "contributor": null,
-      "community": 3,
-      "norm_label": "sql table: messages",
-      "id": "supabase_schema_messages"
-    },
-    {
-      "label": "SQL Table: approvals",
-      "file_type": "code",
-      "source_file": "supabase/schema.sql",
-      "source_location": "L14",
-      "source_url": null,
-      "captured_at": null,
-      "author": null,
-      "contributor": null,
-      "community": 3,
-      "norm_label": "sql table: approvals",
-      "id": "supabase_schema_approvals"
-    },
-    {
-      "label": "SQL Table: expenses",
-      "file_type": "code",
-      "source_file": "supabase/schema.sql",
-      "source_location": "L26",
-      "source_url": null,
-      "captured_at": null,
-      "author": null,
-      "contributor": null,
-      "community": 3,
-      "norm_label": "sql table: expenses",
-      "id": "supabase_schema_expenses"
-    },
-    {
-      "label": "SQL Table: leads",
-      "file_type": "code",
-      "source_file": "supabase/schema.sql",
-      "source_location": "L40",
-      "source_url": null,
-      "captured_at": null,
-      "author": null,
-      "contributor": null,
-      "community": 3,
-      "norm_label": "sql table: leads",
-      "id": "supabase_schema_leads"
-    },
-    {
-      "label": "SQL Table: searches",
-      "file_type": "code",
-      "source_file": "supabase/schema.sql",
-      "source_location": "L54",
-      "source_url": null,
-      "captured_at": null,
-      "author": null,
-      "contributor": null,
-      "community": 3,
-      "norm_label": "sql table: searches",
-      "id": "supabase_schema_searches"
-    },
-    {
-      "label": "SQL Table: price_items",
-      "file_type": "code",
-      "source_file": "supabase/schema.sql",
-      "source_location": "L63",
-      "source_url": null,
-      "captured_at": null,
-      "author": null,
-      "contributor": null,
-      "community": 3,
-      "norm_label": "sql table: price_items",
-      "id": "supabase_schema_price_items"
-    },
-    {
-      "label": "SQL Table: quotes",
-      "file_type": "code",
-      "source_file": "supabase/schema.sql",
-      "source_location": "L81",
-      "source_url": null,
-      "captured_at": null,
-      "author": null,
-      "contributor": null,
-      "community": 3,
-      "norm_label": "sql table: quotes",
-      "id": "supabase_schema_quotes"
-    },
-    {
-      "label": "SQL Table: quote_lines",
-      "file_type": "code",
-      "source_file": "supabase/schema.sql",
-      "source_location": "L100",
-      "source_url": null,
-      "captured_at": null,
-      "author": null,
-      "contributor": null,
-      "community": 3,
-      "norm_label": "sql table: quote_lines",
-      "id": "supabase_schema_quote_lines"
-    },
-    {
-      "label": "SQL Table: users",
-      "file_type": "code",
-      "source_file": "lib/db-sqlite.ts",
-      "source_location": "L7",
-      "source_url": null,
-      "captured_at": null,
-      "author": null,
-      "contributor": null,
-      "community": 3,
-      "norm_label": "sql table: users",
-      "id": "supabase_schema_users"
-    },
-    {
-      "label": "kettal-188-auditados.tsv (Kettal Audited Base Prices)",
-      "file_type": "document",
-      "source_file": "kit/prices/exterior/kettal-188-auditados.tsv",
-      "source_location": "L1",
-      "source_url": null,
-      "captured_at": null,
-      "author": null,
-      "contributor": null,
-      "community": 7,
-      "norm_label": "kettal-188-auditados.tsv (kettal audited base prices)",
-      "id": "prices_exterior_kettal_188_auditados"
     },
     {
       "label": "00-ler-o-kit.txt (Cursor Step 0 Prompt)",
@@ -6766,7 +6769,7 @@
       "captured_at": null,
       "author": null,
       "contributor": null,
-      "community": 0,
+      "community": 23,
       "norm_label": "04-ler-pipedrive.txt (cursor step 4 pipedrive read prompt)",
       "id": "prompt_cursor_04_ler_pipedrive"
     },
@@ -6779,7 +6782,7 @@
       "captured_at": null,
       "author": null,
       "contributor": null,
-      "community": 3,
+      "community": 29,
       "norm_label": "05-aprovacoes.txt (cursor step 5 approvals prompt)",
       "id": "prompt_cursor_05_aprovacoes"
     },
@@ -6792,7 +6795,7 @@
       "captured_at": null,
       "author": null,
       "contributor": null,
-      "community": 3,
+      "community": 40,
       "norm_label": "06-financas.txt (cursor step 6 finance & expenses prompt)",
       "id": "prompt_cursor_06_financas"
     },
@@ -6805,7 +6808,7 @@
       "captured_at": null,
       "author": null,
       "contributor": null,
-      "community": 3,
+      "community": 41,
       "norm_label": "07-leads.txt (cursor step 7 leads prompt)",
       "id": "prompt_cursor_07_leads"
     },
@@ -6823,15 +6826,6 @@
       "id": "prompt_cursor_08_proposta"
     },
     {
-      "label": "PRICE_PRESENTATION_RULE",
-      "file_type": "code",
-      "source_file": "lib/specialists.ts",
-      "source_location": "L12",
-      "community": 2,
-      "norm_label": "price_presentation_rule",
-      "id": "lib_specialists_price_presentation_rule"
-    },
-    {
       "label": "REPLY_LANGUAGE_RULE",
       "file_type": "code",
       "source_file": "lib/locale.ts",
@@ -6839,15 +6833,6 @@
       "community": 2,
       "norm_label": "reply_language_rule",
       "id": "lib_locale_reply_language_rule"
-    },
-    {
-      "label": "orchestrator.md",
-      "file_type": "document",
-      "source_file": "kit/prompts/orchestrator.md",
-      "source_location": "L1",
-      "community": 2,
-      "norm_label": "orchestrator.md",
-      "id": "kit_prompts_orchestrator_md"
     },
     {
       "label": "specialist.md",
@@ -6863,37 +6848,9 @@
       "file_type": "document",
       "source_file": "kit/prompts/leads.md",
       "source_location": "L1",
-      "community": 22,
+      "community": 2,
       "norm_label": "leads.md",
       "id": "kit_prompts_leads_md"
-    },
-    {
-      "label": "Pipedrive REST API v1 (/api/v1/*)",
-      "file_type": "concept",
-      "source_file": "lib/pipedrive.ts",
-      "source_location": "L69",
-      "community": 0,
-      "norm_label": "pipedrive rest api v1 (/api/v1/*)",
-      "id": "pipedrive_rest_api"
-    },
-    {
-      "label": "xAI Grok API (chat/completions & responses)",
-      "file_type": "concept",
-      "source_file": "lib/orchestrator.ts",
-      "source_location": "L491",
-      "community": 2,
-      "norm_label": "xai grok api (chat/completions & responses)",
-      "id": "xai_grok_api"
-    },
-    {
-      "label": "SSE Agent Stream Protocol",
-      "file_type": "concept",
-      "source_file": "components/chat-screen.tsx",
-      "source_location": "L44",
-      "semantic_unit": "Text/event-stream protocol carrying SpecialistStreamEvent JSON frames (consulted, status, delta, message, error) from /api/orchestrator, /api/specialists, and /api/leads to ChatScreen",
-      "community": 23,
-      "norm_label": "sse agent stream protocol",
-      "id": "concept_sse_agent_stream_protocol"
     }
   ],
   "links": [
@@ -7950,6 +7907,28 @@
       "target": "lib_message_specialiststreamevent"
     },
     {
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "app/api/leads/route.ts",
+      "source_location": "L1",
+      "weight": 1.0,
+      "source": "leads_route",
+      "target": "lib_messages",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "app/api/leads/route.ts",
+      "source_location": "L1",
+      "weight": 1.0,
+      "source": "leads_route",
+      "target": "lib_messages_parsethreadid",
+      "confidence_score": 1.0
+    },
+    {
       "relation": "calls",
       "context": "HTTP GET fetch('/api/leads') on mount for lead board searches and href='/api/leads?format=csv' for CSV download",
       "confidence": "INFERRED",
@@ -8049,6 +8028,17 @@
       "target": "lib_message_mentionsleads"
     },
     {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "app/api/leads/route.ts",
+      "source_location": "L45",
+      "weight": 1.0,
+      "source": "leads_route_post",
+      "target": "lib_messages_parsethreadid"
+    },
+    {
       "relation": "imports_from",
       "context": "import",
       "confidence": "EXTRACTED",
@@ -8113,6 +8103,17 @@
       "confidence_score": 1.0,
       "source": "messages_route",
       "target": "lib_messages"
+    },
+    {
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "app/api/messages/route.ts",
+      "source_location": "L3",
+      "weight": 1.0,
+      "source": "messages_route",
+      "target": "lib_messages_isthreadroot",
+      "confidence_score": 1.0
     },
     {
       "relation": "imports",
@@ -8239,6 +8240,17 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "app/api/messages/route.ts",
+      "source_location": "L36",
+      "weight": 1.0,
+      "source": "messages_route_post",
+      "target": "lib_messages_isthreadroot"
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "app/api/messages/route.ts",
       "source_location": "L25",
       "weight": 1.0,
       "source": "messages_route_post",
@@ -8254,16 +8266,6 @@
       "weight": 1.0,
       "source": "messages_route_post",
       "target": "lib_messages_posthumanmessage"
-    },
-    {
-      "relation": "implements",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "source_file": "app/api/orchestrator/route.ts",
-      "source_location": "L1",
-      "weight": 1.0,
-      "source": "orchestrator_route",
-      "target": "concept_sse_agent_stream_protocol"
     },
     {
       "relation": "imports_from",
@@ -8358,6 +8360,28 @@
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "app/api/orchestrator/route.ts",
+      "source_location": "L1",
+      "weight": 1.0,
+      "source": "orchestrator_route",
+      "target": "lib_messages",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "app/api/orchestrator/route.ts",
+      "source_location": "L1",
+      "weight": 1.0,
+      "source": "orchestrator_route",
+      "target": "lib_messages_parsethreadid",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "app/api/orchestrator/route.ts",
       "source_location": "L4",
       "weight": 1.0,
       "confidence_score": 1.0,
@@ -8439,6 +8463,17 @@
       "weight": 1.0,
       "source": "orchestrator_route_post",
       "target": "lib_message_mentionsorchestrator"
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "app/api/orchestrator/route.ts",
+      "source_location": "L25",
+      "weight": 1.0,
+      "source": "orchestrator_route_post",
+      "target": "lib_messages_parsethreadid"
     },
     {
       "relation": "calls",
@@ -8831,6 +8866,169 @@
       "weight": 1.0,
       "source": "quotes_route_post",
       "target": "lib_quotes_createquotedraft"
+    },
+    {
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "app/api/rooms/route.ts",
+      "source_location": "L1",
+      "weight": 1.0,
+      "source": "rooms_route",
+      "target": "lib_actor",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "app/api/rooms/route.ts",
+      "source_location": "L1",
+      "weight": 1.0,
+      "source": "rooms_route",
+      "target": "lib_actor_currentactor",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "app/api/rooms/route.ts",
+      "source_location": "L1",
+      "weight": 1.0,
+      "source": "rooms_route",
+      "target": "lib_actor_enterfirst",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "app/api/rooms/route.ts",
+      "source_location": "L2",
+      "weight": 1.0,
+      "source": "rooms_route",
+      "target": "lib_pipedrive",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "app/api/rooms/route.ts",
+      "source_location": "L2",
+      "weight": 1.0,
+      "source": "rooms_route",
+      "target": "lib_pipedrive_crmsearch",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "app/api/rooms/route.ts",
+      "source_location": "L3",
+      "weight": 1.0,
+      "source": "rooms_route",
+      "target": "lib_rooms",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "app/api/rooms/route.ts",
+      "source_location": "L3",
+      "weight": 1.0,
+      "source": "rooms_route",
+      "target": "lib_rooms_createroom",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "app/api/rooms/route.ts",
+      "source_location": "L3",
+      "weight": 1.0,
+      "source": "rooms_route",
+      "target": "lib_rooms_listrooms",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "app/api/rooms/route.ts",
+      "source_location": "L7",
+      "weight": 1.0,
+      "source": "rooms_route",
+      "target": "rooms_route_get",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "app/api/rooms/route.ts",
+      "source_location": "L28",
+      "weight": 1.0,
+      "source": "rooms_route",
+      "target": "rooms_route_post",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "app/api/rooms/route.ts",
+      "source_location": "L11",
+      "weight": 1.0,
+      "source": "rooms_route_get",
+      "target": "lib_pipedrive_crmsearch"
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "app/api/rooms/route.ts",
+      "source_location": "L25",
+      "weight": 1.0,
+      "source": "rooms_route_get",
+      "target": "lib_rooms_listrooms"
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "app/api/rooms/route.ts",
+      "source_location": "L36",
+      "weight": 1.0,
+      "source": "rooms_route_post",
+      "target": "lib_actor_currentactor"
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "app/api/rooms/route.ts",
+      "source_location": "L37",
+      "weight": 1.0,
+      "source": "rooms_route_post",
+      "target": "lib_actor_enterfirst"
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "app/api/rooms/route.ts",
+      "source_location": "L40",
+      "weight": 1.0,
+      "source": "rooms_route_post",
+      "target": "lib_rooms_createroom"
     },
     {
       "relation": "imports_from",
@@ -9262,6 +9460,28 @@
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "app/api/specialists/route.ts",
+      "source_location": "L1",
+      "weight": 1.0,
+      "source": "specialists_route",
+      "target": "lib_messages",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "app/api/specialists/route.ts",
+      "source_location": "L1",
+      "weight": 1.0,
+      "source": "specialists_route",
+      "target": "lib_messages_parsethreadid",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "app/api/specialists/route.ts",
       "source_location": "L3",
       "weight": 1.0,
       "confidence_score": 1.0,
@@ -9332,6 +9552,17 @@
       "weight": 1.0,
       "source": "specialists_route_post",
       "target": "lib_message_mentionedspecialists"
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "app/api/specialists/route.ts",
+      "source_location": "L25",
+      "weight": 1.0,
+      "source": "specialists_route_post",
+      "target": "lib_messages_parsethreadid"
     },
     {
       "relation": "calls",
@@ -10072,6 +10303,16 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "components/chat-screen.tsx",
+      "source_location": "L811",
+      "weight": 1.0,
+      "source": "components_chat_screen",
+      "target": "components_chat_screen_channelbutton",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "components/chat-screen.tsx",
       "source_location": "L34",
       "weight": 1.0,
       "confidence_score": 1.0,
@@ -10092,11 +10333,31 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "components/chat-screen.tsx",
+      "source_location": "L834",
+      "weight": 1.0,
+      "source": "components_chat_screen",
+      "target": "components_chat_screen_composer",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "components/chat-screen.tsx",
       "source_location": "L36",
       "weight": 1.0,
       "confidence_score": 1.0,
       "source": "components_chat_screen",
       "target": "components_chat_screen_empty_messages"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "components/chat-screen.tsx",
+      "source_location": "L46",
+      "weight": 1.0,
+      "source": "components_chat_screen",
+      "target": "components_chat_screen_formatday",
+      "confidence_score": 1.0
     },
     {
       "relation": "contains",
@@ -10122,11 +10383,51 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "components/chat-screen.tsx",
+      "source_location": "L69",
+      "weight": 1.0,
+      "source": "components_chat_screen",
+      "target": "components_chat_screen_mergemessages",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "components/chat-screen.tsx",
+      "source_location": "L912",
+      "weight": 1.0,
+      "source": "components_chat_screen",
+      "target": "components_chat_screen_newroomform",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "components/chat-screen.tsx",
       "source_location": "L44",
       "weight": 1.0,
       "confidence_score": 1.0,
       "source": "components_chat_screen",
       "target": "components_chat_screen_readspecialiststream"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "components/chat-screen.tsx",
+      "source_location": "L66",
+      "weight": 1.0,
+      "source": "components_chat_screen",
+      "target": "components_chat_screen_scope",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "components/chat-screen.tsx",
+      "source_location": "L76",
+      "weight": 1.0,
+      "source": "components_chat_screen",
+      "target": "components_chat_screen_withoutduplicates",
+      "confidence_score": 1.0
     },
     {
       "relation": "imports_from",
@@ -10182,16 +10483,6 @@
       "confidence_score": 1.0,
       "source": "components_chat_screen",
       "target": "components_lead_table_leadtable"
-    },
-    {
-      "relation": "implements",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "source_file": "components/chat-screen.tsx",
-      "source_location": "L44",
-      "weight": 1.0,
-      "source": "components_chat_screen",
-      "target": "concept_sse_agent_stream_protocol"
     },
     {
       "relation": "imports_from",
@@ -10357,6 +10648,39 @@
       "confidence_score": 1.0,
       "source": "components_chat_screen",
       "target": "lib_message_specialiststreamevent"
+    },
+    {
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "components/chat-screen.tsx",
+      "source_location": "L23",
+      "weight": 1.0,
+      "source": "components_chat_screen",
+      "target": "lib_rooms",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "components/chat-screen.tsx",
+      "source_location": "L23",
+      "weight": 1.0,
+      "source": "components_chat_screen",
+      "target": "lib_rooms_roomsummary",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "components/chat-screen.tsx",
+      "source_location": "L756",
+      "weight": 1.0,
+      "source": "components_chat_screen_chatscreen",
+      "target": "components_chat_screen_formatday",
+      "confidence_score": 1.0
     },
     {
       "relation": "calls",
@@ -10632,16 +10956,6 @@
       "target": "catalog_andre_corporate_scope"
     },
     {
-      "relation": "defines",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "source_file": "kit/catalog/andre-corporate.json",
-      "source_location": "L2-L6",
-      "weight": 1.0,
-      "source": "catalog_andre_corporate",
-      "target": "concept_segment_workplace"
-    },
-    {
       "relation": "references",
       "confidence": "INFERRED",
       "confidence_score": 0.95,
@@ -10753,16 +11067,6 @@
       "target": "catalog_daniel_lighting_scope"
     },
     {
-      "relation": "defines",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "source_file": "kit/catalog/daniel-lighting.json",
-      "source_location": "L2-L6",
-      "weight": 1.0,
-      "source": "catalog_daniel_lighting",
-      "target": "concept_segment_lighting"
-    },
-    {
       "relation": "references",
       "confidence": "INFERRED",
       "confidence_score": 0.95,
@@ -10872,16 +11176,6 @@
       "confidence_score": 1.0,
       "source": "catalog_ines_biophilia",
       "target": "catalog_ines_biophilia_scope"
-    },
-    {
-      "relation": "defines",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "source_file": "kit/catalog/ines-biophilia.json",
-      "source_location": "L2-L6",
-      "weight": 1.0,
-      "source": "catalog_ines_biophilia",
-      "target": "concept_segment_biophilia"
     },
     {
       "relation": "references",
@@ -11003,16 +11297,6 @@
       "confidence_score": 1.0,
       "source": "catalog_maya_outdoor",
       "target": "catalog_maya_outdoor_scope"
-    },
-    {
-      "relation": "defines",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "source_file": "kit/catalog/maya-outdoor.json",
-      "source_location": "L2-L6",
-      "weight": 1.0,
-      "source": "catalog_maya_outdoor",
-      "target": "concept_segment_outdoor"
     },
     {
       "relation": "references",
@@ -12409,26 +12693,6 @@
       "target": "lib_pipedrive_websitehost"
     },
     {
-      "relation": "shares_data_with",
-      "confidence": "INFERRED",
-      "confidence_score": 0.95,
-      "source_file": "supabase/schema.sql",
-      "source_location": "L14",
-      "weight": 1.0,
-      "source": "lib_approvals",
-      "target": "supabase_schema_approvals"
-    },
-    {
-      "relation": "shares_data_with",
-      "confidence": "INFERRED",
-      "confidence_score": 0.95,
-      "source_file": "supabase/schema.sql",
-      "source_location": "L26",
-      "weight": 1.0,
-      "source": "lib_approvals",
-      "target": "supabase_schema_expenses"
-    },
-    {
       "relation": "imports_from",
       "context": "import",
       "confidence": "EXTRACTED",
@@ -13052,16 +13316,6 @@
       "target": "lib_pipedrive_findcrmduplicate"
     },
     {
-      "relation": "rationale_for",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "source_file": "AGENTS.md",
-      "source_location": "L13",
-      "weight": 1.0,
-      "source": "rationale_pipedrive_structure_protection",
-      "target": "lib_approvals_createinpipedrive"
-    },
-    {
       "relation": "calls",
       "context": "call",
       "confidence": "EXTRACTED",
@@ -13329,6 +13583,16 @@
       "source_file": "lib/constants.ts",
       "source_location": "L8",
       "weight": 1.0,
+      "source": "lib_constants",
+      "target": "lib_constants_basechannel",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "lib/constants.ts",
+      "source_location": "L8",
+      "weight": 1.0,
       "confidence_score": 1.0,
       "source": "lib_constants",
       "target": "lib_constants_channel"
@@ -13342,6 +13606,16 @@
       "confidence_score": 1.0,
       "source": "lib_constants",
       "target": "lib_constants_channels"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "lib/constants.ts",
+      "source_location": "L51",
+      "weight": 1.0,
+      "source": "lib_constants",
+      "target": "lib_constants_isbasechannel",
+      "confidence_score": 1.0
     },
     {
       "relation": "contains",
@@ -13372,6 +13646,26 @@
       "confidence_score": 1.0,
       "source": "lib_constants",
       "target": "lib_constants_isusername"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "lib/constants.ts",
+      "source_location": "L11",
+      "weight": 1.0,
+      "source": "lib_constants",
+      "target": "lib_constants_roomchannel",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "lib/constants.ts",
+      "source_location": "L17",
+      "weight": 1.0,
+      "source": "lib_constants",
+      "target": "lib_constants_roomidfromchannel",
+      "confidence_score": 1.0
     },
     {
       "relation": "contains",
@@ -13472,6 +13766,17 @@
       "relation": "imports_from",
       "context": "import",
       "confidence": "EXTRACTED",
+      "source_file": "lib/rooms.ts",
+      "source_location": "L3",
+      "weight": 1.0,
+      "source": "lib_rooms",
+      "target": "lib_constants",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
       "source_file": "lib/session.ts",
       "source_location": "L1",
       "weight": 1.0,
@@ -13489,6 +13794,17 @@
       "confidence_score": 1.0,
       "source": "lib_specialists",
       "target": "lib_constants"
+    },
+    {
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "lib/rooms.ts",
+      "source_location": "L3",
+      "weight": 1.0,
+      "source": "lib_rooms",
+      "target": "lib_constants_roomchannel",
+      "confidence_score": 1.0
     },
     {
       "relation": "imports",
@@ -13549,6 +13865,28 @@
       "relation": "imports",
       "context": "import",
       "confidence": "EXTRACTED",
+      "source_file": "lib/rooms.ts",
+      "source_location": "L3",
+      "weight": 1.0,
+      "source": "lib_rooms",
+      "target": "lib_constants_roomidfromchannel",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "lib/rooms.ts",
+      "source_location": "L47",
+      "weight": 1.0,
+      "source": "lib_rooms_roomforchannel",
+      "target": "lib_constants_roomidfromchannel"
+    },
+    {
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
       "source_file": "lib/leads.ts",
       "source_location": "L6",
       "weight": 1.0,
@@ -13577,6 +13915,17 @@
       "confidence_score": 1.0,
       "source": "lib_orchestrator",
       "target": "lib_constants_username"
+    },
+    {
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "lib/rooms.ts",
+      "source_location": "L3",
+      "weight": 1.0,
+      "source": "lib_rooms",
+      "target": "lib_constants_username",
+      "confidence_score": 1.0
     },
     {
       "relation": "imports",
@@ -13698,6 +14047,17 @@
       "weight": 1.0,
       "source": "lib_message_continuationagent",
       "target": "lib_constants_isspecialistname"
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "lib/constants.ts",
+      "source_location": "L56",
+      "weight": 1.0,
+      "source": "lib_constants_ischannel",
+      "target": "lib_constants_isbasechannel",
+      "confidence_score": 1.0
     },
     {
       "relation": "imports",
@@ -14386,96 +14746,6 @@
       "target": "lib_db_postgres_asexecutor"
     },
     {
-      "relation": "shares_data_with",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "source_file": "lib/db-postgres.ts",
-      "source_location": "L21",
-      "weight": 1.0,
-      "source": "lib_db_postgres_migrate",
-      "target": "supabase_schema_approvals"
-    },
-    {
-      "relation": "shares_data_with",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "source_file": "lib/db-postgres.ts",
-      "source_location": "L34",
-      "weight": 1.0,
-      "source": "lib_db_postgres_migrate",
-      "target": "supabase_schema_expenses"
-    },
-    {
-      "relation": "shares_data_with",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "source_file": "lib/db-postgres.ts",
-      "source_location": "L48",
-      "weight": 1.0,
-      "source": "lib_db_postgres_migrate",
-      "target": "supabase_schema_leads"
-    },
-    {
-      "relation": "shares_data_with",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "source_file": "lib/db-postgres.ts",
-      "source_location": "L11",
-      "weight": 1.0,
-      "source": "lib_db_postgres_migrate",
-      "target": "supabase_schema_messages"
-    },
-    {
-      "relation": "shares_data_with",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "source_file": "lib/db-postgres.ts",
-      "source_location": "L71",
-      "weight": 1.0,
-      "source": "lib_db_postgres_migrate",
-      "target": "supabase_schema_price_items"
-    },
-    {
-      "relation": "shares_data_with",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "source_file": "lib/db-postgres.ts",
-      "source_location": "L106",
-      "weight": 1.0,
-      "source": "lib_db_postgres_migrate",
-      "target": "supabase_schema_quote_lines"
-    },
-    {
-      "relation": "shares_data_with",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "source_file": "lib/db-postgres.ts",
-      "source_location": "L87",
-      "weight": 1.0,
-      "source": "lib_db_postgres_migrate",
-      "target": "supabase_schema_quotes"
-    },
-    {
-      "relation": "shares_data_with",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "source_file": "lib/db-postgres.ts",
-      "source_location": "L62",
-      "weight": 1.0,
-      "source": "lib_db_postgres_migrate",
-      "target": "supabase_schema_searches"
-    },
-    {
-      "relation": "shares_data_with",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "source_file": "lib/db-postgres.ts",
-      "source_location": "L5",
-      "weight": 1.0,
-      "source": "lib_db_postgres_migrate",
-      "target": "supabase_schema_users"
-    },
-    {
       "relation": "imports_from",
       "context": "import",
       "confidence": "EXTRACTED",
@@ -14664,96 +14934,6 @@
       "target": "lib_db_sqlite_asexecutor"
     },
     {
-      "relation": "shares_data_with",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "source_file": "lib/db-sqlite.ts",
-      "source_location": "L23",
-      "weight": 1.0,
-      "source": "lib_db_sqlite_migrate",
-      "target": "supabase_schema_approvals"
-    },
-    {
-      "relation": "shares_data_with",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "source_file": "lib/db-sqlite.ts",
-      "source_location": "L36",
-      "weight": 1.0,
-      "source": "lib_db_sqlite_migrate",
-      "target": "supabase_schema_expenses"
-    },
-    {
-      "relation": "shares_data_with",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "source_file": "lib/db-sqlite.ts",
-      "source_location": "L50",
-      "weight": 1.0,
-      "source": "lib_db_sqlite_migrate",
-      "target": "supabase_schema_leads"
-    },
-    {
-      "relation": "shares_data_with",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "source_file": "lib/db-sqlite.ts",
-      "source_location": "L13",
-      "weight": 1.0,
-      "source": "lib_db_sqlite_migrate",
-      "target": "supabase_schema_messages"
-    },
-    {
-      "relation": "shares_data_with",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "source_file": "lib/db-sqlite.ts",
-      "source_location": "L73",
-      "weight": 1.0,
-      "source": "lib_db_sqlite_migrate",
-      "target": "supabase_schema_price_items"
-    },
-    {
-      "relation": "shares_data_with",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "source_file": "lib/db-sqlite.ts",
-      "source_location": "L108",
-      "weight": 1.0,
-      "source": "lib_db_sqlite_migrate",
-      "target": "supabase_schema_quote_lines"
-    },
-    {
-      "relation": "shares_data_with",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "source_file": "lib/db-sqlite.ts",
-      "source_location": "L89",
-      "weight": 1.0,
-      "source": "lib_db_sqlite_migrate",
-      "target": "supabase_schema_quotes"
-    },
-    {
-      "relation": "shares_data_with",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "source_file": "lib/db-sqlite.ts",
-      "source_location": "L64",
-      "weight": 1.0,
-      "source": "lib_db_sqlite_migrate",
-      "target": "supabase_schema_searches"
-    },
-    {
-      "relation": "shares_data_with",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "source_file": "lib/db-sqlite.ts",
-      "source_location": "L7",
-      "weight": 1.0,
-      "source": "lib_db_sqlite_migrate",
-      "target": "supabase_schema_users"
-    },
-    {
       "relation": "re_exports",
       "context": "export",
       "confidence": "EXTRACTED",
@@ -14923,6 +15103,17 @@
       "target": "lib_db"
     },
     {
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "lib/rooms.ts",
+      "source_location": "L4",
+      "weight": 1.0,
+      "source": "lib_rooms",
+      "target": "lib_db",
+      "confidence_score": 1.0
+    },
+    {
       "relation": "calls",
       "context": "call",
       "confidence": "EXTRACTED",
@@ -15082,6 +15273,17 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "lib/messages.ts",
+      "source_location": "L68",
+      "weight": 1.0,
+      "source": "lib_messages_isthreadroot",
+      "target": "lib_db_db"
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "lib/messages.ts",
       "source_location": "L8",
       "weight": 1.0,
       "source": "lib_messages_listmessages",
@@ -15118,6 +15320,17 @@
       "source_location": "L65",
       "weight": 1.0,
       "source": "lib_messages_readmessage",
+      "target": "lib_db_db"
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "lib/messages.ts",
+      "source_location": "L40",
+      "weight": 1.0,
+      "source": "lib_messages_recentmessages",
       "target": "lib_db_db"
     },
     {
@@ -15206,6 +15419,50 @@
       "source_location": "L340",
       "weight": 1.0,
       "source": "lib_quotes_updatequoteheader",
+      "target": "lib_db_db"
+    },
+    {
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "lib/rooms.ts",
+      "source_location": "L4",
+      "weight": 1.0,
+      "source": "lib_rooms",
+      "target": "lib_db_db",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "lib/rooms.ts",
+      "source_location": "L63",
+      "weight": 1.0,
+      "source": "lib_rooms_createroom",
+      "target": "lib_db_db"
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "lib/rooms.ts",
+      "source_location": "L34",
+      "weight": 1.0,
+      "source": "lib_rooms_listrooms",
+      "target": "lib_db_db"
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "lib/rooms.ts",
+      "source_location": "L41",
+      "weight": 1.0,
+      "source": "lib_rooms_readroom",
       "target": "lib_db_db"
     },
     {
@@ -15725,26 +15982,6 @@
       "target": "lib_message_leadtablerow"
     },
     {
-      "relation": "shares_data_with",
-      "confidence": "INFERRED",
-      "confidence_score": 0.95,
-      "source_file": "supabase/schema.sql",
-      "source_location": "L40",
-      "weight": 1.0,
-      "source": "lib_lead_records",
-      "target": "supabase_schema_leads"
-    },
-    {
-      "relation": "shares_data_with",
-      "confidence": "INFERRED",
-      "confidence_score": 0.95,
-      "source_file": "supabase/schema.sql",
-      "source_location": "L54",
-      "weight": 1.0,
-      "source": "lib_lead_records",
-      "target": "supabase_schema_searches"
-    },
-    {
       "relation": "imports_from",
       "context": "import",
       "confidence": "EXTRACTED",
@@ -15922,31 +16159,11 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "lib/leads.ts",
-      "source_location": "L15",
-      "weight": 1.0,
-      "confidence_score": 1.0,
-      "source": "lib_leads",
-      "target": "lib_leads_dummy_keys"
-    },
-    {
-      "relation": "contains",
-      "confidence": "EXTRACTED",
-      "source_file": "lib/leads.ts",
       "source_location": "L41",
       "weight": 1.0,
       "confidence_score": 1.0,
       "source": "lib_leads",
       "target": "lib_leads_instructions"
-    },
-    {
-      "relation": "contains",
-      "confidence": "EXTRACTED",
-      "source_file": "lib/leads.ts",
-      "source_location": "L30",
-      "weight": 1.0,
-      "confidence_score": 1.0,
-      "source": "lib_leads",
-      "target": "lib_leads_keyisusable"
     },
     {
       "relation": "contains",
@@ -16007,6 +16224,28 @@
       "confidence_score": 1.0,
       "source": "lib_leads",
       "target": "lib_leads_wantsfallback"
+    },
+    {
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "lib/leads.ts",
+      "source_location": "L13",
+      "weight": 1.0,
+      "source": "lib_leads",
+      "target": "lib_llm",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "lib/leads.ts",
+      "source_location": "L13",
+      "weight": 1.0,
+      "source": "lib_leads",
+      "target": "lib_llm_llmconfig",
+      "confidence_score": 1.0
     },
     {
       "relation": "imports_from",
@@ -16144,17 +16383,6 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "lib/leads.ts",
-      "source_location": "L81",
-      "weight": 1.0,
-      "confidence_score": 1.0,
-      "source": "lib_leads_searchweb",
-      "target": "lib_leads_keyisusable"
-    },
-    {
-      "relation": "calls",
-      "context": "call",
-      "confidence": "EXTRACTED",
-      "source_file": "lib/leads.ts",
       "source_location": "L114",
       "weight": 1.0,
       "confidence_score": 1.0,
@@ -16221,22 +16449,22 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "lib/leads.ts",
+      "source_location": "L61",
+      "weight": 1.0,
+      "source": "lib_leads_searchweb",
+      "target": "lib_llm_llmconfig",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "lib/leads.ts",
       "source_location": "L99",
       "weight": 1.0,
       "confidence_score": 1.0,
       "source": "lib_leads_searchweb",
       "target": "lib_timeout_istimeout"
-    },
-    {
-      "relation": "calls",
-      "context": "POSTs to https://api.x.ai/v1/responses with web_search tool enabled",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "source_file": "lib/leads.ts",
-      "source_location": "L85",
-      "weight": 1.0,
-      "source": "lib_leads_searchweb",
-      "target": "xai_grok_api"
     },
     {
       "relation": "calls",
@@ -16323,6 +16551,208 @@
       "weight": 1.0,
       "source": "rationale_no_crm_duplicates",
       "target": "lib_leads_proposeselectedleads"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "lib/llm.ts",
+      "source_location": "L36",
+      "weight": 1.0,
+      "source": "lib_llm",
+      "target": "lib_llm_dummy_keys",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "lib/llm.ts",
+      "source_location": "L50",
+      "weight": 1.0,
+      "source": "lib_llm",
+      "target": "lib_llm_env",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "lib/llm.ts",
+      "source_location": "L75",
+      "weight": 1.0,
+      "source": "lib_llm",
+      "target": "lib_llm_isinvalidkeyerror",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "lib/llm.ts",
+      "source_location": "L55",
+      "weight": 1.0,
+      "source": "lib_llm",
+      "target": "lib_llm_keyisusable",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "lib/llm.ts",
+      "source_location": "L69",
+      "weight": 1.0,
+      "source": "lib_llm",
+      "target": "lib_llm_llmclient",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "lib/llm.ts",
+      "source_location": "L60",
+      "weight": 1.0,
+      "source": "lib_llm",
+      "target": "lib_llm_llmconfig",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "lib/llm.ts",
+      "source_location": "L26",
+      "weight": 1.0,
+      "source": "lib_llm",
+      "target": "lib_llm_llmrole",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "lib/orchestrator.ts",
+      "source_location": "L11",
+      "weight": 1.0,
+      "source": "lib_orchestrator",
+      "target": "lib_llm",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "lib/specialists.ts",
+      "source_location": "L6",
+      "weight": 1.0,
+      "source": "lib_specialists",
+      "target": "lib_llm",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "lib/llm.ts",
+      "source_location": "L62",
+      "weight": 1.0,
+      "source": "lib_llm_llmconfig",
+      "target": "lib_llm_env",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "lib/llm.ts",
+      "source_location": "L65",
+      "weight": 1.0,
+      "source": "lib_llm_llmconfig",
+      "target": "lib_llm_keyisusable",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "lib/orchestrator.ts",
+      "source_location": "L11",
+      "weight": 1.0,
+      "source": "lib_orchestrator",
+      "target": "lib_llm_llmclient",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "lib/orchestrator.ts",
+      "source_location": "L437",
+      "weight": 1.0,
+      "source": "lib_orchestrator_answerorchestrator",
+      "target": "lib_llm_llmclient"
+    },
+    {
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "lib/specialists.ts",
+      "source_location": "L6",
+      "weight": 1.0,
+      "source": "lib_specialists",
+      "target": "lib_llm_llmclient",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "lib/specialists.ts",
+      "source_location": "L139",
+      "weight": 1.0,
+      "source": "lib_specialists_consultspecialist",
+      "target": "lib_llm_llmclient"
+    },
+    {
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "lib/orchestrator.ts",
+      "source_location": "L11",
+      "weight": 1.0,
+      "source": "lib_orchestrator",
+      "target": "lib_llm_isinvalidkeyerror",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "lib/orchestrator.ts",
+      "source_location": "L543",
+      "weight": 1.0,
+      "source": "lib_orchestrator_answerorchestrator",
+      "target": "lib_llm_isinvalidkeyerror"
+    },
+    {
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "lib/specialists.ts",
+      "source_location": "L6",
+      "weight": 1.0,
+      "source": "lib_specialists",
+      "target": "lib_llm_isinvalidkeyerror",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "lib/specialists.ts",
+      "source_location": "L172",
+      "weight": 1.0,
+      "source": "lib_specialists_consultspecialist",
+      "target": "lib_llm_isinvalidkeyerror"
     },
     {
       "relation": "contains",
@@ -16745,6 +17175,16 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "lib/messages.ts",
+      "source_location": "L67",
+      "weight": 1.0,
+      "source": "lib_messages",
+      "target": "lib_messages_isthreadroot",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "lib/messages.ts",
       "source_location": "L7",
       "weight": 1.0,
       "confidence_score": 1.0,
@@ -16765,11 +17205,31 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "lib/messages.ts",
+      "source_location": "L13",
+      "weight": 1.0,
+      "source": "lib_messages",
+      "target": "lib_messages_normalize",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "lib/messages.ts",
       "source_location": "L85",
       "weight": 1.0,
       "confidence_score": 1.0,
       "source": "lib_messages",
       "target": "lib_messages_parsepostbody"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "lib/messages.ts",
+      "source_location": "L142",
+      "weight": 1.0,
+      "source": "lib_messages",
+      "target": "lib_messages_parsethreadid",
+      "confidence_score": 1.0
     },
     {
       "relation": "contains",
@@ -16802,16 +17262,6 @@
       "target": "lib_messages_recentmessages"
     },
     {
-      "relation": "shares_data_with",
-      "confidence": "INFERRED",
-      "confidence_score": 0.95,
-      "source_file": "supabase/schema.sql",
-      "source_location": "L4",
-      "weight": 1.0,
-      "source": "lib_messages",
-      "target": "supabase_schema_messages"
-    },
-    {
       "relation": "imports_from",
       "context": "import",
       "confidence": "EXTRACTED",
@@ -16832,6 +17282,39 @@
       "confidence_score": 1.0,
       "source": "lib_specialists",
       "target": "lib_messages"
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "lib/messages.ts",
+      "source_location": "L116",
+      "weight": 1.0,
+      "source": "lib_messages_insertagentmessage",
+      "target": "lib_messages_normalize",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "lib/messages.ts",
+      "source_location": "L90",
+      "weight": 1.0,
+      "source": "lib_messages_posthumanmessage",
+      "target": "lib_messages_normalize",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "lib/messages.ts",
+      "source_location": "L123",
+      "weight": 1.0,
+      "source": "lib_messages_readmessage",
+      "target": "lib_messages_normalize",
+      "confidence_score": 1.0
     },
     {
       "relation": "calls",
@@ -16933,6 +17416,17 @@
       "target": "lib_messages_insertagentmessage"
     },
     {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "lib/messages.ts",
+      "source_location": "L158",
+      "weight": 1.0,
+      "source": "lib_messages_parsepostbody",
+      "target": "lib_messages_parsethreadid",
+      "confidence_score": 1.0
+    },
+    {
       "relation": "imports",
       "context": "import",
       "confidence": "EXTRACTED",
@@ -17007,41 +17501,11 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "lib/orchestrator.ts",
-      "source_location": "L18",
-      "weight": 1.0,
-      "confidence_score": 1.0,
-      "source": "lib_orchestrator",
-      "target": "lib_orchestrator_dummy_keys"
-    },
-    {
-      "relation": "contains",
-      "confidence": "EXTRACTED",
-      "source_file": "lib/orchestrator.ts",
       "source_location": "L182",
       "weight": 1.0,
       "confidence_score": 1.0,
       "source": "lib_orchestrator",
       "target": "lib_orchestrator_emittext"
-    },
-    {
-      "relation": "contains",
-      "confidence": "EXTRACTED",
-      "source_file": "lib/orchestrator.ts",
-      "source_location": "L166",
-      "weight": 1.0,
-      "confidence_score": 1.0,
-      "source": "lib_orchestrator",
-      "target": "lib_orchestrator_isinvalidkeyerror"
-    },
-    {
-      "relation": "contains",
-      "confidence": "EXTRACTED",
-      "source_file": "lib/orchestrator.ts",
-      "source_location": "L159",
-      "weight": 1.0,
-      "confidence_score": 1.0,
-      "source": "lib_orchestrator",
-      "target": "lib_orchestrator_keyisusable"
     },
     {
       "relation": "contains",
@@ -17235,6 +17699,28 @@
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "lib/orchestrator.ts",
+      "source_location": "L15",
+      "weight": 1.0,
+      "source": "lib_orchestrator",
+      "target": "lib_rooms",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "lib/orchestrator.ts",
+      "source_location": "L15",
+      "weight": 1.0,
+      "source": "lib_orchestrator",
+      "target": "lib_rooms_roomforchannel",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "lib/orchestrator.ts",
       "source_location": "L12",
       "weight": 1.0,
       "confidence_score": 1.0,
@@ -17251,17 +17737,6 @@
       "confidence_score": 1.0,
       "source": "lib_orchestrator",
       "target": "lib_specialists_consultspecialist"
-    },
-    {
-      "relation": "imports",
-      "context": "import",
-      "confidence": "EXTRACTED",
-      "source_file": "lib/orchestrator.ts",
-      "source_location": "L12",
-      "weight": 1.0,
-      "confidence_score": 1.0,
-      "source": "lib_orchestrator",
-      "target": "lib_specialists_price_presentation_rule"
     },
     {
       "relation": "imports_from",
@@ -17331,44 +17806,11 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "lib/orchestrator.ts",
-      "source_location": "L487",
-      "weight": 1.0,
-      "confidence_score": 1.0,
-      "source": "lib_orchestrator_answerorchestrator",
-      "target": "lib_orchestrator_keyisusable"
-    },
-    {
-      "relation": "calls",
-      "context": "call",
-      "confidence": "EXTRACTED",
-      "source_file": "lib/orchestrator.ts",
-      "source_location": "L565",
-      "weight": 1.0,
-      "confidence_score": 1.0,
-      "source": "lib_orchestrator_answerorchestrator",
-      "target": "lib_orchestrator_isinvalidkeyerror"
-    },
-    {
-      "relation": "calls",
-      "context": "call",
-      "confidence": "EXTRACTED",
-      "source_file": "lib/orchestrator.ts",
       "source_location": "L495",
       "weight": 1.0,
       "confidence_score": 1.0,
       "source": "lib_orchestrator_answerorchestrator",
       "target": "lib_orchestrator_systemprompt"
-    },
-    {
-      "relation": "reads",
-      "context": "Reads kit/prompts/orchestrator.md from filesystem to build Orchestrator system prompt",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "source_file": "lib/orchestrator.ts",
-      "source_location": "L191",
-      "weight": 1.0,
-      "source": "lib_orchestrator_systemprompt",
-      "target": "kit_prompts_orchestrator_md"
     },
     {
       "relation": "uses",
@@ -17380,17 +17822,6 @@
       "weight": 1.0,
       "source": "lib_orchestrator_systemprompt",
       "target": "lib_locale_reply_language_rule"
-    },
-    {
-      "relation": "uses",
-      "context": "Includes PRICE_PRESENTATION_RULE in Orchestrator system prompt",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "source_file": "lib/orchestrator.ts",
-      "source_location": "L192",
-      "weight": 1.0,
-      "source": "lib_orchestrator_systemprompt",
-      "target": "lib_specialists_price_presentation_rule"
     },
     {
       "relation": "references",
@@ -17572,21 +18003,21 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "lib/orchestrator.ts",
+      "source_location": "L466",
+      "weight": 1.0,
+      "source": "lib_orchestrator_answerorchestrator",
+      "target": "lib_rooms_roomforchannel"
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "lib/orchestrator.ts",
       "source_location": "L564",
       "weight": 1.0,
       "source": "lib_orchestrator_answerorchestrator",
       "target": "lib_timeout_istimeout"
-    },
-    {
-      "relation": "calls",
-      "context": "Invokes https://api.x.ai/v1 chat completions with tool_choice auto",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "source_file": "lib/orchestrator.ts",
-      "source_location": "L491",
-      "weight": 1.0,
-      "source": "lib_orchestrator_answerorchestrator",
-      "target": "xai_grok_api"
     },
     {
       "relation": "contains",
@@ -17969,16 +18400,6 @@
       "target": "lib_pipedrive"
     },
     {
-      "relation": "rationale_for",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "source_file": "AGENTS.md",
-      "source_location": "L11-L14",
-      "weight": 1.0,
-      "source": "rationale_pipedrive_structure_protection",
-      "target": "lib_pipedrive"
-    },
-    {
       "relation": "calls",
       "context": "call",
       "confidence": "EXTRACTED",
@@ -18054,17 +18475,6 @@
       "confidence_score": 1.0,
       "source": "lib_pipedrive_pipedriveget",
       "target": "lib_pipedrive_pipedriverequest"
-    },
-    {
-      "relation": "calls",
-      "context": "Authenticated HTTP GET/POST requests to Pipedrive REST API v1 using PIPEDRIVE_DOMAIN and PIPEDRIVE_API_TOKEN",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "source_file": "lib/pipedrive.ts",
-      "source_location": "L74",
-      "weight": 1.0,
-      "source": "lib_pipedrive_pipedriverequest",
-      "target": "pipedrive_rest_api"
     },
     {
       "relation": "calls",
@@ -18630,16 +19040,6 @@
       "target": "lib_quotes"
     },
     {
-      "relation": "rationale_for",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "source_file": "kit/COMO-ADICIONAR-CATALOGOS-E-PRECOS.md",
-      "source_location": "L3-L6",
-      "weight": 1.0,
-      "source": "rationale_dual_source_pricing",
-      "target": "lib_quotes"
-    },
-    {
       "relation": "calls",
       "context": "call",
       "confidence": "EXTRACTED",
@@ -18682,16 +19082,6 @@
       "confidence_score": 1.0,
       "source": "lib_quotes_addpriceitem",
       "target": "lib_quotes_asprice"
-    },
-    {
-      "relation": "shares_data_with",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "source_file": "lib/quotes.ts",
-      "source_location": "L108",
-      "weight": 1.0,
-      "source": "lib_quotes_searchpriceitems",
-      "target": "supabase_schema_price_items"
     },
     {
       "relation": "imports",
@@ -18737,36 +19127,6 @@
       "target": "lib_quotes_getquotebyid"
     },
     {
-      "relation": "shares_data_with",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "source_file": "lib/quotes.ts",
-      "source_location": "L177",
-      "weight": 1.0,
-      "source": "lib_quotes_createquotedraft",
-      "target": "supabase_schema_price_items"
-    },
-    {
-      "relation": "shares_data_with",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "source_file": "lib/quotes.ts",
-      "source_location": "L254",
-      "weight": 1.0,
-      "source": "lib_quotes_createquotedraft",
-      "target": "supabase_schema_quote_lines"
-    },
-    {
-      "relation": "shares_data_with",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "source_file": "lib/quotes.ts",
-      "source_location": "L227",
-      "weight": 1.0,
-      "source": "lib_quotes_createquotedraft",
-      "target": "supabase_schema_quotes"
-    },
-    {
       "relation": "references",
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
@@ -18799,26 +19159,6 @@
       "target": "lib_quotes_asquoteheader"
     },
     {
-      "relation": "shares_data_with",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "source_file": "lib/quotes.ts",
-      "source_location": "L317",
-      "weight": 1.0,
-      "source": "lib_quotes_getquotebyid",
-      "target": "supabase_schema_quote_lines"
-    },
-    {
-      "relation": "shares_data_with",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "source_file": "lib/quotes.ts",
-      "source_location": "L315",
-      "weight": 1.0,
-      "source": "lib_quotes_getquotebyid",
-      "target": "supabase_schema_quotes"
-    },
-    {
       "relation": "calls",
       "context": "call",
       "confidence": "EXTRACTED",
@@ -18830,64 +19170,118 @@
       "target": "lib_quotes_getquotebyid"
     },
     {
-      "relation": "shares_data_with",
+      "relation": "contains",
       "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "source_file": "lib/quotes.ts",
-      "source_location": "L326",
+      "source_file": "lib/rooms.ts",
+      "source_location": "L51",
       "weight": 1.0,
-      "source": "lib_quotes_listquotes",
-      "target": "supabase_schema_quote_lines"
+      "source": "lib_rooms",
+      "target": "lib_rooms_createroom",
+      "confidence_score": 1.0
     },
     {
-      "relation": "shares_data_with",
+      "relation": "contains",
       "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "source_file": "lib/quotes.ts",
-      "source_location": "L323",
+      "source_file": "lib/rooms.ts",
+      "source_location": "L33",
       "weight": 1.0,
-      "source": "lib_quotes_listquotes",
-      "target": "supabase_schema_quotes"
+      "source": "lib_rooms",
+      "target": "lib_rooms_listrooms",
+      "confidence_score": 1.0
     },
     {
-      "relation": "shares_data_with",
+      "relation": "contains",
       "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "source_file": "lib/quotes.ts",
-      "source_location": "L356",
+      "source_file": "lib/rooms.ts",
+      "source_location": "L39",
       "weight": 1.0,
-      "source": "lib_quotes_updatequoteheader",
-      "target": "supabase_schema_quotes"
+      "source": "lib_rooms",
+      "target": "lib_rooms_readroom",
+      "confidence_score": 1.0
     },
     {
-      "relation": "shares_data_with",
+      "relation": "contains",
       "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "source_file": "lib/quotes.ts",
-      "source_location": "L391",
+      "source_file": "lib/rooms.ts",
+      "source_location": "L12",
       "weight": 1.0,
-      "source": "lib_quotes_addpriceitem",
-      "target": "supabase_schema_price_items"
+      "source": "lib_rooms",
+      "target": "lib_rooms_room",
+      "confidence_score": 1.0
     },
     {
-      "relation": "references",
-      "confidence": "INFERRED",
-      "confidence_score": 0.85,
-      "source_file": "kit/COMO-ADICIONAR-CATALOGOS-E-PRECOS.md",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "lib/rooms.ts",
+      "source_location": "L46",
+      "weight": 1.0,
+      "source": "lib_rooms",
+      "target": "lib_rooms_roomforchannel",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "lib/rooms.ts",
+      "source_location": "L20",
+      "weight": 1.0,
+      "source": "lib_rooms",
+      "target": "lib_rooms_roomsummary",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "lib/rooms.ts",
       "source_location": "L24",
       "weight": 1.0,
-      "source": "doc_kit_catalogos_precos",
-      "target": "lib_quotes_listsegmentcatalogsummary"
+      "source": "lib_rooms",
+      "target": "lib_rooms_withchannel",
+      "confidence_score": 1.0
     },
     {
-      "relation": "shares_data_with",
+      "relation": "calls",
+      "context": "call",
       "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "source_file": "lib/quotes.ts",
-      "source_location": "L439",
+      "source_file": "lib/rooms.ts",
+      "source_location": "L67",
       "weight": 1.0,
-      "source": "lib_quotes_listsegmentcatalogsummary",
-      "target": "supabase_schema_price_items"
+      "source": "lib_rooms_createroom",
+      "target": "lib_rooms_withchannel",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "lib/rooms.ts",
+      "source_location": "L43",
+      "weight": 1.0,
+      "source": "lib_rooms_readroom",
+      "target": "lib_rooms_withchannel",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "lib/rooms.ts",
+      "source_location": "L75",
+      "weight": 1.0,
+      "source": "lib_rooms_createroom",
+      "target": "lib_rooms_readroom",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "lib/rooms.ts",
+      "source_location": "L48",
+      "weight": 1.0,
+      "source": "lib_rooms_roomforchannel",
+      "target": "lib_rooms_readroom",
+      "confidence_score": 1.0
     },
     {
       "relation": "contains",
@@ -18898,36 +19292,6 @@
       "confidence_score": 1.0,
       "source": "lib_seed_prices",
       "target": "lib_seed_prices_seedpricesifneeded"
-    },
-    {
-      "relation": "rationale_for",
-      "confidence": "INFERRED",
-      "confidence_score": 0.95,
-      "source_file": "kit/COMO-ADICIONAR-CATALOGOS-E-PRECOS.md",
-      "source_location": "L5",
-      "weight": 1.0,
-      "source": "rationale_dual_source_pricing",
-      "target": "lib_seed_prices"
-    },
-    {
-      "relation": "references",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "source_file": "lib/seed-prices.ts",
-      "source_location": "L16",
-      "weight": 1.0,
-      "source": "lib_seed_prices_seedpricesifneeded",
-      "target": "prices_exterior_kettal_188_auditados"
-    },
-    {
-      "relation": "shares_data_with",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "source_file": "lib/seed-prices.ts",
-      "source_location": "L11",
-      "weight": 1.0,
-      "source": "lib_seed_prices_seedpricesifneeded",
-      "target": "supabase_schema_price_items"
     },
     {
       "relation": "contains",
@@ -19175,16 +19539,6 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "lib/specialists.ts",
-      "source_location": "L15",
-      "weight": 1.0,
-      "confidence_score": 1.0,
-      "source": "lib_specialists",
-      "target": "lib_specialists_dummy_keys"
-    },
-    {
-      "relation": "contains",
-      "confidence": "EXTRACTED",
-      "source_file": "lib/specialists.ts",
       "source_location": "L133",
       "weight": 1.0,
       "confidence_score": 1.0,
@@ -19200,26 +19554,6 @@
       "confidence_score": 1.0,
       "source": "lib_specialists",
       "target": "lib_specialists_firstbrand"
-    },
-    {
-      "relation": "contains",
-      "confidence": "EXTRACTED",
-      "source_file": "lib/specialists.ts",
-      "source_location": "L123",
-      "weight": 1.0,
-      "confidence_score": 1.0,
-      "source": "lib_specialists",
-      "target": "lib_specialists_isinvalidkeyerror"
-    },
-    {
-      "relation": "contains",
-      "confidence": "EXTRACTED",
-      "source_file": "lib/specialists.ts",
-      "source_location": "L116",
-      "weight": 1.0,
-      "confidence_score": 1.0,
-      "source": "lib_specialists",
-      "target": "lib_specialists_keyisusable"
     },
     {
       "relation": "contains",
@@ -19324,16 +19658,6 @@
       "target": "lib_specialists"
     },
     {
-      "relation": "rationale_for",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "source_file": "kit/COMO-ADICIONAR-CATALOGOS-E-PRECOS.md",
-      "source_location": "L3-L6",
-      "weight": 1.0,
-      "source": "rationale_dual_source_pricing",
-      "target": "lib_specialists"
-    },
-    {
       "relation": "calls",
       "context": "Looks up specialist metadata from SPECIALISTS constant",
       "confidence": "EXTRACTED",
@@ -19400,16 +19724,6 @@
       "target": "lib_specialists_matchingpricetableblock"
     },
     {
-      "relation": "rationale_for",
-      "confidence": "INFERRED",
-      "confidence_score": 0.95,
-      "source_file": "kit/COMO-ADICIONAR-CATALOGOS-E-PRECOS.md",
-      "source_location": "L3-L6",
-      "weight": 1.0,
-      "source": "rationale_dual_source_pricing",
-      "target": "lib_specialists_matchingpricetableblock"
-    },
-    {
       "relation": "calls",
       "context": "Builds augmented system prompt combining catalog JSON and SQL price table items",
       "confidence": "EXTRACTED",
@@ -19440,28 +19754,6 @@
       "weight": 1.0,
       "source": "lib_specialists_systemprompt",
       "target": "prompts_specialist"
-    },
-    {
-      "relation": "calls",
-      "context": "call",
-      "confidence": "EXTRACTED",
-      "source_file": "lib/specialists.ts",
-      "source_location": "L172",
-      "weight": 1.0,
-      "confidence_score": 1.0,
-      "source": "lib_specialists_consultspecialist",
-      "target": "lib_specialists_keyisusable"
-    },
-    {
-      "relation": "calls",
-      "context": "call",
-      "confidence": "EXTRACTED",
-      "source_file": "lib/specialists.ts",
-      "source_location": "L203",
-      "weight": 1.0,
-      "confidence_score": 1.0,
-      "source": "lib_specialists_consultspecialist",
-      "target": "lib_specialists_isinvalidkeyerror"
     },
     {
       "relation": "calls",
@@ -19506,17 +19798,6 @@
       "weight": 1.0,
       "source": "lib_specialists_consultspecialist",
       "target": "lib_timeout_istimeout"
-    },
-    {
-      "relation": "calls",
-      "context": "Streams specialist completion from https://api.x.ai/v1",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "source_file": "lib/specialists.ts",
-      "source_location": "L177",
-      "weight": 1.0,
-      "source": "lib_specialists_consultspecialist",
-      "target": "xai_grok_api"
     },
     {
       "relation": "references",
@@ -19927,96 +20208,6 @@
       "confidence_score": 1.0,
       "source": "scripts_copy_sqlite_to_postgres",
       "target": "scripts_copy_sqlite_to_postgres_sqlitepath"
-    },
-    {
-      "relation": "shares_data_with",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "source_file": "scripts/copy-sqlite-to-postgres.mjs",
-      "source_location": "L33",
-      "weight": 1.0,
-      "source": "scripts_copy_sqlite_to_postgres",
-      "target": "supabase_schema_approvals"
-    },
-    {
-      "relation": "shares_data_with",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "source_file": "scripts/copy-sqlite-to-postgres.mjs",
-      "source_location": "L33",
-      "weight": 1.0,
-      "source": "scripts_copy_sqlite_to_postgres",
-      "target": "supabase_schema_expenses"
-    },
-    {
-      "relation": "shares_data_with",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "source_file": "scripts/copy-sqlite-to-postgres.mjs",
-      "source_location": "L33",
-      "weight": 1.0,
-      "source": "scripts_copy_sqlite_to_postgres",
-      "target": "supabase_schema_leads"
-    },
-    {
-      "relation": "shares_data_with",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "source_file": "scripts/copy-sqlite-to-postgres.mjs",
-      "source_location": "L33",
-      "weight": 1.0,
-      "source": "scripts_copy_sqlite_to_postgres",
-      "target": "supabase_schema_messages"
-    },
-    {
-      "relation": "shares_data_with",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "source_file": "scripts/copy-sqlite-to-postgres.mjs",
-      "source_location": "L33",
-      "weight": 1.0,
-      "source": "scripts_copy_sqlite_to_postgres",
-      "target": "supabase_schema_price_items"
-    },
-    {
-      "relation": "shares_data_with",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "source_file": "scripts/copy-sqlite-to-postgres.mjs",
-      "source_location": "L33",
-      "weight": 1.0,
-      "source": "scripts_copy_sqlite_to_postgres",
-      "target": "supabase_schema_quote_lines"
-    },
-    {
-      "relation": "shares_data_with",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "source_file": "scripts/copy-sqlite-to-postgres.mjs",
-      "source_location": "L33",
-      "weight": 1.0,
-      "source": "scripts_copy_sqlite_to_postgres",
-      "target": "supabase_schema_quotes"
-    },
-    {
-      "relation": "shares_data_with",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "source_file": "scripts/copy-sqlite-to-postgres.mjs",
-      "source_location": "L33",
-      "weight": 1.0,
-      "source": "scripts_copy_sqlite_to_postgres",
-      "target": "supabase_schema_searches"
-    },
-    {
-      "relation": "shares_data_with",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "source_file": "scripts/copy-sqlite-to-postgres.mjs",
-      "source_location": "L33",
-      "weight": 1.0,
-      "source": "scripts_copy_sqlite_to_postgres",
-      "target": "supabase_schema_users"
     },
     {
       "relation": "contains",
@@ -21082,16 +21273,6 @@
       "relation": "references",
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
-      "source_file": "AGENTS.md",
-      "source_location": "L11-L14",
-      "weight": 1.0,
-      "source": "doc_agents_md",
-      "target": "rationale_pipedrive_structure_protection"
-    },
-    {
-      "relation": "references",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
       "source_file": "README.md",
       "source_location": "L51-L52",
       "weight": 1.0,
@@ -21162,16 +21343,6 @@
       "relation": "references",
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
-      "source_file": "kit/COMO-ADICIONAR-CATALOGOS-E-PRECOS.md",
-      "source_location": "L3-L6",
-      "weight": 1.0,
-      "source": "doc_kit_catalogos_precos",
-      "target": "rationale_dual_source_pricing"
-    },
-    {
-      "relation": "references",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
       "source_file": "kit/GUIA-EVENTO.md",
       "source_location": "L80",
       "weight": 1.0,
@@ -21197,136 +21368,6 @@
       "weight": 1.0,
       "source": "doc_pitch_5min",
       "target": "concept_casa_mare_demo"
-    },
-    {
-      "relation": "contains",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "source_file": "supabase/schema.sql",
-      "source_location": "L14",
-      "weight": 1.0,
-      "source": "supabase_schema",
-      "target": "supabase_schema_approvals"
-    },
-    {
-      "relation": "contains",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "source_file": "supabase/schema.sql",
-      "source_location": "L26",
-      "weight": 1.0,
-      "source": "supabase_schema",
-      "target": "supabase_schema_expenses"
-    },
-    {
-      "relation": "contains",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "source_file": "supabase/schema.sql",
-      "source_location": "L40",
-      "weight": 1.0,
-      "source": "supabase_schema",
-      "target": "supabase_schema_leads"
-    },
-    {
-      "relation": "contains",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "source_file": "supabase/schema.sql",
-      "source_location": "L4",
-      "weight": 1.0,
-      "source": "supabase_schema",
-      "target": "supabase_schema_messages"
-    },
-    {
-      "relation": "contains",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "source_file": "supabase/schema.sql",
-      "source_location": "L63",
-      "weight": 1.0,
-      "source": "supabase_schema",
-      "target": "supabase_schema_price_items"
-    },
-    {
-      "relation": "contains",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "source_file": "supabase/schema.sql",
-      "source_location": "L100",
-      "weight": 1.0,
-      "source": "supabase_schema",
-      "target": "supabase_schema_quote_lines"
-    },
-    {
-      "relation": "contains",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "source_file": "supabase/schema.sql",
-      "source_location": "L81",
-      "weight": 1.0,
-      "source": "supabase_schema",
-      "target": "supabase_schema_quotes"
-    },
-    {
-      "relation": "contains",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "source_file": "supabase/schema.sql",
-      "source_location": "L54",
-      "weight": 1.0,
-      "source": "supabase_schema",
-      "target": "supabase_schema_searches"
-    },
-    {
-      "relation": "documents",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "source_file": "kit/prompts-cursor/01-esqueleto-chat.txt",
-      "source_location": "L6",
-      "weight": 1.0,
-      "source": "prompt_cursor_01_esqueleto_chat",
-      "target": "supabase_schema_messages"
-    },
-    {
-      "relation": "documents",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "source_file": "kit/prompts-cursor/05-aprovacoes.txt",
-      "source_location": "L2",
-      "weight": 1.0,
-      "source": "prompt_cursor_05_aprovacoes",
-      "target": "supabase_schema_approvals"
-    },
-    {
-      "relation": "documents",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "source_file": "kit/prompts-cursor/06-financas.txt",
-      "source_location": "L3",
-      "weight": 1.0,
-      "source": "prompt_cursor_06_financas",
-      "target": "supabase_schema_expenses"
-    },
-    {
-      "relation": "documents",
-      "confidence": "INFERRED",
-      "confidence_score": 0.85,
-      "source_file": "kit/prompts-cursor/07-leads.txt",
-      "source_location": "L3",
-      "weight": 1.0,
-      "source": "prompt_cursor_07_leads",
-      "target": "supabase_schema_leads"
-    },
-    {
-      "relation": "references",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "source_file": "supabase/schema.sql",
-      "source_location": "L102",
-      "weight": 1.0,
-      "source": "supabase_schema_quote_lines",
-      "target": "supabase_schema_quotes"
     }
   ],
   "hyperedges": [
@@ -21627,5 +21668,5 @@
       "source_file": "app/quotes/[id]/quote-detail.tsx"
     }
   ],
-  "built_at_commit": "0cdcf73cbd3a2f8f12df19211671cfb8ec447a1e"
+  "built_at_commit": "c1fe840d59b66b0e7c44e73d22c725ad7624758a"
 }

@@ -1,3 +1,4 @@
+import { parseThreadId } from "@/lib/messages";
 import { currentActor, enterFirst } from "@/lib/actor";
 import { isChannel } from "@/lib/constants";
 import { answerLeads } from "@/lib/leads";
@@ -41,6 +42,8 @@ export async function POST(request: Request) {
   const channel = typeof record.channel === "string" ? record.channel : "";
   const content = typeof record.content === "string" ? record.content.trim() : "";
   const continued = record.continued === true;
+  const threadId = parseThreadId(record.threadId);
+  if (threadId === null) return Response.json({ error: "Conversa desconhecida." }, { status: 400 });
   const author = await currentActor();
 
   if (!author) return enterFirst();
@@ -71,6 +74,7 @@ export async function POST(request: Request) {
           content,
           createdBy: author,
           continued,
+          threadId,
           onStatus: (text) => send({ type: "status", text }),
         }).then(
           (message) => {

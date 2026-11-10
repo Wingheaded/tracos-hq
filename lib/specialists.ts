@@ -1,9 +1,9 @@
 import fs from "node:fs";
 import path from "node:path";
-import OpenAI from "openai";
 import { SPECIALISTS, type SpecialistName } from "@/lib/constants";
 import type { Channel } from "@/lib/constants";
 import { prefersEnglish, REPLY_LANGUAGE_RULE } from "@/lib/locale";
+import { isInvalidKeyError, llmClient } from "@/lib/llm";
 import { isTimeout } from "@/lib/timeout";
 import { insertAgentMessage, recentMessages } from "@/lib/messages";
 import type { Message } from "@/lib/message";
@@ -11,19 +11,6 @@ import { searchPriceItems } from "@/lib/quotes";
 
 export const PRICE_PRESENTATION_RULE = `Prices:
 indicative_price_range is the brand's indicative range. Present it as "gama indicativa da marca", never as the price of a specific product or collection. Only price_samples or audited database price_items are product prices. If a product has no price_sample or database price_item, do not attach the brand range to it.`;
-
-const DUMMY_KEYS = new Set([
-  "changeme",
-  "change-me",
-  "your-key",
-  "your_key",
-  "your-api-key",
-  "todo",
-  "xxx",
-  "xai-xxx",
-  "sk-xxx",
-  "replace-me",
-]);
 
 type Specialist = (typeof SPECIALISTS)[number];
 
@@ -113,23 +100,6 @@ async function systemPrompt(specialist: Specialist, catalogJson: string, userQue
   return `${body}${priceBlock}\n\n${PRICE_PRESENTATION_RULE}\n\n${REPLY_LANGUAGE_RULE}`;
 }
 
-function keyIsUsable(key: string | undefined): key is string {
-  if (!key) return false;
-  const trimmed = key.trim();
-  if (!trimmed) return false;
-  return !DUMMY_KEYS.has(trimmed.toLowerCase());
-}
-
-function isInvalidKeyError(error: unknown) {
-  if (error instanceof OpenAI.APIError && (error.status === 401 || error.status === 403)) return true;
-  if (typeof error === "object" && error && "status" in error) {
-    const status = Number((error as { status?: number }).status);
-    if (status === 401 || status === 403) return true;
-  }
-  if (!(error instanceof Error)) return false;
-  return /api key|unauthorized|authentication/i.test(error.message);
-}
-
 async function emitText(text: string, onDelta: (text: string) => void) {
   const parts = text.split(/(\s+)/).filter((part) => part.length > 0);
   for (const part of parts) {
@@ -138,9 +108,9 @@ async function emitText(text: string, onDelta: (text: string) => void) {
   }
 }
 
-async function specialistTranscript(channel: Channel, agent: SpecialistName, fallback: string) {
+async function specialistTranscript(channel: Channel, agent: SpecialistName, fallback: string, threadId?: number) {
   const transcript: { role: "user" | "assistant"; content: string }[] = [];
-  for (const message of await recentMessages(channel)) {
+  for (const message of await recentMessages(channel, 12, threadId)) {
     const text = message.content.trim();
     if (!text) continue;
     if (message.author_type === "agent" && message.author === agent) {
@@ -159,30 +129,29 @@ export async function consultSpecialist(input: {
   agent: SpecialistName;
   content: string;
   channel?: Channel;
+  threadId?: number;
   onDelta?: (text: string) => void;
 }): Promise<string> {
   const specialist = specialistByName(input.agent);
   const onDelta = input.onDelta ?? (() => {});
   const catalog = readCatalog(specialist);
   const fallback = placeholderReply(firstBrand(catalog), input.content);
-  const apiKey = process.env.XAI_API_KEY;
-  const model = process.env.XAI_MODEL?.trim();
+  const llm = llmClient("specialist");
 
   let answer = "";
-  if (!keyIsUsable(apiKey) || !model) {
+  if (!llm) {
     answer = fallback;
     await emitText(answer, onDelta);
   } else {
     try {
-      const client = new OpenAI({ apiKey: apiKey.trim(), baseURL: "https://api.x.ai/v1" });
-      const stream = await client.chat.completions.create(
+      const stream = await llm.client.chat.completions.create(
         {
-          model,
+          model: llm.model,
           stream: true,
           messages: [
             { role: "system", content: await systemPrompt(specialist, catalog, input.content) },
             ...(input.channel
-              ? await specialistTranscript(input.channel, input.agent, input.content)
+              ? await specialistTranscript(input.channel, input.agent, input.content, input.threadId)
               : [{ role: "user" as const, content: input.content }]),
           ],
         },
@@ -213,17 +182,20 @@ export async function answerSpecialist(input: {
   channel: Channel;
   agent: SpecialistName;
   content: string;
+  threadId?: number;
   onDelta: (text: string) => void;
 }): Promise<Message> {
   const content = await consultSpecialist({
     agent: input.agent,
     content: input.content,
     channel: input.channel,
+    threadId: input.threadId,
     onDelta: input.onDelta,
   });
   return await insertAgentMessage({
     channel: input.channel,
     author: input.agent,
     content,
+    threadId: input.threadId,
   });
 }

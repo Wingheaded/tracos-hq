@@ -5,7 +5,19 @@ export const CHANNELS = [
   { id: "leads", label: "#leads", hint: "Prospeção" },
 ] as const;
 
-export type Channel = (typeof CHANNELS)[number]["id"];
+export type BaseChannel = (typeof CHANNELS)[number]["id"];
+
+// Salas por cliente: o canal chama-se "client-<id da sala>" (ver lib/rooms.ts).
+export type RoomChannel = `client-${number}`;
+
+export type Channel = BaseChannel | RoomChannel;
+
+const ROOM_CHANNEL = /^client-([1-9]\d{0,8})$/;
+
+export function roomIdFromChannel(value: string): number | null {
+  const match = ROOM_CHANNEL.exec(value);
+  return match ? Number(match[1]) : null;
+}
 
 export const USERS = ["Paulo", "Nelson", "João", "Joana", "Célia", "José"] as const;
 
@@ -36,8 +48,12 @@ export function isSpecialistName(value: string): value is SpecialistName {
   return SPECIALISTS.some((specialist) => specialist.name === value);
 }
 
-export function isChannel(value: string): value is Channel {
+export function isBaseChannel(value: string): value is BaseChannel {
   return CHANNELS.some((channel) => channel.id === value);
+}
+
+export function isChannel(value: string): value is Channel {
+  return isBaseChannel(value) || ROOM_CHANNEL.test(value);
 }
 
 export function isUserName(value: string): value is UserName {

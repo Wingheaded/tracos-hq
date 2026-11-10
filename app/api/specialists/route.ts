@@ -1,3 +1,4 @@
+import { parseThreadId } from "@/lib/messages";
 import { isChannel, isSpecialistName } from "@/lib/constants";
 import { mentionedSpecialists, type SpecialistStreamEvent } from "@/lib/message";
 import { answerSpecialist } from "@/lib/specialists";
@@ -21,6 +22,8 @@ export async function POST(request: Request) {
   const agent = typeof record.agent === "string" ? record.agent : "";
   const content = typeof record.content === "string" ? record.content.trim() : "";
   const continued = record.continued === true;
+  const threadId = parseThreadId(record.threadId);
+  if (threadId === null) return Response.json({ error: "Conversa desconhecida." }, { status: 400 });
 
   if (!isChannel(channel)) return Response.json({ error: "Canal desconhecido." }, { status: 400 });
   if (!isSpecialistName(agent)) return Response.json({ error: "Especialista desconhecido." }, { status: 400 });
@@ -49,6 +52,7 @@ export async function POST(request: Request) {
           channel,
           agent,
           content,
+          threadId,
           onDelta: (text) => send({ type: "delta", text }),
         }).then(
           (message) => {

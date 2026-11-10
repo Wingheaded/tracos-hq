@@ -17,6 +17,15 @@ CREATE TABLE IF NOT EXISTS messages (
   author_type TEXT NOT NULL CHECK (author_type IN ('human', 'agent')),
   content TEXT NOT NULL,
   meta_json TEXT,
+  created_at TEXT NOT NULL,
+  thread_id INTEGER
+);
+
+CREATE TABLE IF NOT EXISTS rooms (
+  id INTEGER PRIMARY KEY AUTOINCREMENT,
+  name TEXT NOT NULL,
+  pipedrive_org_id INTEGER,
+  created_by TEXT,
   created_at TEXT NOT NULL
 );
 
@@ -129,9 +138,11 @@ const globalForSqlite = globalThis as unknown as { tracosSqlite?: Sqlite; tracos
 
 function file() {
   if (globalForSqlite.tracosSqlite) return globalForSqlite.tracosSqlite;
-  const dir = path.join(process.cwd(), "data");
-  fs.mkdirSync(dir, { recursive: true });
-  const database = new Database(path.join(dir, "app.db"));
+  // SQLITE_FILE aponta para outro ficheiro, para testar sem tocar em data/app.db.
+  const custom = process.env.SQLITE_FILE?.trim();
+  const target = custom ? path.resolve(custom) : path.join(process.cwd(), "data", "app.db");
+  fs.mkdirSync(path.dirname(target), { recursive: true });
+  const database = new Database(target);
   database.pragma("journal_mode = WAL");
   globalForSqlite.tracosSqlite = database;
   return database;
@@ -206,4 +217,9 @@ export async function migrate() {
   if (columns.length > 0 && !columns.some((column) => column.name === "claim_token")) {
     database.exec(`ALTER TABLE approvals ADD COLUMN claim_token TEXT`);
   }
+  const messageColumns = database.prepare(`PRAGMA table_info(messages)`).all() as { name: string }[];
+  if (messageColumns.length > 0 && !messageColumns.some((column) => column.name === "thread_id")) {
+    database.exec(`ALTER TABLE messages ADD COLUMN thread_id INTEGER`);
+  }
+  database.exec(`CREATE INDEX IF NOT EXISTS messages_channel_id ON messages (channel, id)`);
 }

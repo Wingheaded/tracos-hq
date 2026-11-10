@@ -10,29 +10,10 @@ import { REPLY_LANGUAGE_RULE } from "@/lib/locale";
 import { leadTable, type Message } from "@/lib/message";
 import { insertAgentMessage, readMessage, recentMessages } from "@/lib/messages";
 import { proposeCrmWrite } from "@/lib/approvals";
+import { llmConfig } from "@/lib/llm";
 import { isTimeout } from "@/lib/timeout";
 
-const DUMMY_KEYS = new Set([
-  "changeme",
-  "change-me",
-  "your-key",
-  "your_key",
-  "your-api-key",
-  "todo",
-  "xxx",
-  "xai-xxx",
-  "sk-xxx",
-  "replace-me",
-]);
-
 const LEADS_MENTION = /(?:^|[^\p{L}\p{N}_])@Leads(?![\p{L}\p{N}_])/giu;
-
-function keyIsUsable(key: string | undefined): key is string {
-  if (!key) return false;
-  const trimmed = key.trim();
-  if (!trimmed) return false;
-  return !DUMMY_KEYS.has(trimmed.toLowerCase());
-}
 
 function requestText(content: string) {
   return content.replace(LEADS_MENTION, " ").replace(/\s+/g, " ").trim();
@@ -76,20 +57,20 @@ function outputText(body: unknown): string {
 }
 
 async function searchWeb(request: string): Promise<ParsedLead[]> {
-  const apiKey = process.env.XAI_API_KEY?.trim();
-  const model = process.env.XAI_MODEL?.trim();
-  if (!keyIsUsable(apiKey) || !model) throw new Error("A pesquisa na internet não está configurada.");
+  // Precisa de um fornecedor com a API "responses" e a ferramenta web_search (ver lib/llm.ts).
+  const config = llmConfig("leads");
+  if (!config) throw new Error("A pesquisa na internet não está configurada.");
 
   let response: Response;
   try {
-    response = await fetch("https://api.x.ai/v1/responses", {
+    response = await fetch(`${config.baseURL}/responses`, {
       method: "POST",
       headers: {
         "Content-Type": "application/json",
-        Authorization: `Bearer ${apiKey}`,
+        Authorization: `Bearer ${config.apiKey}`,
       },
       body: JSON.stringify({
-        model,
+        model: config.model,
         input: [{ role: "user", content: `${instructions()}\n\nPedido:\n${request}` }],
         tools: [{ type: "web_search" }],
       }),
@@ -110,10 +91,10 @@ function wantsFallback() {
   return process.env.LEADS_FALLBACK?.trim().toLowerCase() === "true";
 }
 
-async function searchRequest(channel: Channel, content: string, continued: boolean) {
+async function searchRequest(channel: Channel, content: string, continued: boolean, threadId?: number) {
   const current = requestText(content);
   if (!continued) return current;
-  const prior = (await recentMessages(channel, 8))
+  const prior = (await recentMessages(channel, 8, threadId))
     .filter((message) => message.author_type === "human" || message.author === "Leads")
     .map((message) => {
       const text = message.author_type === "human" ? requestText(message.content) : message.content.trim();
@@ -129,10 +110,11 @@ export async function answerLeads(input: {
   content: string;
   createdBy: UserName;
   continued?: boolean;
+  threadId?: number;
   onStatus: (text: string) => void;
 }): Promise<Message> {
   if (input.channel !== "leads") throw new Error("O Leads só pesquisa em #leads.");
-  const request = await searchRequest(input.channel, input.content, input.continued === true);
+  const request = await searchRequest(input.channel, input.content, input.continued === true, input.threadId);
   if (!request) throw new Error("Diz o que queres procurar.");
 
   input.onStatus("A pesquisar na internet…");
@@ -160,6 +142,7 @@ export async function answerLeads(input: {
   const message = await insertAgentMessage({
     channel: "leads",
     author: "Leads",
+    threadId: input.threadId,
     content: fallback
       ? `resultados guardados. ${saved.rows.length} empresas.`
       : `Encontrei ${saved.rows.length} empresas.`,

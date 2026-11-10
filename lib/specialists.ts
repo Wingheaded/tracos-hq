@@ -4,11 +4,13 @@ import OpenAI from "openai";
 import { SPECIALISTS, type SpecialistName } from "@/lib/constants";
 import type { Channel } from "@/lib/constants";
 import { prefersEnglish, REPLY_LANGUAGE_RULE } from "@/lib/locale";
-import { insertAgentMessage } from "@/lib/messages";
+import { isTimeout } from "@/lib/timeout";
+import { insertAgentMessage, recentMessages } from "@/lib/messages";
 import type { Message } from "@/lib/message";
+import { searchPriceItems } from "@/lib/quotes";
 
 export const PRICE_PRESENTATION_RULE = `Prices:
-indicative_price_range is the brand's indicative range. Present it as "gama indicativa da marca", never as the price of a specific product or collection. Only price_samples are product prices. If a product has no price_sample, do not attach the brand range to it.`;
+indicative_price_range is the brand's indicative range. Present it as "gama indicativa da marca", never as the price of a specific product or collection. Only price_samples or audited database price_items are product prices. If a product has no price_sample or database price_item, do not attach the brand range to it.`;
 
 const DUMMY_KEYS = new Set([
   "changeme",
@@ -63,7 +65,39 @@ function catalogForPrompt(catalogJson: string) {
   }
 }
 
-function systemPrompt(specialist: Specialist, catalogJson: string) {
+async function matchingPriceTableBlock(specialist: Specialist, userQuestion: string): Promise<string> {
+  try {
+    const hits = await searchPriceItems({
+      specialist: specialist.name,
+      query: userQuestion,
+      limit: 20,
+    });
+    const fallbackHits =
+      hits.length > 0
+        ? hits
+        : await searchPriceItems({
+            specialist: specialist.name,
+            limit: 12,
+          });
+    if (fallbackHits.length === 0) return "";
+    const simplified = fallbackHits.map((item) => ({
+      price_item_id: item.id,
+      brand: item.brand,
+      collection: item.collection,
+      sku: item.sku,
+      product_name: item.product_name,
+      unit_price_eur_ex_vat: item.unit_price_eur,
+      price_type: item.price_type,
+      unit: item.unit,
+      notes: item.mandatory_notes,
+    }));
+    return `\n\n## Audited Price Table Matches (SQL price_items)\nUse these exact prices (EUR, ex VAT) when quoting or recommending specific items:\n\`\`\`json\n${JSON.stringify(simplified, null, 2)}\n\`\`\``;
+  } catch {
+    return "";
+  }
+}
+
+async function systemPrompt(specialist: Specialist, catalogJson: string, userQuestion = "") {
   const templatePath = path.join(process.cwd(), "kit", "prompts", "specialist.md");
   const template = fs.readFileSync(templatePath, "utf8");
   const body = template
@@ -75,7 +109,8 @@ function systemPrompt(specialist: Specialist, catalogJson: string) {
     .replaceAll("{{segment}}", specialist.segment)
     .replaceAll("{{human_owner}}", specialist.humanOwner)
     .replaceAll("{{catalog_json}}", catalogForPrompt(catalogJson.trim()));
-  return `${body}\n\n${PRICE_PRESENTATION_RULE}\n\n${REPLY_LANGUAGE_RULE}`;
+  const priceBlock = await matchingPriceTableBlock(specialist, userQuestion);
+  return `${body}${priceBlock}\n\n${PRICE_PRESENTATION_RULE}\n\n${REPLY_LANGUAGE_RULE}`;
 }
 
 function keyIsUsable(key: string | undefined): key is string {
@@ -103,9 +138,27 @@ async function emitText(text: string, onDelta: (text: string) => void) {
   }
 }
 
+async function specialistTranscript(channel: Channel, agent: SpecialistName, fallback: string) {
+  const transcript: { role: "user" | "assistant"; content: string }[] = [];
+  for (const message of await recentMessages(channel)) {
+    const text = message.content.trim();
+    if (!text) continue;
+    if (message.author_type === "agent" && message.author === agent) {
+      transcript.push({ role: "assistant", content: text });
+      continue;
+    }
+    if (message.author_type === "human" || message.author === "Orchestrator") {
+      transcript.push({ role: "user", content: `${message.author}: ${text}` });
+    }
+  }
+  if (transcript.length === 0) transcript.push({ role: "user", content: fallback });
+  return transcript;
+}
+
 export async function consultSpecialist(input: {
   agent: SpecialistName;
   content: string;
+  channel?: Channel;
   onDelta?: (text: string) => void;
 }): Promise<string> {
   const specialist = specialistByName(input.agent);
@@ -122,14 +175,19 @@ export async function consultSpecialist(input: {
   } else {
     try {
       const client = new OpenAI({ apiKey: apiKey.trim(), baseURL: "https://api.x.ai/v1" });
-      const stream = await client.chat.completions.create({
-        model,
-        stream: true,
-        messages: [
-          { role: "system", content: systemPrompt(specialist, catalog) },
-          { role: "user", content: input.content },
-        ],
-      });
+      const stream = await client.chat.completions.create(
+        {
+          model,
+          stream: true,
+          messages: [
+            { role: "system", content: await systemPrompt(specialist, catalog, input.content) },
+            ...(input.channel
+              ? await specialistTranscript(input.channel, input.agent, input.content)
+              : [{ role: "user" as const, content: input.content }]),
+          ],
+        },
+        { signal: AbortSignal.timeout(60_000) },
+      );
       for await (const chunk of stream) {
         const text = chunk.choices[0]?.delta?.content ?? "";
         if (!text) continue;
@@ -141,6 +199,7 @@ export async function consultSpecialist(input: {
         await emitText(answer, onDelta);
       }
     } catch (error) {
+      if (isTimeout(error)) throw new Error("O especialista demorou demasiado. Tenta outra vez.");
       if (answer.length > 0 || !isInvalidKeyError(error)) throw error;
       answer = fallback;
       await emitText(answer, onDelta);
@@ -159,9 +218,10 @@ export async function answerSpecialist(input: {
   const content = await consultSpecialist({
     agent: input.agent,
     content: input.content,
+    channel: input.channel,
     onDelta: input.onDelta,
   });
-  return insertAgentMessage({
+  return await insertAgentMessage({
     channel: input.channel,
     author: input.agent,
     content,

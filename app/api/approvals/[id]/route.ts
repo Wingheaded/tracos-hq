@@ -1,5 +1,7 @@
-import { isUserName } from "@/lib/constants";
-import { decideApproval } from "@/lib/approvals";
+import { currentActor, enterFirst } from "@/lib/actor";
+import { APPROVAL_ALREADY_DECIDED, APPROVAL_IN_PROGRESS, APPROVAL_NOT_FOUND, decideApproval } from "@/lib/approvals";
+
+export const maxDuration = 300;
 
 export async function POST(request: Request, context: { params: Promise<{ id: string }> }) {
   const { id: rawId } = await context.params;
@@ -14,20 +16,20 @@ export async function POST(request: Request, context: { params: Promise<{ id: st
   } catch {
     return Response.json({ error: "O pedido não é JSON válido." }, { status: 400 });
   }
-  const record = body && typeof body === "object" ? (body as { decision?: unknown; decidedBy?: unknown }) : {};
+  const record = body && typeof body === "object" ? (body as { decision?: unknown }) : {};
   if (record.decision !== "approve" && record.decision !== "reject") {
     return Response.json({ error: "Escolhe aprovar ou rejeitar." }, { status: 400 });
   }
-  if (typeof record.decidedBy !== "string" || !isUserName(record.decidedBy)) {
-    return Response.json({ error: "Escolhe quem decide." }, { status: 400 });
-  }
+  const decidedBy = await currentActor();
+  if (!decidedBy) return enterFirst();
 
   try {
-    const approval = await decideApproval(id, record.decision, record.decidedBy);
+    const approval = await decideApproval(id, record.decision, decidedBy);
     return Response.json({ approval }, { headers: { "Cache-Control": "no-store" } });
   } catch (error) {
     const message = error instanceof Error ? error.message : "Não foi possível decidir a aprovação.";
-    const status = message === "A aprovação não foi encontrada." ? 404 : message === "Esta aprovação já foi decidida." ? 409 : 502;
+    const status =
+      message === APPROVAL_NOT_FOUND ? 404 : message === APPROVAL_ALREADY_DECIDED || message === APPROVAL_IN_PROGRESS ? 409 : 502;
     return Response.json({ error: message }, { status });
   }
 }

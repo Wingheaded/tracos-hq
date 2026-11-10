@@ -55,8 +55,33 @@
           "description": "Recycled PET with preserved lichen, moss or hydrangea. The catalogue states 100% natural vegetation and no maintenance."
         }
       ]
+    },
+    {
+      "name": "Gretthel",
+      "origin": "Spain",
+      "positioning": "High-end artificial gardens designed plant by plant with UV protection",
+      "best_for": [
+        "outdoor vertical gardens exposed to sun and weather",
+        "terraces, pool areas and façades",
+        "spaces where preserved indoor plants cannot be used due to direct sunlight or humidity"
+      ],
+      "key_collections": [
+        "Custom UV Vertical Gardens",
+        "Outdoor Foliage Compositions"
+      ],
+      "indicative_price_range": null,
+      "price_status": "on request, Nelson confirms",
+      "advisory_note": "Designed plant by plant depicting the natural life cycle of foliage. UV-protected for outdoor durability where Greenarea preserved moss cannot go.",
+      "source_catalogue": "TracosInterioresMarcas.md (Gretthel)",
+      "products": [
+        {
+          "collection": "Jardins Verticais Artificiais UV",
+          "type": "outdoor/indoor artificial vertical garden",
+          "description": "Custom vertical gardens designed plant by plant with UV protection for outdoor durability."
+        }
+      ]
     }
   ],
-  "comparison": "Single brand. For an acoustic need, work with Tomás (Greenarea OTOgreen).",
+  "comparison": "Greenarea = 100% natural preserved vegetation (indoor only, no sun/water, high acoustic benefit with OTOgreen/ILLA). Gretthel = plant-by-plant artificial gardens with UV protection (ideal for outdoor sun/weather or high-humidity areas).",
   "price_policy": "Never invent prices. Ranges marked 'indicative' come from brand research and are NOT a quote. For a firm price, hand over to the human owner of the segment."
 }

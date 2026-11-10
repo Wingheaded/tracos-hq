@@ -61,7 +61,7 @@ export function LeadTable({
                       disabled={locked || busy}
                       aria-label={`Selecionar ${row.company}`}
                       onChange={() => toggle(row.id)}
-                      className="mt-1 accent-olive"
+                      className="mt-1 accent-graphite"
                     />
                   </td>
                   <td className="py-2 pr-3">
@@ -81,7 +81,7 @@ export function LeadTable({
                         href={source.href}
                         target="_blank"
                         rel="noreferrer"
-                        className="text-olive underline-offset-2 hover:underline"
+                        className="text-graphite underline-offset-2 hover:underline"
                       >
                         {source.label}
                       </a>
@@ -99,7 +99,7 @@ export function LeadTable({
         type="button"
         onClick={() => onPropose(selected)}
         disabled={busy || selected.length === 0}
-        className="mt-3 rounded-md bg-brass px-3 py-1.5 text-sm font-medium text-olive disabled:opacity-50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-olive"
+        className="mt-3 ti-btn disabled:opacity-50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-graphite"
       >
         {busy ? "A propor…" : "Propor selecionadas"}
       </button>

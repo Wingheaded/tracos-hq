@@ -245,8 +245,149 @@
           "description": "Images, patterns and logos on chain curtains."
         }
       ]
+    },
+    {
+      "name": "Fellowes",
+      "origin": "USA / Europe",
+      "positioning": "Ergonomic workplace solutions, monitor arms, modular power and air quality (New ORGATEC 2026 partner)",
+      "best_for": [
+        "ergonomic workstations",
+        "monitor arms and desk accessories",
+        "commercial air purification",
+        "hybrid and corporate offices"
+      ],
+      "key_collections": [
+        "Rising",
+        "Kata",
+        "Breyta",
+        "Array Air Purification"
+      ],
+      "indicative_price_range": null,
+      "price_status": "on request, Célia confirms",
+      "advisory_note": "Completes Ofitres desks with ergonomic monitor arms, workstation accessories and workplace wellbeing.",
+      "source_catalogue": "ORGATEC 2026 (Fellowes)",
+      "products": [
+        {
+          "collection": "Monitor Arms & Ergonomic Accessories",
+          "type": "ergonomic workplace solutions",
+          "description": "Monitor arms, laptop stands, desk organisation and air quality systems for modern offices."
+        }
+      ]
+    },
+    {
+      "name": "Dile",
+      "origin": "Spain",
+      "positioning": "Ergonomic task chairs, executive seating, corporate sofas and waiting areas",
+      "best_for": [
+        "operative and executive office chairs",
+        "meeting room seating",
+        "waiting and reception areas",
+        "auditoriums and training rooms"
+      ],
+      "key_collections": [],
+      "indicative_price_range": "€180 – €900 per chair",
+      "price_status": "indicative, not confirmed",
+      "advisory_note": "Certified ecodesign (ISO 14006). Pairs naturally with Ofitres desks and workstations.",
+      "source_catalogue": "TracosInterioresMarcas.md (Dile)",
+      "products": [
+        {
+          "collection": "Cadeiras Operativas, Direção e Zonas de Espera",
+          "type": "office chairs and soft seating",
+          "description": "Ergonomic task chairs, conference chairs and modular waiting area seating."
+        }
+      ]
+    },
+    {
+      "name": "Made Design",
+      "origin": "Spain",
+      "positioning": "Contemporary accessories, recycling stations, modular seating and acoustic/whiteboard accessories for offices and public spaces",
+      "best_for": [
+        "design recycling stations and waste sorting",
+        "coat stands, planters and signage",
+        "modular soft seating for public and office spaces"
+      ],
+      "key_collections": [
+        "Harlem",
+        "Bosc",
+        "Kube",
+        "242"
+      ],
+      "indicative_price_range": null,
+      "price_status": "on request, Célia confirms",
+      "advisory_note": "Part of Planning Sisplamo group. Ideal when an office or hotel needs clean-design recycling stations and architectural accessories.",
+      "source_catalogue": "TracosInterioresMarcas.md (Made Design)",
+      "products": [
+        {
+          "collection": "Estações de Reciclagem, Sofás Modulares e Complementos",
+          "type": "office & contract accessories",
+          "description": "Design recycling bins, coat stands, planters and modular seating for offices and public buildings."
+        }
+      ]
+    },
+    {
+      "name": "Beltá Frajumar",
+      "origin": "Spain",
+      "positioning": "Upholstered sofas, armchairs and custom hospitality/contract furniture (50+ years experience)",
+      "best_for": [
+        "hotel lobbies and guestrooms",
+        "corporate lounges",
+        "custom upholstered sofas and armchairs",
+        "restaurants"
+      ],
+      "key_collections": [],
+      "indicative_price_range": null,
+      "price_status": "on request, Célia confirms",
+      "advisory_note": "High-comfort Spanish upholstery for hospitality and corporate lounge projects.",
+      "source_catalogue": "TracosInterioresMarcas.md (Beltá Frajumar)",
+      "products": [
+        {
+          "collection": "Sofás, Poltronas e Estofados Contract",
+          "type": "sofas and armchairs",
+          "description": "Customisable sofas, armchairs, poufs and auxiliary tables for hotels and corporate spaces."
+        }
+      ]
+    },
+    {
+      "name": "Suinta",
+      "origin": "Spain",
+      "positioning": "Specialist in contract sofa-beds and space-saving hospitality furniture",
+      "best_for": [
+        "hotel rooms and aparthotels",
+        "sofa-beds for hospitality (supplied to Four Seasons, Barceló, Ibersol)",
+        "custom dimensions and easy-clean fabrics"
+      ],
+      "key_collections": [],
+      "indicative_price_range": null,
+      "price_status": "on request, Célia confirms",
+      "advisory_note": "The go-to brand whenever a hotel or turística project needs reliable, comfortable sofa-beds.",
+      "source_catalogue": "TracosInterioresMarcas.md (Suinta)",
+      "products": [
+        {
+          "collection": "Sofás-Cama Contract e Hotelaria",
+          "type": "sofa-beds",
+          "description": "High-durability sofa-beds and auxiliary furniture tailored for hotels and tourist apartments."
+        }
+      ]
+    },
+    {
+      "name": "Konektra",
+      "origin": "Germany / Switzerland style",
+      "positioning": "Modular steel-tube and panel furniture systems",
+      "best_for": [
+        "executive offices",
+        "modular shelving, sideboards and reception storage",
+        "timeless architectural interiors"
+      ],
+      "key_collections": [
+        "System 01 Modular Storage"
+      ],
+      "indicative_price_range": null,
+      "price_status": "on request, Célia confirms",
+      "advisory_note": "Precision modular metal furniture configurable to exact project dimensions.",
+      "source_catalogue": null,
+      "products": []
     }
   ],
-  "comparison": "Kettal Workplace = architectural zoning. Ofitres = functional furniture and storage. Chameleon = whiteboards and writing walls. Kriskadecor = chain curtains and space dividers.",
+  "comparison": "Kettal Workplace = architectural rooms-within-rooms. Ofitres = desks and workstations. Dile = ergonomic chairs. Fellowes = monitor arms and workstation ergonomics. Chameleon = ceramic-steel and glass writing walls. Made Design = recycling stations and office accessories. Kriskadecor = aluminium chain dividers. Beltá Frajumar = lounge sofas and upholstery. Suinta = hospitality sofa-beds. Konektra = modular metal storage.",
   "price_policy": "Never invent prices. Ranges marked 'indicative' come from brand research and are NOT a quote. For a firm price, hand over to the human owner of the segment."
 }

@@ -1,6 +1,6 @@
 import "server-only";
 
-import { getDb } from "@/lib/db";
+import { db, transaction } from "@/lib/db";
 import { limitLeadSegments, type ParsedLead } from "@/lib/lead-parse";
 import {
   LEAD_SEGMENT_LABEL,
@@ -43,7 +43,7 @@ function parseSegments(value: string | null): string[] {
 
 function toBoardLead(row: LeadRow): LeadBoardLead {
   return {
-    id: row.id,
+    id: Number(row.id),
     company: row.company?.trim() ?? "",
     city: row.city?.trim() ?? "",
     sector: row.sector?.trim() ?? "",
@@ -56,44 +56,40 @@ function toBoardLead(row: LeadRow): LeadBoardLead {
   };
 }
 
-export function saveSearch(input: {
+export async function saveSearch(input: {
   query: string;
   createdBy: string;
   fallback: boolean;
   leads: ParsedLead[];
-}): { searchId: number; rows: LeadTableRow[] } {
-  const db = getDb();
-  const insertSearch = db.prepare(
-    `INSERT INTO searches (query, created_by, created_at, fallback)
-     VALUES (@query, @created_by, @created_at, @fallback)`,
-  );
-  const insertLead = db.prepare(
-    `INSERT INTO leads (search_id, company, website, city, sector, why_it_fits, segments, general_contact, source_url, status)
-     VALUES (@search_id, @company, @website, @city, @sector, @why_it_fits, @segments, @general_contact, @source_url, 'new')`,
-  );
-  const save = db.transaction(() => {
-    const search = insertSearch.run({
-      query: input.query,
-      created_by: input.createdBy,
-      created_at: new Date().toISOString(),
-      fallback: input.fallback ? 1 : 0,
-    });
-    const searchId = Number(search.lastInsertRowid);
+}): Promise<{ searchId: number; rows: LeadTableRow[] }> {
+  return transaction(async (database) => {
+    const search = await database.run(
+      `INSERT INTO searches (query, created_by, created_at, fallback)
+       VALUES (?, ?, ?, ?)
+       RETURNING id`,
+      [input.query, input.createdBy, new Date().toISOString(), input.fallback ? 1 : 0],
+    );
+    const searchId = Number(search.id);
     const rows: LeadTableRow[] = [];
     for (const lead of input.leads) {
-      const inserted = insertLead.run({
-        search_id: String(searchId),
-        company: lead.company,
-        website: lead.website,
-        city: lead.city,
-        sector: lead.sector,
-        why_it_fits: lead.whyItFits,
-        segments: JSON.stringify(lead.segments),
-        general_contact: lead.generalContact,
-        source_url: lead.sourceUrl,
-      });
+      const inserted = await database.run(
+        `INSERT INTO leads (search_id, company, website, city, sector, why_it_fits, segments, general_contact, source_url, status)
+         VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, 'new')
+         RETURNING id`,
+        [
+          String(searchId),
+          lead.company,
+          lead.website,
+          lead.city,
+          lead.sector,
+          lead.whyItFits,
+          JSON.stringify(lead.segments),
+          lead.generalContact,
+          lead.sourceUrl,
+        ],
+      );
       rows.push({
-        id: Number(inserted.lastInsertRowid),
+        id: Number(inserted.id),
         company: lead.company,
         city: lead.city,
         whyItFits: lead.whyItFits,
@@ -104,24 +100,23 @@ export function saveSearch(input: {
     }
     return { searchId, rows };
   });
-  return save();
 }
 
-export function attachSearchMessage(searchId: number, messageId: number) {
-  getDb().prepare(`UPDATE searches SET message_id = ? WHERE id = ?`).run(messageId, searchId);
+export async function attachSearchMessage(searchId: number, messageId: number) {
+  const database = await db();
+  await database.run(`UPDATE searches SET message_id = ? WHERE id = ?`, [messageId, searchId]);
 }
 
-export function readStoredLead(id: number): (LeadBoardLead & { searchId: string }) | null {
-  const row = getDb().prepare(`SELECT * FROM leads WHERE id = ?`).get(id) as LeadRow | undefined;
+export async function readStoredLead(id: number): Promise<(LeadBoardLead & { searchId: string }) | null> {
+  const database = await db();
+  const row = await database.get<LeadRow>(`SELECT * FROM leads WHERE id = ?`, [id]);
   if (!row) return null;
   return { ...toBoardLead(row), searchId: row.search_id ?? "" };
 }
 
-function patchMessageStatus(messageId: number, leadId: number, status: LeadRowStatus) {
-  const db = getDb();
-  const row = db.prepare(`SELECT meta_json FROM messages WHERE id = ?`).get(messageId) as
-    | { meta_json: string | null }
-    | undefined;
+async function patchMessageStatus(messageId: number, leadId: number, status: LeadRowStatus) {
+  const database = await db();
+  const row = await database.get<{ meta_json: string | null }>(`SELECT meta_json FROM messages WHERE id = ?`, [messageId]);
   if (!row?.meta_json) return;
   try {
     const meta = JSON.parse(row.meta_json) as { leadsTable?: { rows?: { id?: number; status?: string }[] } };
@@ -135,48 +130,44 @@ function patchMessageStatus(messageId: number, leadId: number, status: LeadRowSt
       }
     }
     if (!changed) return;
-    db.prepare(`UPDATE messages SET meta_json = ? WHERE id = ?`).run(JSON.stringify(meta), messageId);
+    await database.run(`UPDATE messages SET meta_json = ? WHERE id = ?`, [JSON.stringify(meta), messageId]);
   } catch {
     return;
   }
 }
 
-export function setLeadStatus(leadId: number, status: LeadRowStatus) {
-  const db = getDb();
-  const lead = db.prepare(`SELECT search_id FROM leads WHERE id = ?`).get(leadId) as { search_id: string | null } | undefined;
+export async function setLeadStatus(leadId: number, status: LeadRowStatus) {
+  const database = await db();
+  const lead = await database.get<{ search_id: string | null }>(`SELECT search_id FROM leads WHERE id = ?`, [leadId]);
   if (!lead) return;
-  db.prepare(`UPDATE leads SET status = ? WHERE id = ?`).run(status, leadId);
+  await database.run(`UPDATE leads SET status = ? WHERE id = ?`, [status, leadId]);
   const searchId = Number(lead.search_id);
   if (!Number.isInteger(searchId) || searchId <= 0) return;
-  const search = db.prepare(`SELECT message_id FROM searches WHERE id = ?`).get(searchId) as
-    | { message_id: number | null }
-    | undefined;
+  const search = await database.get<{ message_id: number | null }>(`SELECT message_id FROM searches WHERE id = ?`, [searchId]);
   if (!search?.message_id) return;
-  patchMessageStatus(search.message_id, leadId, status);
+  await patchMessageStatus(Number(search.message_id), leadId, status);
 }
 
-export function listLeadBoard(): LeadBoardSearch[] {
-  const db = getDb();
-  const searches = db
-    .prepare(
-      `SELECT id, query, created_by, created_at, fallback
-       FROM searches
-       ORDER BY id DESC`,
-    )
-    .all() as {
+export async function listLeadBoard(): Promise<LeadBoardSearch[]> {
+  const database = await db();
+  const searches = await database.all<{
     id: number;
     query: string;
     created_by: string | null;
     created_at: string;
     fallback: number;
-  }[];
-  const leads = db.prepare(`SELECT * FROM leads ORDER BY id ASC`).all() as LeadRow[];
+  }>(
+    `SELECT id, query, created_by, created_at, fallback
+     FROM searches
+     ORDER BY id DESC`,
+  );
+  const leads = await database.all<LeadRow>(`SELECT * FROM leads ORDER BY id ASC`);
   return searches.map((search) => ({
-    id: search.id,
+    id: Number(search.id),
     query: search.query,
     createdBy: search.created_by,
     createdAt: search.created_at,
-    fallback: search.fallback === 1,
+    fallback: Number(search.fallback) === 1,
     leads: leads.filter((lead) => lead.search_id === String(search.id)).map(toBoardLead),
   }));
 }
@@ -186,7 +177,7 @@ function csvCell(value: string) {
   return value;
 }
 
-export function leadsCsv(): string {
+export async function leadsCsv(): Promise<string> {
   const header = [
     "empresa",
     "cidade",
@@ -200,7 +191,7 @@ export function leadsCsv(): string {
     "pesquisa",
   ];
   const lines = [header.join(",")];
-  for (const search of listLeadBoard()) {
+  for (const search of await listLeadBoard()) {
     for (const lead of search.leads) {
       lines.push(
         [

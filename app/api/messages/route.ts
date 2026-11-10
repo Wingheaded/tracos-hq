@@ -1,3 +1,4 @@
+import { currentActor, enterFirst } from "@/lib/actor";
 import { isChannel } from "@/lib/constants";
 import { listMessages, parsePostBody, postHumanMessage } from "@/lib/messages";
 
@@ -8,7 +9,7 @@ export async function GET(request: Request) {
   }
 
   return Response.json(
-    { messages: listMessages(channel) },
+    { messages: await listMessages(channel) },
     { headers: { "Cache-Control": "no-store" } },
   );
 }
@@ -25,7 +26,9 @@ export async function POST(request: Request) {
   if (!parsed.ok) {
     return Response.json({ error: parsed.error }, { status: 400 });
   }
+  const author = await currentActor();
+  if (!author) return enterFirst();
 
-  const messages = postHumanMessage(parsed);
+  const messages = await postHumanMessage({ ...parsed, author });
   return Response.json({ messages }, { status: 201, headers: { "Cache-Control": "no-store" } });
 }

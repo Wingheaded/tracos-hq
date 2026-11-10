@@ -1,4 +1,4 @@
-import { SPECIALISTS, type Channel, type SpecialistName } from "@/lib/constants";
+import { isSpecialistName, SPECIALISTS, type Channel, type SpecialistName } from "@/lib/constants";
 import { limitLeadSegments } from "@/lib/lead-parse";
 
 export type AuthorType = "human" | "agent";
@@ -31,6 +31,41 @@ export function mentionsLeads(content: string): boolean {
   return LEADS_MENTION.test(content);
 }
 
+export type ContinuableAgent = "Orchestrator" | "Leads" | SpecialistName;
+
+const FOLLOW_UP_MS = 2 * 60 * 60 * 1000;
+
+export function continuationAgent(messages: Message[], channel: Channel): ContinuableAgent | null {
+  let agentIndex = -1;
+  for (let index = messages.length - 1; index >= 0; index -= 1) {
+    const message = messages[index];
+    if (message.author_type !== "agent") continue;
+    if (message.author === "Orchestrator" || message.author === "Leads" || isSpecialistName(message.author)) {
+      agentIndex = index;
+      break;
+    }
+  }
+  if (agentIndex < 0) return null;
+
+  const agent = messages[agentIndex];
+  if (agent.author === "Leads" && channel !== "leads") return null;
+
+  const latest = messages[messages.length - 1];
+  const agentTime = Date.parse(agent.created_at);
+  const latestTime = Date.parse(latest?.created_at ?? "");
+  if (!Number.isFinite(agentTime) || !Number.isFinite(latestTime) || latestTime - agentTime > FOLLOW_UP_MS) {
+    return null;
+  }
+
+  let humansSince = 0;
+  for (let index = messages.length - 1; index > agentIndex; index -= 1) {
+    if (messages[index].author_type === "human") humansSince += 1;
+  }
+  if (humansSince === 0 || humansSince > 6) return null;
+
+  return agent.author as ContinuableAgent;
+}
+
 export function mentionedSpecialists(content: string): SpecialistName[] {
   const hits: { index: number; name: SpecialistName }[] = [];
   for (const specialist of SPECIALISTS) {
@@ -50,6 +85,15 @@ export type NoteOffer = {
   person_id?: number;
   lead_id?: string;
   proposed: boolean;
+};
+
+export type QuoteCardSummary = {
+  id: number;
+  quoteNumber: string;
+  clientName: string;
+  linesCount: number;
+  subtotalEur: number;
+  totalEur: number;
 };
 
 function positive(value: unknown): number | undefined {
@@ -75,6 +119,29 @@ export function noteOffer(metaJson: string | null): NoteOffer | null {
       person_id: personId,
       lead_id: leadId,
       proposed: offer.proposed === true,
+    };
+  } catch {
+    return null;
+  }
+}
+
+export function quoteCard(metaJson: string | null): QuoteCardSummary | null {
+  if (!metaJson) return null;
+  try {
+    const meta = JSON.parse(metaJson) as { quoteCard?: unknown };
+    if (!meta.quoteCard || typeof meta.quoteCard !== "object" || Array.isArray(meta.quoteCard)) return null;
+    const card = meta.quoteCard as Record<string, unknown>;
+    const id = positive(card.id);
+    const quoteNumber = typeof card.quoteNumber === "string" ? card.quoteNumber.trim() : "";
+    const clientName = typeof card.clientName === "string" ? card.clientName.trim() : "";
+    if (!id || !quoteNumber) return null;
+    return {
+      id,
+      quoteNumber,
+      clientName: clientName || "Cliente",
+      linesCount: Number(card.linesCount) || 0,
+      subtotalEur: Number(card.subtotalEur) || 0,
+      totalEur: Number(card.totalEur) || 0,
     };
   } catch {
     return null;

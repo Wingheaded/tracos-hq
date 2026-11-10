@@ -1,31 +1,152 @@
 @import "tailwindcss";
 
+/*
+  Tokens do design system da Traços Interiores.
+  Fonte: D:\Paulo\traçosInterioresDesignSystem\colors_and_type.css
+  Areia para o fundo, argila para as faixas, grafite para texto e botões.
+  Cantos retos, sem sombras, sem gradientes, sem emojis.
+*/
 :root {
-  --ink: #1a211c;
-  --mist: #e4eee8;
-  --olive: #1e3328;
-  --olive-2: #2c4a38;
-  --brass: #b08948;
-  --paper: #f3f6f4;
-  --line: #d5e0d9;
-  --muted: #5c6b63;
+  --ti-sand-50: #f1ece0;
+  --ti-sand-100: #e8e2d5;
+  --ti-sand-200: #ddd5c4;
+  --ti-clay-100: #e4cdc1;
+  --ti-clay-200: #d6bfb2;
+  --ti-clay-300: #bfa395;
+  --ti-ink-900: #45434a;
+  --ti-ink-800: #3a383f;
+  /* O ink-600 da marca é #6a6a68. Escurecido um pouco para o texto pequeno passar 4.5:1 sobre areia. */
+  --ti-ink-600: #5e5c5a;
+  --ti-hairline: rgba(46, 46, 46, 0.18);
+
+  --tracking-display: 0.16em;
+  --tracking-h: 0.12em;
+  --tracking-ui: 0.08em;
+  --ease-out: cubic-bezier(0.22, 0.61, 0.36, 1);
 }
 
 @theme inline {
-  --color-ink: var(--ink);
-  --color-mist: var(--mist);
-  --color-olive: var(--olive);
-  --color-olive-2: var(--olive-2);
-  --color-brass: var(--brass);
-  --color-paper: var(--paper);
-  --color-line: var(--line);
-  --color-muted: var(--muted);
-  --font-sans: var(--font-outfit);
-  --font-display: var(--font-fraunces);
+  --color-ink: var(--ti-ink-800);
+  --color-graphite: var(--ti-ink-900);
+  --color-muted: var(--ti-ink-600);
+  --color-paper: var(--ti-sand-100);
+  --color-surface: var(--ti-sand-50);
+  --color-sand-deep: var(--ti-sand-200);
+  --color-clay: var(--ti-clay-200);
+  --color-clay-light: var(--ti-clay-100);
+  --color-clay-deep: var(--ti-clay-300);
+  --color-line: var(--ti-hairline);
+  --font-sans: var(--font-figtree), "Helvetica Neue", Arial, sans-serif;
+  --font-display: var(--font-aboreto), "Trajan Pro", Georgia, serif;
 }
 
 body {
-  background: var(--paper);
-  color: var(--ink);
-  font-family: var(--font-outfit), sans-serif;
+  background: var(--ti-sand-100);
+  color: var(--ti-ink-800);
+  font-family: var(--font-figtree), "Helvetica Neue", Arial, sans-serif;
+  letter-spacing: 0.01em;
 }
+
+:focus-visible {
+  outline: 2px solid var(--ti-ink-900);
+  outline-offset: 2px;
+}
+
+@layer components {
+  /* Aboreto só existe em maiúsculas com espaçamento largo: é a assinatura da marca. */
+  .font-display {
+    font-weight: 400;
+    text-transform: uppercase;
+    letter-spacing: var(--tracking-h);
+  }
+
+  /* Rótulo pequeno em maiúsculas, para títulos de secção e metadados. */
+  .ti-eyebrow {
+    font-size: 11px;
+    line-height: 1.4;
+    letter-spacing: var(--tracking-display);
+    text-transform: uppercase;
+    color: var(--ti-ink-600);
+  }
+
+  .ti-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 10px 18px;
+    font-size: 11.5px;
+    line-height: 1.3;
+    font-weight: 500;
+    letter-spacing: var(--tracking-h);
+    text-transform: uppercase;
+    white-space: nowrap;
+    background: var(--ti-ink-900);
+    color: var(--ti-sand-100);
+    border: 1px solid var(--ti-ink-900);
+    border-radius: 0;
+    cursor: pointer;
+    transition:
+      background 160ms var(--ease-out),
+      color 160ms var(--ease-out);
+  }
+  .ti-btn:hover:not(:disabled) {
+    background: var(--ti-ink-800);
+  }
+  .ti-btn:disabled {
+    cursor: not-allowed;
+    opacity: 0.5;
+  }
+  .ti-btn--ghost {
+    background: transparent;
+    color: var(--ti-ink-800);
+    border-color: var(--ti-hairline);
+  }
+  .ti-btn--ghost:hover:not(:disabled) {
+    background: rgba(46, 46, 46, 0.05);
+  }
+  .ti-btn--sm {
+    padding: 7px 12px;
+    font-size: 10.5px;
+  }
+}
+
+@media print {
+  body {
+    background: #ffffff;
+  }
+}
+
+@layer components {
+  /* A marca não tem vermelho. Um erro distingue-se pelo traço e pelo peso. */
+  .ti-alert {
+    border-left: 2px solid var(--ti-ink-900);
+    padding-left: 10px;
+    font-weight: 500;
+    color: var(--ti-ink-900);
+  }
+
+  .ti-tab {
+    border-bottom: 2px solid transparent;
+    padding: 0 2px 10px;
+    white-space: nowrap;
+    font-size: 11.5px;
+    letter-spacing: var(--tracking-h);
+    text-transform: uppercase;
+    color: var(--ti-ink-600);
+  }
+  .ti-tab[aria-selected="true"] {
+    border-color: var(--ti-ink-900);
+    color: var(--ti-ink-800);
+    font-weight: 500;
+  }
+}
+
+/* Faixas que deslizam na horizontal (canais, separadores, menções) sem barra visível. */
+.no-scrollbar {
+  scrollbar-width: none;
+}
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+

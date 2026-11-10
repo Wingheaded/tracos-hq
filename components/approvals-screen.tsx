@@ -1,34 +1,14 @@
 "use client";
 
+import { CatalogQuotesAdmin } from "@/components/catalog-quotes-admin";
+import { logout, useCurrentUser } from "@/components/current-user";
 import { LeadsAdmin } from "@/components/leads-admin";
+import Image from "next/image";
 import Link from "next/link";
-import { useEffect, useState, useSyncExternalStore, type FormEvent } from "react";
+import { useEffect, useState, type FormEvent } from "react";
 import type { ApprovalRecord } from "@/lib/approval";
 import { formatApprovalDate } from "@/lib/dates";
-import { USERS, type UserName } from "@/lib/constants";
 import type { NoteOffer } from "@/lib/message";
-
-const speakerListeners = new Set<() => void>();
-
-function subscribeSpeaker(listener: () => void) {
-  speakerListeners.add(listener);
-  return () => speakerListeners.delete(listener);
-}
-
-function speakerSnapshot(): UserName {
-  const saved = localStorage.getItem("tracos-user");
-  if (saved === "Paulo" || saved === "Nelson" || saved === "José") return saved;
-  return "Paulo";
-}
-
-function speakerServerSnapshot(): UserName {
-  return "Paulo";
-}
-
-function chooseSpeaker(next: UserName) {
-  localStorage.setItem("tracos-user", next);
-  speakerListeners.forEach((listener) => listener());
-}
 
 function textValue(payload: Record<string, unknown>, key: string) {
   const value = payload[key];
@@ -36,7 +16,12 @@ function textValue(payload: Record<string, unknown>, key: string) {
 }
 
 const TYPE_LABEL = { note: "nota", activity: "atividade", lead: "lead" } as const;
-const STATUS_LABEL = { pending: "pendente", approved: "aprovada", rejected: "rejeitada" } as const;
+const STATUS_LABEL = {
+  pending: "pendente",
+  approving: "a escrever",
+  approved: "aprovada",
+  rejected: "rejeitada",
+} as const;
 
 function headline(approval: ApprovalRecord) {
   if (approval.type === "activity") return textValue(approval.payload, "subject") ?? "Atividade";
@@ -59,24 +44,27 @@ function detail(approval: ApprovalRecord) {
   if (typeof pipedriveId === "number" || (typeof pipedriveId === "string" && pipedriveId.trim())) {
     parts.push(`Pipedrive #${pipedriveId}`);
   }
+  if (approval.payload.crm_write === "skipped") parts.push("sem escrita no Pipedrive");
   return parts.join(" · ");
 }
 
-export function ApprovalsScreen() {
-  const actor = useSyncExternalStore(subscribeSpeaker, speakerSnapshot, speakerServerSnapshot);
+export function ApprovalsScreen({ allowTestApproval = false }: { allowTestApproval?: boolean }) {
+  const actor = useCurrentUser();
   const [approvals, setApprovals] = useState<ApprovalRecord[] | null>(null);
+  const [writesOn, setWritesOn] = useState<boolean | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [busy, setBusy] = useState<string | null>(null);
   const [leadForm, setLeadForm] = useState({ company: "", city: "", contact: "", website: "" });
   const [duplicate, setDuplicate] = useState<{ message: string; messageId: number; noteOffer: NoteOffer } | null>(null);
-  const [tab, setTab] = useState<"approvals" | "leads">("approvals");
+  const [tab, setTab] = useState<"approvals" | "leads" | "catalog">("approvals");
 
   useEffect(() => {
     const controller = new AbortController();
     fetch("/api/approvals", { signal: controller.signal })
       .then(async (response) => {
-        const data = (await response.json()) as { approvals?: ApprovalRecord[]; error?: string };
+        const data = (await response.json()) as { approvals?: ApprovalRecord[]; pipedriveWrites?: boolean; error?: string };
         if (!response.ok) throw new Error(data.error ?? "Não foi possível carregar as aprovações.");
+        setWritesOn(data.pipedriveWrites === true);
         setApprovals(data.approvals ?? []);
       })
       .catch((cause: unknown) => {
@@ -196,162 +184,178 @@ export function ApprovalsScreen() {
       setApprovals((current) => (current ?? []).map((item) => (item.id === id ? data.approval! : item)));
     } catch (cause: unknown) {
       setError(cause instanceof Error ? cause.message : "Não foi possível decidir a aprovação.");
+      const response = await fetch("/api/approvals");
+      if (response.ok) {
+        const data = (await response.json()) as { approvals?: ApprovalRecord[]; pipedriveWrites?: boolean };
+        setWritesOn(data.pipedriveWrites === true);
+        setApprovals(data.approvals ?? []);
+      }
     } finally {
       setBusy(null);
     }
   }
 
-  const pending = (approvals ?? []).filter((item) => item.status === "pending");
-  const decided = (approvals ?? []).filter((item) => item.status !== "pending");
+  const pending = (approvals ?? []).filter((item) => item.status === "pending" || item.status === "approving");
+  const decided = (approvals ?? []).filter((item) => item.status === "approved" || item.status === "rejected");
 
   return (
     <div className="min-h-dvh bg-paper text-ink">
-      <header className="border-b border-line bg-olive text-mist">
-        <div className="mx-auto flex max-w-3xl items-center justify-between gap-4 px-4 py-4">
+      <header className="border-b border-line bg-clay text-ink">
+        <div className="mx-auto flex max-w-4xl flex-wrap items-end justify-between gap-4 px-4 py-5">
           <div>
-            <p className="font-display text-2xl leading-none text-white">Traços</p>
-            <p className="mt-1 text-sm text-mist/75">Administração</p>
+            <Image src="/brand/logo.png" alt="Traços Interiores" width={1000} height={246} priority className="h-7 w-auto" />
+            <p className="ti-eyebrow mt-2 text-ink/75">Administração</p>
           </div>
-          <Link href="/" className="text-sm text-white underline-offset-2 hover:underline">
-            Conversa
-          </Link>
+          <div className="flex items-center gap-4">
+            <p className="text-sm text-ink/80">{actor ? `A falar como ${actor}` : "A entrar…"}</p>
+            <button type="button" onClick={logout} className="text-sm text-ink underline-offset-2 hover:underline">
+              Sair
+            </button>
+            <Link href="/" className="text-sm text-ink underline-offset-2 hover:underline">
+              Conversa
+            </Link>
+          </div>
         </div>
       </header>
 
-      <main className="mx-auto max-w-3xl px-4 py-6">
+      <main className="mx-auto max-w-4xl px-4 py-6">
         <div className="flex flex-wrap items-end justify-between gap-3">
-          <div role="tablist" aria-label="Administração" className="flex gap-4">
+          <div role="tablist" aria-label="Administração" className="no-scrollbar flex gap-6 overflow-x-auto">
             <button
               type="button"
               role="tab"
               aria-selected={tab === "approvals"}
               onClick={() => setTab("approvals")}
-              className={`border-b-2 px-1 pb-2 text-sm font-medium ${tab === "approvals" ? "border-olive" : "border-transparent text-muted"}`}
+              className="ti-tab"
             >
               Aprovações
             </button>
             <button
               type="button"
               role="tab"
+              aria-selected={tab === "catalog"}
+              onClick={() => setTab("catalog")}
+              className="ti-tab"
+            >
+              Catálogos &amp; Orçamentos
+            </button>
+            <button
+              type="button"
+              role="tab"
               aria-selected={tab === "leads"}
               onClick={() => setTab("leads")}
-              className={`border-b-2 px-1 pb-2 text-sm font-medium ${tab === "leads" ? "border-olive" : "border-transparent text-muted"}`}
+              className="ti-tab"
             >
               Leads
             </button>
           </div>
-          <label className="flex items-center gap-2 text-sm text-muted" htmlFor="decider">
-            A falar como
-            <select
-              id="decider"
-              value={actor}
-              onChange={(event) => chooseSpeaker(event.target.value as UserName)}
-              className="rounded-md border border-line bg-white px-2 py-1 text-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brass"
-            >
-              {USERS.map((user) => (
-                <option key={user} value={user}>
-                  {user}
-                </option>
-              ))}
-            </select>
-          </label>
         </div>
 
         {tab === "leads" ? <LeadsAdmin /> : null}
+        {tab === "catalog" ? <CatalogQuotesAdmin /> : null}
         {tab === "approvals" ? (
-        <>
-        <div className="mt-4 flex flex-wrap items-center justify-between gap-3">
-          <p className="text-sm text-muted">Notas, atividades e leads do CRM pendentes. Nada é escrito no Pipedrive até aprovares.</p>
-          <button
-            type="button"
-            onClick={() => void createTest()}
-            disabled={busy !== null}
-            className="rounded-md border border-olive px-3 py-2 text-sm font-medium text-olive disabled:opacity-50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brass"
-          >
-            {busy === "test" ? "A criar…" : "Criar aprovação de teste"}
-          </button>
-        </div>
+          <>
+            <div className="mt-4 flex flex-wrap items-center justify-between gap-3">
+              <p className="text-sm text-muted">Notas, atividades e leads do CRM pendentes. Nada é escrito no Pipedrive até aprovares.</p>
+              {allowTestApproval ? (
+                <button
+                  type="button"
+                  onClick={() => void createTest()}
+                  disabled={busy !== null}
+                  className="ti-btn ti-btn--ghost disabled:opacity-50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-graphite"
+                >
+                  {busy === "test" ? "A criar…" : "Criar aprovação de teste"}
+                </button>
+              ) : null}
+            </div>
+            {writesOn === false ? (
+              <p className="mt-3 max-w-2xl text-sm leading-6 text-graphite">
+                As escritas no Pipedrive estão desligadas. Aprovar guarda a decisão nesta aplicação e não cria notas, atividades nem leads no CRM.
+              </p>
+            ) : null}
 
-        <form onSubmit={(event) => void addLead(event)} className="mt-6 grid gap-3 border-t border-line pt-4 sm:grid-cols-2">
-          <h2 className="text-sm font-medium sm:col-span-2">Adicionar lead</h2>
-          <label className="text-sm text-muted">
-            Empresa
-            <input
-              value={leadForm.company}
-              onChange={(event) => setLeadForm((current) => ({ ...current, company: event.target.value }))}
-              required
-              className="mt-1 w-full rounded-md border border-line bg-white px-2 py-1.5 text-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brass"
-            />
-          </label>
-          <label className="text-sm text-muted">
-            Cidade
-            <input
-              value={leadForm.city}
-              onChange={(event) => setLeadForm((current) => ({ ...current, city: event.target.value }))}
-              className="mt-1 w-full rounded-md border border-line bg-white px-2 py-1.5 text-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brass"
-            />
-          </label>
-          <label className="text-sm text-muted">
-            Contacto
-            <input
-              value={leadForm.contact}
-              onChange={(event) => setLeadForm((current) => ({ ...current, contact: event.target.value }))}
-              className="mt-1 w-full rounded-md border border-line bg-white px-2 py-1.5 text-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brass"
-            />
-          </label>
-          <label className="text-sm text-muted">
-            Site
-            <input
-              value={leadForm.website}
-              onChange={(event) => setLeadForm((current) => ({ ...current, website: event.target.value }))}
-              className="mt-1 w-full rounded-md border border-line bg-white px-2 py-1.5 text-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brass"
-            />
-          </label>
-          <div className="sm:col-span-2">
-            <button
-              type="submit"
-              disabled={busy !== null}
-              className="rounded-md border border-olive px-3 py-2 text-sm font-medium text-olive disabled:opacity-50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brass"
-            >
-              {busy === "lead" ? "A adicionar…" : "Adicionar lead"}
-            </button>
-          </div>
-        </form>
+            <form onSubmit={(event) => void addLead(event)} className="mt-6 grid gap-3 border-t border-line pt-4 sm:grid-cols-2">
+              <h2 className="ti-eyebrow sm:col-span-2">Adicionar lead</h2>
+              <label className="text-sm text-muted">
+                Empresa
+                <input
+                  value={leadForm.company}
+                  onChange={(event) => setLeadForm((current) => ({ ...current, company: event.target.value }))}
+                  required
+                  className="mt-1 w-full border border-line bg-surface px-2 py-1.5 text-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-graphite"
+                />
+              </label>
+              <label className="text-sm text-muted">
+                Cidade
+                <input
+                  value={leadForm.city}
+                  onChange={(event) => setLeadForm((current) => ({ ...current, city: event.target.value }))}
+                  className="mt-1 w-full border border-line bg-surface px-2 py-1.5 text-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-graphite"
+                />
+              </label>
+              <label className="text-sm text-muted">
+                Contacto
+                <input
+                  value={leadForm.contact}
+                  onChange={(event) => setLeadForm((current) => ({ ...current, contact: event.target.value }))}
+                  className="mt-1 w-full border border-line bg-surface px-2 py-1.5 text-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-graphite"
+                />
+              </label>
+              <label className="text-sm text-muted">
+                Site
+                <input
+                  value={leadForm.website}
+                  onChange={(event) => setLeadForm((current) => ({ ...current, website: event.target.value }))}
+                  className="mt-1 w-full border border-line bg-surface px-2 py-1.5 text-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-graphite"
+                />
+              </label>
+              <div className="sm:col-span-2">
+                <button
+                  type="submit"
+                  disabled={busy !== null}
+                  className="ti-btn ti-btn--ghost disabled:opacity-50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-graphite"
+                >
+                  {busy === "lead" ? "A adicionar…" : "Adicionar lead"}
+                </button>
+              </div>
+            </form>
 
-        {duplicate ? (
-          <div className="mt-4">
-            <p className="text-sm leading-6">{duplicate.message}</p>
-            <p className="mt-1 text-sm text-muted">Também publicado em #leads.</p>
-            {duplicate.noteOffer.proposed ? (
-              <p className="mt-2 text-sm text-muted">Nota proposta. Está à espera nas Aprovações.</p>
+            {duplicate ? (
+              <div className="mt-4">
+                <p className="text-sm leading-6">{duplicate.message}</p>
+                <p className="mt-1 text-sm text-muted">Também publicado em #leads.</p>
+                {duplicate.noteOffer.proposed ? (
+                  <p className="mt-2 text-sm text-muted">Nota proposta. Está à espera nas Aprovações.</p>
+                ) : (
+                  <button
+                    type="button"
+                    onClick={() => void proposeOfferedNote()}
+                    disabled={busy !== null}
+                    className="mt-2 ti-btn disabled:opacity-50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-graphite"
+                  >
+                    {busy === "note" ? "A propor…" : "Propor uma nota"}
+                  </button>
+                )}
+              </div>
+            ) : null}
+
+            {error ? <p className="mt-3 text-sm ti-alert" role="alert">{error}</p> : null}
+
+            {approvals === null ? (
+              <p className="mt-8 text-sm text-muted">A carregar aprovações…</p>
+            ) : pending.length === 0 && decided.length === 0 ? (
+              <p className="mt-8 max-w-md text-sm leading-6 text-muted">
+                {allowTestApproval
+                  ? "Ainda não há aprovações. Cria uma atividade de teste para o negócio da Casa Maré."
+                  : "Ainda não há aprovações."}
+              </p>
             ) : (
-              <button
-                type="button"
-                onClick={() => void proposeOfferedNote()}
-                disabled={busy !== null}
-                className="mt-2 rounded-md bg-brass px-3 py-1.5 text-sm font-medium text-olive disabled:opacity-50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-olive"
-              >
-                {busy === "note" ? "A propor…" : "Propor uma nota"}
-              </button>
+              <div className="mt-6 space-y-8">
+                <ApprovalList title="Pendentes" items={pending} busy={busy} onDecide={decide} />
+                <ApprovalList title="Decididas" items={decided} busy={busy} onDecide={decide} />
+              </div>
             )}
-          </div>
-        ) : null}
-
-        {error ? <p className="mt-3 text-sm text-olive">{error}</p> : null}
-
-        {approvals === null ? (
-          <p className="mt-8 text-sm text-muted">A carregar aprovações…</p>
-        ) : pending.length === 0 && decided.length === 0 ? (
-          <p className="mt-8 max-w-md text-sm leading-6 text-muted">
-            Ainda não há aprovações. Cria uma atividade de teste para o negócio da Casa Maré.
-          </p>
-        ) : (
-          <div className="mt-6 space-y-8">
-            <ApprovalList title="Pendentes" items={pending} busy={busy} onDecide={decide} />
-            <ApprovalList title="Decididas" items={decided} busy={busy} onDecide={decide} />
-          </div>
-        )}
-        </>
+          </>
         ) : null}
       </main>
     </div>
@@ -372,7 +376,7 @@ function ApprovalList({
   if (items.length === 0) return null;
   return (
     <section>
-      <h2 className="text-sm text-muted">{title}</h2>
+      <h2 className="ti-eyebrow">{title}</h2>
       <ul className="mt-2 divide-y divide-line border-y border-line">
         {items.map((approval) => {
           const meta = detail(approval);
@@ -391,7 +395,7 @@ function ApprovalList({
                     type="button"
                     onClick={() => onDecide(approval.id, "approve")}
                     disabled={busy !== null}
-                    className="rounded-md bg-brass px-3 py-1.5 text-sm font-medium text-olive disabled:opacity-50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-olive"
+                    className="ti-btn disabled:opacity-50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-graphite"
                   >
                     {busy === `approve-${approval.id}` ? "A aprovar…" : "Aprovar"}
                   </button>
@@ -399,11 +403,13 @@ function ApprovalList({
                     type="button"
                     onClick={() => onDecide(approval.id, "reject")}
                     disabled={busy !== null}
-                    className="rounded-md border border-line px-3 py-1.5 text-sm disabled:opacity-50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brass"
+                    className="ti-btn ti-btn--ghost disabled:opacity-50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-graphite"
                   >
                     {busy === `reject-${approval.id}` ? "A rejeitar…" : "Rejeitar"}
                   </button>
                 </div>
+              ) : approval.status === "approving" ? (
+                <p className="mt-2 text-xs text-muted">A escrever no Pipedrive…</p>
               ) : approval.decided_by ? (
                 <p className="mt-2 text-xs text-muted">Decidida por {approval.decided_by}</p>
               ) : null}

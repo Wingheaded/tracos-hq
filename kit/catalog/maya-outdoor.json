@@ -274,9 +274,54 @@
           "description": "Inspired by pottery kilns."
         }
       ]
+    },
+    {
+      "name": "Infiniti",
+      "origin": "Italy",
+      "positioning": "Contemporary Italian contract chairs, stools, tables and lounge seating (100% Made in Italy)",
+      "best_for": [
+        "restaurants and cafés",
+        "hotel terraces and indoor dining",
+        "collaborative and hospitality spaces",
+        "recycled polypropylene, wood and metal seating"
+      ],
+      "key_collections": [
+        "Pure Loop",
+        "Tondina",
+        "Porta Venezia",
+        "Sikla",
+        "Canova"
+      ],
+      "indicative_price_range": "€150 – €900 per chair or table",
+      "price_status": "indicative, not confirmed",
+      "advisory_note": "Versatile Italian design for indoor/outdoor hospitality and contract projects.",
+      "source_catalogue": "TracosInterioresMarcas.md (Infiniti)",
+      "products": [
+        {
+          "collection": "Cadeiras, Bancos e Mesas Contract",
+          "type": "chairs, barstools, tables, lounge seating",
+          "description": "Contemporary Italian seating in recycled polypropylene, metal and wood for indoor and outdoor contract use."
+        }
+      ]
+    },
+    {
+      "name": "Parentesi Quadra (Pquadra)",
+      "origin": "Italy",
+      "positioning": "Architectural outdoor planters, bowls and Mediterranean garden accessories",
+      "best_for": [
+        "outdoor landscaping",
+        "hotel terraces and pool decks",
+        "large-scale planters for olive trees and palms"
+      ],
+      "key_collections": [],
+      "indicative_price_range": null,
+      "price_status": "on request, Paulo confirms",
+      "advisory_note": "Complements Kettal and Vondom outdoor layouts with architectural planters.",
+      "source_catalogue": null,
+      "products": []
     }
   ],
-  "comparison": "Kettal = architectural premium. Pavilions = outdoor rooms. iSiMAR = light, colourful contract. Vondom = sculptural. esTABLEes = table stability.",
+  "comparison": "Kettal = architectural luxury outdoor. Pavilions = outdoor rooms. iSiMAR = colourful galvanised contract metal. Vondom = sculptural polyethylene. Infiniti = Italian contract chairs and tables. esTABLEes = self-levelling table bases. Parentesi Quadra = architectural planters.",
   "price_samples": {
     "source": "Kettal 2026 price list (sales prices), automatic extraction. Indicative: verify before quoting.",
     "items": [

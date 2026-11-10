@@ -8,11 +8,12 @@ import { isApprovalType } from "@/lib/approval";
 import { SPECIALISTS, type Channel, type SpecialistName, type UserName } from "@/lib/constants";
 import { lisbonDateLine, settleActivityDueDate } from "@/lib/dates";
 import { prefersEnglish, REPLY_LANGUAGE_RULE } from "@/lib/locale";
-import { PRICE_PRESENTATION_RULE } from "@/lib/specialists";
-import { insertAgentMessage } from "@/lib/messages";
-import type { Message } from "@/lib/message";
+import { isTimeout } from "@/lib/timeout";
+import { PRICE_PRESENTATION_RULE, consultSpecialist } from "@/lib/specialists";
+import { insertAgentMessage, recentMessages } from "@/lib/messages";
+import type { Message, QuoteCardSummary } from "@/lib/message";
 import { crmGetClient, crmSearch } from "@/lib/pipedrive";
-import { consultSpecialist } from "@/lib/specialists";
+import { createQuoteDraft, searchPriceItems, type CreateQuoteLineInput } from "@/lib/quotes";
 
 const DUMMY_KEYS = new Set([
   "changeme",
@@ -86,6 +87,59 @@ const tools: OpenAI.Chat.Completions.ChatCompletionTool[] = [
   {
     type: "function",
     function: {
+      name: "search_price_table",
+      description:
+        "Search the audited SQL price table (price_items) for exact product prices (EUR, ex VAT), SKUs, and mandatory component notes.",
+      parameters: {
+        type: "object",
+        properties: {
+          query: { type: "string", description: "Collection, product name, or SKU keyword (e.g. 'Bitta', 'Cala', 'Tou')." },
+          brand: { type: "string", description: "Optional brand filter (e.g. 'Kettal')." },
+          specialist: { type: "string", enum: ["Daniel", "Tomás", "Maya", "André", "Inês"] },
+        },
+        required: ["query"],
+      },
+    },
+  },
+  {
+    type: "function",
+    function: {
+      name: "create_quote",
+      description:
+        "Create a deterministic draft quotation/budget (orçamento) in the database. Server code calculates all line totals, subtotal, and VAT (23%). Use price_item_id when available from search_price_table.",
+      parameters: {
+        type: "object",
+        properties: {
+          client_name: { type: "string", description: "Client or project name." },
+          pipedrive_org_id: { type: "integer", description: "Optional Pipedrive organization ID." },
+          notes: { type: "string", description: "Summary or conditions for the quotation." },
+          lines: {
+            type: "array",
+            items: {
+              type: "object",
+              properties: {
+                price_item_id: { type: "integer", description: "ID from search_price_table if matched." },
+                specialist: { type: "string", enum: ["Daniel", "Tomás", "Maya", "André", "Inês"] },
+                segment: { type: "string" },
+                brand: { type: "string" },
+                collection: { type: "string" },
+                sku: { type: "string" },
+                product_name: { type: "string" },
+                quantity: { type: "number" },
+                unit_price_eur: { type: "number", description: "Unit price ex VAT in EUR." },
+                notes: { type: "string" },
+              },
+              required: ["brand", "product_name", "quantity", "unit_price_eur"],
+            },
+          },
+        },
+        required: ["client_name", "lines"],
+      },
+    },
+  },
+  {
+    type: "function",
+    function: {
       name: "propose_crm_write",
       description:
         "Create a pending approval. This never writes to Pipedrive. A human must approve it. type note: payload {content, org_id or deal_id or person_id or lead_id}. type activity: payload {subject, due_date, org_id, deal_id, person_id, note, type}. For due_date, copy the user's relative words (amanhã, quinta-feira, next week) and do not invent a calendar date. type lead: payload {company, city, contact, website, email, title}. A lead that matches an existing record is not proposed.",
@@ -135,7 +189,21 @@ async function emitText(text: string, onDelta: (text: string) => void) {
 
 function systemPrompt() {
   const prompt = fs.readFileSync(path.join(process.cwd(), "kit", "prompts", "orchestrator.md"), "utf8").trim();
-  return `${prompt}\n\n${lisbonDateLine()}\n\n${PRICE_PRESENTATION_RULE}\n\n${REPLY_LANGUAGE_RULE}`;
+  return `${prompt}\n\n${lisbonDateLine()}\n\n${PRICE_PRESENTATION_RULE}\n\n${REPLY_LANGUAGE_RULE}\n\nThe channel transcript follows. Answer the latest message and use earlier messages as context. If the latest message is only a greeting or a check that you are there, and an earlier request is still open, continue that request. Do not ask again for something the user already answered.`;
+}
+
+async function channelTranscript(channel: Channel): Promise<OpenAI.Chat.Completions.ChatCompletionMessageParam[]> {
+  const transcript: OpenAI.Chat.Completions.ChatCompletionMessageParam[] = [];
+  for (const message of await recentMessages(channel)) {
+    const text = message.content.trim();
+    if (!text) continue;
+    if (message.author_type === "agent" && message.author === "Orchestrator") {
+      transcript.push({ role: "assistant", content: text });
+      continue;
+    }
+    transcript.push({ role: "user", content: `${message.author}: ${text}` });
+  }
+  return transcript;
 }
 
 function specialistFromTool(value: unknown): SpecialistName | null {
@@ -169,6 +237,13 @@ function statusForTool(name: string, args: Record<string, unknown>, clients: Map
   if (name === "ask_specialist") {
     const agent = specialistFromTool(args.agent);
     return agent ? askingStatus(agent) : null;
+  }
+  if (name === "search_price_table") {
+    const q = typeof args.query === "string" ? args.query.trim() : "";
+    return q ? `A consultar tabela de preços… · ${q}` : "A consultar tabela de preços…";
+  }
+  if (name === "create_quote") {
+    return "A calcular orçamento determinístico…";
   }
   if (name === "propose_crm_write") return "A preparar uma aprovação…";
   return null;
@@ -239,6 +314,7 @@ async function runTool(
   args: Record<string, unknown>,
   input: { channel: Channel; createdBy: string; content: string },
   consulted: SpecialistName[],
+  onQuoteCreated: (card: QuoteCardSummary) => void,
 ) {
   if (name === "crm_search") {
     const query = typeof args.query === "string" ? args.query : "";
@@ -267,6 +343,77 @@ async function runTool(
     const answer = await consultSpecialist({ agent, content });
     if (!consulted.includes(agent)) consulted.push(agent);
     return { agent, answer };
+  }
+
+  if (name === "search_price_table") {
+    const query = typeof args.query === "string" ? args.query : "";
+    const brand = typeof args.brand === "string" ? args.brand : undefined;
+    const specialist = specialistFromTool(args.specialist) ?? undefined;
+    const items = await searchPriceItems({ query, brand, specialist, limit: 20 });
+    return {
+      count: items.length,
+      items: items.map((i) => ({
+        price_item_id: i.id,
+        specialist: i.specialist,
+        segment: i.segment,
+        brand: i.brand,
+        collection: i.collection,
+        sku: i.sku,
+        product_name: i.product_name,
+        unit_price_eur_ex_vat: i.unit_price_eur,
+        price_type: i.price_type,
+        mandatory_notes: i.mandatory_notes,
+      })),
+    };
+  }
+
+  if (name === "create_quote") {
+    const clientName = typeof args.client_name === "string" ? args.client_name.trim() : "Cliente";
+    const pipedriveOrgId = positiveId(args.pipedrive_org_id);
+    const notes = typeof args.notes === "string" ? args.notes.trim() : null;
+    const rawLines = Array.isArray(args.lines) ? args.lines : [];
+    const lines: CreateQuoteLineInput[] = rawLines
+      .filter((item): item is Record<string, unknown> => Boolean(item && typeof item === "object"))
+      .map((item) => ({
+        price_item_id: positiveId(item.price_item_id) ?? undefined,
+        specialist: typeof item.specialist === "string" ? item.specialist : undefined,
+        segment: typeof item.segment === "string" ? item.segment : undefined,
+        brand: typeof item.brand === "string" ? item.brand : "Kettal",
+        collection: typeof item.collection === "string" ? item.collection : undefined,
+        sku: typeof item.sku === "string" ? item.sku : undefined,
+        product_name: typeof item.product_name === "string" ? item.product_name : "Artigo",
+        quantity: Number(item.quantity) || 1,
+        unit_price_eur: Number(item.unit_price_eur) || 0,
+        notes: typeof item.notes === "string" ? item.notes : undefined,
+      }));
+    if (lines.length === 0) {
+      return { error: "lines must contain at least one product line." };
+    }
+    const quote = await createQuoteDraft({
+      clientName,
+      pipedriveOrgId,
+      createdBy: input.createdBy,
+      notes,
+      lines,
+    });
+    onQuoteCreated({
+      id: quote.id,
+      quoteNumber: quote.quote_number,
+      clientName: quote.client_name,
+      linesCount: quote.lines.length,
+      subtotalEur: quote.subtotal_eur,
+      totalEur: quote.total_eur,
+    });
+    return {
+      status: "created",
+      quote_id: quote.id,
+      quote_number: quote.quote_number,
+      client_name: quote.client_name,
+      subtotal_eur_ex_vat: quote.subtotal_eur,
+      vat_eur: quote.vat_eur,
+      total_eur_inc_vat: quote.total_eur,
+      lines: quote.lines,
+    };
   }
 
   if (name === "propose_crm_write") {
@@ -323,6 +470,7 @@ export async function answerOrchestrator(input: {
   const consulted: SpecialistName[] = [];
   const clientNames = new Map<number, string>();
   let consultedAnnounced = 0;
+  let latestQuoteCard: QuoteCardSummary | null = null;
 
   const announce = () => {
     if (consulted.length === 0 || consulted.length === consultedAnnounced) return;
@@ -341,21 +489,27 @@ export async function answerOrchestrator(input: {
     await finish(answer);
   } else {
     const client = new OpenAI({ apiKey: apiKey.trim(), baseURL: "https://api.x.ai/v1" });
+    const deadline = Date.now() + 180_000;
+    const transcript = await channelTranscript(input.channel);
     const messages: OpenAI.Chat.Completions.ChatCompletionMessageParam[] = [
       { role: "system", content: systemPrompt() },
-      { role: "user", content: input.content },
+      ...(transcript.length > 0 ? transcript : [{ role: "user" as const, content: input.content }]),
     ];
 
     try {
       let usedTool = false;
       for (let round = 0; round < MAX_ROUNDS; round++) {
+        if (Date.now() > deadline) throw new Error("O Orchestrator demorou demasiado. Tenta outra vez.");
         if (usedTool) input.onStatus?.("A juntar as respostas…");
-        const completion = await client.chat.completions.create({
-          model,
-          messages,
-          tools,
-          tool_choice: "auto",
-        });
+        const completion = await client.chat.completions.create(
+          {
+            model,
+            messages,
+            tools,
+            tool_choice: "auto",
+          },
+          { signal: AbortSignal.timeout(90_000) },
+        );
         const message = completion.choices[0]?.message;
         if (!message) throw new Error("The Orchestrator returned nothing.");
 
@@ -376,7 +530,15 @@ export async function answerOrchestrator(input: {
                 const args = parseArguments(call.function.arguments ?? "");
                 const status = statusForTool(call.function.name, args, clientNames);
                 if (status) input.onStatus?.(status);
-                const body = await runTool(call.function.name, args, input, consulted);
+                const body = await runTool(
+                  call.function.name,
+                  args,
+                  input,
+                  consulted,
+                  (card) => {
+                    latestQuoteCard = card;
+                  },
+                );
                 rememberClients(call.function.name, body, clientNames);
                 return { id: call.id, body };
               } catch (error) {
@@ -399,6 +561,7 @@ export async function answerOrchestrator(input: {
         break;
       }
     } catch (error) {
+      if (isTimeout(error)) throw new Error("O Orchestrator demorou demasiado. Tenta outra vez.");
       if (answer.length > 0 || !isInvalidKeyError(error)) throw error;
       answer = fallback;
     }
@@ -412,10 +575,14 @@ export async function answerOrchestrator(input: {
     await finish(answer);
   }
 
-  return insertAgentMessage({
+  const metaObj: Record<string, unknown> = {};
+  if (consulted.length > 0) metaObj.consulted = consulted.map(consultedLabel);
+  if (latestQuoteCard) metaObj.quoteCard = latestQuoteCard;
+
+  return await insertAgentMessage({
     channel: input.channel,
     author: "Orchestrator",
     content: answer.trim(),
-    meta: consulted.length > 0 ? { consulted: consulted.map(consultedLabel) } : null,
+    meta: Object.keys(metaObj).length > 0 ? metaObj : null,
   });
 }

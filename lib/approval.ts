@@ -2,7 +2,7 @@ export const APPROVAL_TYPES = ["note", "activity", "lead"] as const;
 
 export type ApprovalType = (typeof APPROVAL_TYPES)[number];
 
-export type ApprovalStatus = "pending" | "approved" | "rejected";
+export type ApprovalStatus = "pending" | "approving" | "approved" | "rejected";
 
 export type ApprovalRecord = {
   id: number;

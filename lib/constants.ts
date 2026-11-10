@@ -1,18 +1,17 @@
 export const CHANNELS = [
   { id: "general", label: "#general", hint: "Canal da equipa" },
-  { id: "clients", label: "#clients", hint: "Trabalho com clientes" },
+  { id: "clients", label: "#clients", hint: "Trabalho com clientes e orçamentos" },
   { id: "finance", label: "#finance", hint: "Faturas e despesas" },
   { id: "leads", label: "#leads", hint: "Prospeção" },
 ] as const;
 
 export type Channel = (typeof CHANNELS)[number]["id"];
 
-export const USERS = ["Paulo", "Nelson", "José"] as const;
+export const USERS = ["Paulo", "Nelson", "João", "Joana", "Célia", "José"] as const;
 
 export type UserName = (typeof USERS)[number];
 
 export const AGENTS = [
-  { name: "Echo", detail: "Responde quando é mencionado" },
   { name: "Orchestrator", detail: "Gestor" },
   { name: "Daniel", detail: "Iluminação" },
   { name: "Tomás", detail: "Acústica" },
@@ -24,11 +23,11 @@ export const AGENTS = [
 ] as const;
 
 export const SPECIALISTS = [
-  { name: "Daniel", segment: "Lighting", humanOwner: "João", catalogFile: "daniel-lighting.json" },
-  { name: "Tomás", segment: "Acoustics", humanOwner: "Joana", catalogFile: "tomas-acoustics.json" },
-  { name: "Maya", segment: "Outdoor furniture", humanOwner: "Paulo", catalogFile: "maya-outdoor.json" },
-  { name: "André", segment: "Corporate / workplace", humanOwner: "Célia", catalogFile: "andre-corporate.json" },
-  { name: "Inês", segment: "Biophilia", humanOwner: "Nelson", catalogFile: "ines-biophilia.json" },
+  { name: "Daniel", segment: "Lighting", segmentPt: "Iluminação", humanOwner: "João", catalogFile: "daniel-lighting.json", folder: "iluminacao" },
+  { name: "Tomás", segment: "Acoustics", segmentPt: "Acústica e Revestimentos", humanOwner: "Joana", catalogFile: "tomas-acoustics.json", folder: "acustica" },
+  { name: "Maya", segment: "Outdoor furniture", segmentPt: "Exterior e Hospitality", humanOwner: "Paulo", catalogFile: "maya-outdoor.json", folder: "exterior" },
+  { name: "André", segment: "Corporate / workplace", segmentPt: "Escritórios e Contract", humanOwner: "Célia", catalogFile: "andre-corporate.json", folder: "escritorios" },
+  { name: "Inês", segment: "Biophilia", segmentPt: "Biofilia e Jardins", humanOwner: "Nelson", catalogFile: "ines-biophilia.json", folder: "biofilia" },
 ] as const;
 
 export type SpecialistName = (typeof SPECIALISTS)[number]["name"];

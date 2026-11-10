@@ -1,7 +1,10 @@
-import { isChannel, isUserName } from "@/lib/constants";
+import { currentActor, enterFirst } from "@/lib/actor";
+import { isChannel } from "@/lib/constants";
 import { answerLeads } from "@/lib/leads";
 import { leadsCsv, listLeadBoard } from "@/lib/lead-records";
 import { mentionsLeads, type SpecialistStreamEvent } from "@/lib/message";
+
+export const maxDuration = 300;
 
 function safeError(error: unknown, fallback: string) {
   const detail = error instanceof Error ? error.message : fallback;
@@ -12,14 +15,14 @@ function safeError(error: unknown, fallback: string) {
 export async function GET(request: Request) {
   const format = new URL(request.url).searchParams.get("format");
   if (format === "csv") {
-    return new Response(leadsCsv(), {
+    return new Response(await leadsCsv(), {
       headers: {
         "Content-Type": "text/csv; charset=utf-8",
         "Content-Disposition": 'attachment; filename="leads.csv"',
       },
     });
   }
-  return Response.json({ searches: listLeadBoard() });
+  return Response.json({ searches: await listLeadBoard() });
 }
 
 export async function POST(request: Request) {
@@ -36,13 +39,14 @@ export async function POST(request: Request) {
 
   const record = body as Record<string, unknown>;
   const channel = typeof record.channel === "string" ? record.channel : "";
-  const author = typeof record.author === "string" ? record.author : "";
   const content = typeof record.content === "string" ? record.content.trim() : "";
+  const continued = record.continued === true;
+  const author = await currentActor();
 
+  if (!author) return enterFirst();
   if (!isChannel(channel)) return Response.json({ error: "Canal desconhecido." }, { status: 400 });
-  if (!isUserName(author)) return Response.json({ error: "Quem fala não é reconhecido." }, { status: 400 });
   if (!content) return Response.json({ error: "Escreve uma mensagem antes de enviar." }, { status: 400 });
-  if (channel !== "leads" || !mentionsLeads(content)) {
+  if (channel !== "leads" || (!continued && !mentionsLeads(content))) {
     return Response.json({ error: "O Leads só pesquisa em #leads quando é mencionado." }, { status: 400 });
   }
 
@@ -66,6 +70,7 @@ export async function POST(request: Request) {
           channel,
           content,
           createdBy: author,
+          continued,
           onStatus: (text) => send({ type: "status", text }),
         }).then(
           (message) => {

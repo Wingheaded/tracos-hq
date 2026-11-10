@@ -1,15 +1,20 @@
-import type { Metadata } from "next";
-import { Fraunces, Outfit } from "next/font/google";
+import type { Metadata, Viewport } from "next";
+import localFont from "next/font/local";
 import "./globals.css";
 
-const outfit = Outfit({
-  variable: "--font-outfit",
-  subsets: ["latin"],
+// Fontes da marca, copiadas de D:\Paulo\traçosInterioresDesignSystem\fonts.
+const figtree = localFont({
+  src: "./fonts/Figtree-VariableFont_wght.ttf",
+  variable: "--font-figtree",
+  weight: "300 900",
+  display: "swap",
 });
 
-const fraunces = Fraunces({
-  variable: "--font-fraunces",
-  subsets: ["latin"],
+const aboreto = localFont({
+  src: "./fonts/Aboreto-Regular.ttf",
+  variable: "--font-aboreto",
+  weight: "400",
+  display: "swap",
 });
 
 export const metadata: Metadata = {
@@ -17,9 +22,13 @@ export const metadata: Metadata = {
   description: "Espaço interno da Traços Interiores",
 };
 
+export const viewport: Viewport = {
+  themeColor: "#d6bfb2",
+};
+
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="pt-PT" className={`${outfit.variable} ${fraunces.variable} h-full`}>
+    <html lang="pt-PT" className={`${figtree.variable} ${aboreto.variable} h-full`}>
       <body className="min-h-full antialiased">{children}</body>
     </html>
   );

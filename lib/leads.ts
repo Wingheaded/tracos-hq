@@ -8,8 +8,9 @@ import { extractJsonObject, parseLeadDocument, type ParsedLead } from "@/lib/lea
 import { attachSearchMessage, readStoredLead, saveSearch, setLeadStatus } from "@/lib/lead-records";
 import { REPLY_LANGUAGE_RULE } from "@/lib/locale";
 import { leadTable, type Message } from "@/lib/message";
-import { insertAgentMessage, readMessage } from "@/lib/messages";
+import { insertAgentMessage, readMessage, recentMessages } from "@/lib/messages";
 import { proposeCrmWrite } from "@/lib/approvals";
+import { isTimeout } from "@/lib/timeout";
 
 const DUMMY_KEYS = new Set([
   "changeme",
@@ -79,19 +80,25 @@ async function searchWeb(request: string): Promise<ParsedLead[]> {
   const model = process.env.XAI_MODEL?.trim();
   if (!keyIsUsable(apiKey) || !model) throw new Error("A pesquisa na internet não está configurada.");
 
-  const response = await fetch("https://api.x.ai/v1/responses", {
-    method: "POST",
-    headers: {
-      "Content-Type": "application/json",
-      Authorization: `Bearer ${apiKey}`,
-    },
-    body: JSON.stringify({
-      model,
-      input: [{ role: "user", content: `${instructions()}\n\nPedido:\n${request}` }],
-      tools: [{ type: "web_search" }],
-    }),
-    signal: AbortSignal.timeout(120_000),
-  });
+  let response: Response;
+  try {
+    response = await fetch("https://api.x.ai/v1/responses", {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+        Authorization: `Bearer ${apiKey}`,
+      },
+      body: JSON.stringify({
+        model,
+        input: [{ role: "user", content: `${instructions()}\n\nPedido:\n${request}` }],
+        tools: [{ type: "web_search" }],
+      }),
+      signal: AbortSignal.timeout(120_000),
+    });
+  } catch (error) {
+    if (isTimeout(error)) throw new Error("A pesquisa demorou demasiado. Tenta outra vez.");
+    throw new Error("A pesquisa na internet falhou.");
+  }
   if (!response.ok) throw new Error("A pesquisa na internet falhou.");
 
   const leads = parseLeadDocument(extractJsonObject(outputText(await response.json()))).leads;
@@ -103,14 +110,29 @@ function wantsFallback() {
   return process.env.LEADS_FALLBACK?.trim().toLowerCase() === "true";
 }
 
+async function searchRequest(channel: Channel, content: string, continued: boolean) {
+  const current = requestText(content);
+  if (!continued) return current;
+  const prior = (await recentMessages(channel, 8))
+    .filter((message) => message.author_type === "human" || message.author === "Leads")
+    .map((message) => {
+      const text = message.author_type === "human" ? requestText(message.content) : message.content.trim();
+      return text ? `${message.author}: ${text}` : "";
+    })
+    .filter((line) => line.length > 0)
+    .join("\n");
+  return prior || current;
+}
+
 export async function answerLeads(input: {
   channel: Channel;
   content: string;
   createdBy: UserName;
+  continued?: boolean;
   onStatus: (text: string) => void;
 }): Promise<Message> {
   if (input.channel !== "leads") throw new Error("O Leads só pesquisa em #leads.");
-  const request = requestText(input.content);
+  const request = await searchRequest(input.channel, input.content, input.continued === true);
   if (!request) throw new Error("Diz o que queres procurar.");
 
   input.onStatus("A pesquisar na internet…");
@@ -129,13 +151,13 @@ export async function answerLeads(input: {
     }
   }
 
-  const saved = saveSearch({
+  const saved = await saveSearch({
     query: request,
     createdBy: input.createdBy,
     fallback,
     leads,
   });
-  const message = insertAgentMessage({
+  const message = await insertAgentMessage({
     channel: "leads",
     author: "Leads",
     content: fallback
@@ -149,7 +171,7 @@ export async function answerLeads(input: {
       },
     },
   });
-  attachSearchMessage(saved.searchId, message.id);
+  await attachSearchMessage(saved.searchId, message.id);
   return message;
 }
 
@@ -158,7 +180,7 @@ export async function proposeSelectedLeads(input: {
   leadIds: number[];
   createdBy: UserName;
 }): Promise<{ message: Message; warning?: string }> {
-  const message = readMessage(input.messageId);
+  const message = await readMessage(input.messageId);
   const table = message && message.author === "Leads" ? leadTable(message.meta_json) : null;
   if (!message || message.channel !== "leads" || !table) {
     throw new Error("Essa mensagem não tem uma tabela de leads.");
@@ -170,7 +192,7 @@ export async function proposeSelectedLeads(input: {
 
   let warning: string | undefined;
   for (const id of ids) {
-    const stored = readStoredLead(id);
+    const stored = await readStoredLead(id);
     if (!stored || stored.searchId !== String(table.searchId)) {
       warning = "Uma das leads já não está nesta pesquisa.";
       break;
@@ -190,14 +212,14 @@ export async function proposeSelectedLeads(input: {
         input.createdBy,
         "leads",
       );
-      setLeadStatus(stored.id, result.status === "duplicate" ? "duplicate" : "approved");
+      await setLeadStatus(stored.id, result.status === "duplicate" ? "duplicate" : "approved");
     } catch (error) {
       warning = error instanceof Error ? error.message : "Não foi possível propor a lead.";
       break;
     }
   }
 
-  const updated = readMessage(input.messageId);
+  const updated = await readMessage(input.messageId);
   if (!updated) throw new Error("A mensagem desapareceu.");
   return { message: updated, warning };
 }

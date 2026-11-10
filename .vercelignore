@@ -1,0 +1,14 @@
+node_modules
+.next
+.git
+out
+build
+coverage
+data
+.vercel
+scripts/.copy-tmp
+.env*
+!.env.example
+*.tsbuildinfo
+next-env.d.ts
+*.pem

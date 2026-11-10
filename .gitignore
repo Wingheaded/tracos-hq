@@ -46,3 +46,15 @@ next-env.d.ts
 
 # example env file with names only, no values
 !.env.example
+
+# local data dumps; may contain password hashes
+scripts/.copy-tmp/
+
+.vercel
+.env*.local
+
+
+# graphify machine-specific cache & temp files (keep graph.json, GRAPH_REPORT.md, graph.html, wiki/ available)
+graphify-out/.graphify_*
+graphify-out/cache/
+graphify-out/.needs_update

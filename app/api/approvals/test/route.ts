@@ -1,17 +1,12 @@
-import { isUserName } from "@/lib/constants";
+import { currentActor, enterFirst } from "@/lib/actor";
 import { proposeCasaMareVisit } from "@/lib/approvals";
+import { productionNotFound } from "@/lib/dev-only";
 
-export async function POST(request: Request) {
-  let body: unknown = {};
-  try {
-    body = await request.json();
-  } catch {
-    body = {};
-  }
-  const createdBy = body && typeof body === "object" ? (body as { createdBy?: unknown }).createdBy : undefined;
-  if (typeof createdBy !== "string" || !isUserName(createdBy)) {
-    return Response.json({ error: "Escolhe quem propõe a aprovação." }, { status: 400 });
-  }
+export async function POST() {
+  const denied = productionNotFound();
+  if (denied) return denied;
+  const createdBy = await currentActor();
+  if (!createdBy) return enterFirst();
 
   try {
     const approval = await proposeCasaMareVisit(createdBy);

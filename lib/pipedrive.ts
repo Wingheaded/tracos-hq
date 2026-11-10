@@ -50,6 +50,11 @@ type PipedriveConfig = {
   token: string;
 };
 
+export function pipedriveWritesEnabled(): boolean {
+  const value = process.env.PIPEDRIVE_WRITES?.trim().toLowerCase();
+  return value === "true" || value === "1" || value === "on" || value === "yes";
+}
+
 function config(): PipedriveConfig {
   const domain = process.env.PIPEDRIVE_DOMAIN?.trim();
   const token = process.env.PIPEDRIVE_API_TOKEN?.trim();
@@ -72,12 +77,21 @@ async function pipedriveRequest(
     url.searchParams.set(key, value);
   }
 
-  const response = await fetch(url, {
-    method: options.method ?? "GET",
-    cache: "no-store",
-    headers: options.body ? { "Content-Type": "application/json" } : undefined,
-    body: options.body ? JSON.stringify(options.body) : undefined,
-  });
+  let response: Response;
+  try {
+    response = await fetch(url, {
+      method: options.method ?? "GET",
+      cache: "no-store",
+      headers: options.body ? { "Content-Type": "application/json" } : undefined,
+      body: options.body ? JSON.stringify(options.body) : undefined,
+      signal: AbortSignal.timeout(20_000),
+    });
+  } catch (error) {
+    if (error instanceof Error && (error.name === "TimeoutError" || error.name === "AbortError")) {
+      throw new Error("O Pipedrive não respondeu a tempo.");
+    }
+    throw new Error("O pedido ao Pipedrive falhou.");
+  }
   let body: unknown = null;
   try {
     body = await response.json();

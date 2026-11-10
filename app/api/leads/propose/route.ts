@@ -1,5 +1,7 @@
-import { isUserName } from "@/lib/constants";
+import { currentActor, enterFirst } from "@/lib/actor";
 import { proposeSelectedLeads } from "@/lib/leads";
+
+export const maxDuration = 300;
 
 function safeError(error: unknown) {
   const detail = error instanceof Error ? error.message : "Não foi possível propor as leads.";
@@ -20,13 +22,13 @@ export async function POST(request: Request) {
 
   const record = body as Record<string, unknown>;
   const messageId = record.messageId;
-  const createdBy = typeof record.createdBy === "string" ? record.createdBy : "";
+  const createdBy = await currentActor();
   const leadIds = Array.isArray(record.leadIds) ? record.leadIds.filter((id): id is number => typeof id === "number") : [];
 
+  if (!createdBy) return enterFirst();
   if (typeof messageId !== "number" || !Number.isInteger(messageId) || messageId <= 0) {
     return Response.json({ error: "A mensagem não é válida." }, { status: 400 });
   }
-  if (!isUserName(createdBy)) return Response.json({ error: "Quem fala não é reconhecido." }, { status: 400 });
 
   try {
     const result = await proposeSelectedLeads({ messageId, leadIds, createdBy });

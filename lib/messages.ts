@@ -1,127 +1,89 @@
-import { getDb } from "@/lib/db";
-import { isChannel, isUserName, type Channel, type UserName } from "@/lib/constants";
+import { db } from "@/lib/db";
+import { isChannel, type Channel, type UserName } from "@/lib/constants";
 import type { Message } from "@/lib/message";
 
-const ECHO_MENTION = /(?:^|\s)@Echo\b/i;
+const MESSAGE_COLUMNS = `id, channel, author, author_type, content, meta_json, created_at`;
 
-export function listMessages(channel: Channel): Message[] {
-  const db = getDb();
-  return db
-    .prepare(
-      `SELECT id, channel, author, author_type, content, meta_json, created_at
-       FROM messages
-       WHERE channel = ?
-       ORDER BY id ASC`,
-    )
-    .all(channel) as Message[];
+export async function listMessages(channel: Channel): Promise<Message[]> {
+  const database = await db();
+  return database.all<Message>(
+    `SELECT ${MESSAGE_COLUMNS}
+     FROM messages
+     WHERE channel = ?
+     ORDER BY id ASC`,
+    [channel],
+  );
 }
 
-export function postHumanMessage(input: {
+export async function recentMessages(channel: Channel, limit = 12): Promise<Message[]> {
+  const messages = await listMessages(channel);
+  return messages.slice(-limit);
+}
+
+export async function postHumanMessage(input: {
   channel: Channel;
   author: UserName;
   content: string;
-}): Message[] {
-  const db = getDb();
-  const insert = db.prepare(
+}): Promise<Message[]> {
+  const database = await db();
+  const inserted = await database.run(
     `INSERT INTO messages (channel, author, author_type, content, meta_json, created_at)
-     VALUES (@channel, @author, @author_type, @content, @meta_json, @created_at)`,
+     VALUES (?, ?, 'human', ?, NULL, ?)
+     RETURNING id`,
+    [input.channel, input.author, input.content, new Date().toISOString()],
   );
-  const read = db.prepare(
-    `SELECT id, channel, author, author_type, content, meta_json, created_at
-     FROM messages
-     WHERE id = ?`,
-  );
-
-  const save = db.transaction((channel: Channel, author: UserName, content: string) => {
-    const created: Message[] = [];
-    const human = insert.run({
-      channel,
-      author,
-      author_type: "human",
-      content,
-      meta_json: null,
-      created_at: new Date().toISOString(),
-    });
-    created.push(read.get(human.lastInsertRowid) as Message);
-
-    if (ECHO_MENTION.test(content)) {
-      const heard = content.replace(/@Echo\b/gi, "").replace(/\s+/g, " ").trim();
-      const echo = insert.run({
-        channel,
-        author: "Echo",
-        author_type: "agent",
-        content: heard.length > 0 ? heard : "Echo.",
-        meta_json: null,
-        created_at: new Date().toISOString(),
-      });
-      created.push(read.get(echo.lastInsertRowid) as Message);
-    }
-
-    return created;
-  });
-
-  return save(input.channel, input.author, input.content);
+  const message = await database.get<Message>(`SELECT ${MESSAGE_COLUMNS} FROM messages WHERE id = ?`, [inserted.id]);
+  return message ? [message] : [];
 }
 
-export function insertAgentMessage(input: {
+export async function insertAgentMessage(input: {
   channel: Channel;
   author: string;
   content: string;
   meta?: Record<string, unknown> | null;
-}): Message {
-  const db = getDb();
-  const inserted = db
-    .prepare(
-      `INSERT INTO messages (channel, author, author_type, content, meta_json, created_at)
-       VALUES (@channel, @author, 'agent', @content, @meta_json, @created_at)`,
-    )
-    .run({
-      channel: input.channel,
-      author: input.author,
-      content: input.content,
-      meta_json: input.meta ? JSON.stringify(input.meta) : null,
-      created_at: new Date().toISOString(),
-    });
-  return db
-    .prepare(
-      `SELECT id, channel, author, author_type, content, meta_json, created_at
-       FROM messages
-       WHERE id = ?`,
-    )
-    .get(inserted.lastInsertRowid) as Message;
+}): Promise<Message> {
+  const database = await db();
+  const inserted = await database.run(
+    `INSERT INTO messages (channel, author, author_type, content, meta_json, created_at)
+     VALUES (?, ?, 'agent', ?, ?, ?)
+     RETURNING id`,
+    [
+      input.channel,
+      input.author,
+      input.content,
+      input.meta ? JSON.stringify(input.meta) : null,
+      new Date().toISOString(),
+    ],
+  );
+  const message = await database.get<Message>(`SELECT ${MESSAGE_COLUMNS} FROM messages WHERE id = ?`, [inserted.id]);
+  if (!message) throw new Error("Não foi possível guardar a mensagem.");
+  return message;
 }
 
-export function readMessage(id: number): Message | null {
+export async function readMessage(id: number): Promise<Message | null> {
   if (!Number.isInteger(id) || id <= 0) return null;
-  const row = getDb()
-    .prepare(
-      `SELECT id, channel, author, author_type, content, meta_json, created_at
-       FROM messages
-       WHERE id = ?`,
-    )
-    .get(id) as Message | undefined;
+  const database = await db();
+  const row = await database.get<Message>(`SELECT ${MESSAGE_COLUMNS} FROM messages WHERE id = ?`, [id]);
   return row ?? null;
 }
 
-export function markNoteOfferProposed(messageId: number) {
+export async function markNoteOfferProposed(messageId: number) {
   if (!Number.isInteger(messageId) || messageId <= 0) return;
-  const db = getDb();
-  const row = db.prepare(`SELECT meta_json FROM messages WHERE id = ?`).get(messageId) as
-    | { meta_json: string | null }
-    | undefined;
+  const database = await db();
+  const row = await database.get<{ meta_json: string | null }>(`SELECT meta_json FROM messages WHERE id = ?`, [messageId]);
   if (!row?.meta_json) return;
   try {
     const meta = JSON.parse(row.meta_json) as { noteOffer?: { proposed?: boolean } };
     if (!meta.noteOffer || typeof meta.noteOffer !== "object") return;
     meta.noteOffer.proposed = true;
-    db.prepare(`UPDATE messages SET meta_json = ? WHERE id = ?`).run(JSON.stringify(meta), messageId);
+    await database.run(`UPDATE messages SET meta_json = ? WHERE id = ?`, [JSON.stringify(meta), messageId]);
   } catch {
     return;
   }
 }
 
 export function parsePostBody(body: unknown):
-  | { ok: true; channel: Channel; author: UserName; content: string }
+  | { ok: true; channel: Channel; content: string }
   | { ok: false; error: string } {
   if (!body || typeof body !== "object") {
     return { ok: false, error: "Falta o conteúdo da mensagem." };
@@ -129,15 +91,13 @@ export function parsePostBody(body: unknown):
 
   const record = body as Record<string, unknown>;
   const channel = typeof record.channel === "string" ? record.channel : "";
-  const author = typeof record.author === "string" ? record.author : "";
   const content = typeof record.content === "string" ? record.content.trim() : "";
 
   if (!isChannel(channel)) return { ok: false, error: "Canal desconhecido." };
-  if (!isUserName(author)) return { ok: false, error: "Quem fala não é reconhecido." };
   if (!content) return { ok: false, error: "Escreve uma mensagem antes de enviar." };
   if (content.length > 4000) {
     return { ok: false, error: "A mensagem é demasiado longa (4000 caracteres)." };
   }
 
-  return { ok: true, channel, author, content };
+  return { ok: true, channel, content };
 }

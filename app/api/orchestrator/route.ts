@@ -1,6 +1,9 @@
-import { isChannel, isUserName } from "@/lib/constants";
+import { currentActor, enterFirst } from "@/lib/actor";
+import { isChannel } from "@/lib/constants";
 import { mentionsOrchestrator, type SpecialistStreamEvent } from "@/lib/message";
 import { answerOrchestrator } from "@/lib/orchestrator";
+
+export const maxDuration = 300;
 
 export async function POST(request: Request) {
   let body: unknown;
@@ -16,13 +19,14 @@ export async function POST(request: Request) {
 
   const record = body as Record<string, unknown>;
   const channel = typeof record.channel === "string" ? record.channel : "";
-  const author = typeof record.author === "string" ? record.author : "";
   const content = typeof record.content === "string" ? record.content.trim() : "";
+  const continued = record.continued === true;
+  const author = await currentActor();
 
+  if (!author) return enterFirst();
   if (!isChannel(channel)) return Response.json({ error: "Canal desconhecido." }, { status: 400 });
-  if (!isUserName(author)) return Response.json({ error: "Quem fala não é reconhecido." }, { status: 400 });
   if (!content) return Response.json({ error: "Escreve uma mensagem antes de enviar." }, { status: 400 });
-  if (!mentionsOrchestrator(content)) {
+  if (!continued && !mentionsOrchestrator(content)) {
     return Response.json({ error: "O Orchestrator não foi mencionado." }, { status: 400 });
   }
 

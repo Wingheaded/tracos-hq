@@ -52,13 +52,13 @@ export function LeadsAdmin() {
         <p className="text-sm text-muted">Pesquisas do @Leads e o estado de cada empresa.</p>
         <a
           href="/api/leads?format=csv"
-          className="rounded-md border border-olive px-3 py-2 text-sm font-medium text-olive focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brass"
+          className="ti-btn ti-btn--ghost focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-graphite"
         >
           Exportar CSV
         </a>
       </div>
 
-      {error ? <p className="mt-3 text-sm text-olive">{error}</p> : null}
+      {error ? <p className="mt-3 text-sm ti-alert" role="alert">{error}</p> : null}
       {searches === null && !error ? <p className="mt-8 text-sm text-muted">A carregar leads…</p> : null}
       {searches && searches.length === 0 ? (
         <p className="mt-8 max-w-md text-sm leading-6 text-muted">Ainda não há pesquisas.</p>
@@ -105,7 +105,7 @@ export function LeadsAdmin() {
                               href={source.href}
                               target="_blank"
                               rel="noreferrer"
-                              className="text-olive underline-offset-2 hover:underline"
+                              className="text-graphite underline-offset-2 hover:underline"
                             >
                               {source.label}
                             </a>

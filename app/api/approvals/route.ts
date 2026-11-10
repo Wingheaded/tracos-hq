@@ -1,10 +1,15 @@
+import { currentActor, enterFirst } from "@/lib/actor";
 import { isApprovalType } from "@/lib/approval";
 import { listApprovals, proposeCrmWrite } from "@/lib/approvals";
-import { isChannel, isUserName, type Channel } from "@/lib/constants";
+import { isChannel, type Channel } from "@/lib/constants";
 import { markNoteOfferProposed } from "@/lib/messages";
+import { pipedriveWritesEnabled } from "@/lib/pipedrive";
 
 export async function GET() {
-  return Response.json({ approvals: listApprovals() }, { headers: { "Cache-Control": "no-store" } });
+  return Response.json(
+    { approvals: await listApprovals(), pipedriveWrites: pipedriveWritesEnabled() },
+    { headers: { "Cache-Control": "no-store" } },
+  );
 }
 
 export async function POST(request: Request) {
@@ -18,15 +23,14 @@ export async function POST(request: Request) {
   if (typeof record.type !== "string" || !isApprovalType(record.type)) {
     return Response.json({ error: "Escolhe uma nota, uma atividade ou uma lead." }, { status: 400 });
   }
-  if (typeof record.createdBy !== "string" || !isUserName(record.createdBy)) {
-    return Response.json({ error: "Escolhe quem propõe a aprovação." }, { status: 400 });
-  }
+  const createdBy = await currentActor();
+  if (!createdBy) return enterFirst();
   const reason = typeof record.reason === "string" ? record.reason : "";
   const channel: Channel = typeof record.channel === "string" && isChannel(record.channel) ? record.channel : "leads";
   const messageId = typeof record.messageId === "number" ? record.messageId : undefined;
 
   try {
-    const result = await proposeCrmWrite(record.type, record.payload, reason, record.createdBy, channel);
+    const result = await proposeCrmWrite(record.type, record.payload, reason, createdBy, channel);
     if (result.status === "duplicate") {
       return Response.json(
         {
@@ -40,7 +44,7 @@ export async function POST(request: Request) {
         { headers: { "Cache-Control": "no-store" } },
       );
     }
-    if (record.type === "note" && messageId) markNoteOfferProposed(messageId);
+    if (record.type === "note" && messageId) await markNoteOfferProposed(messageId);
     return Response.json({ approval: result.approval }, { status: 201, headers: { "Cache-Control": "no-store" } });
   } catch (error) {
     const message = error instanceof Error ? error.message : "Não foi possível propor a aprovação.";

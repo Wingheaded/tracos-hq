@@ -2,6 +2,8 @@ import { isChannel, isSpecialistName } from "@/lib/constants";
 import { mentionedSpecialists, type SpecialistStreamEvent } from "@/lib/message";
 import { answerSpecialist } from "@/lib/specialists";
 
+export const maxDuration = 300;
+
 export async function POST(request: Request) {
   let body: unknown;
   try {
@@ -18,11 +20,12 @@ export async function POST(request: Request) {
   const channel = typeof record.channel === "string" ? record.channel : "";
   const agent = typeof record.agent === "string" ? record.agent : "";
   const content = typeof record.content === "string" ? record.content.trim() : "";
+  const continued = record.continued === true;
 
   if (!isChannel(channel)) return Response.json({ error: "Canal desconhecido." }, { status: 400 });
   if (!isSpecialistName(agent)) return Response.json({ error: "Especialista desconhecido." }, { status: 400 });
   if (!content) return Response.json({ error: "Escreve uma mensagem antes de enviar." }, { status: 400 });
-  if (!mentionedSpecialists(content).includes(agent)) {
+  if (!continued && !mentionedSpecialists(content).includes(agent)) {
     return Response.json({ error: "Esse especialista não foi mencionado." }, { status: 400 });
   }
 

@@ -8,9 +8,10 @@ import { isTimeout } from "@/lib/timeout";
 import { insertAgentMessage, recentMessages } from "@/lib/messages";
 import type { Message } from "@/lib/message";
 import { searchPriceItems } from "@/lib/quotes";
+import { searchVertexCatalog } from "@/lib/vertex-search";
 
 export const PRICE_PRESENTATION_RULE = `Prices:
-indicative_price_range is the brand's indicative range. Present it as "gama indicativa da marca", never as the price of a specific product or collection. Only price_samples or audited database price_items are product prices. If a product has no price_sample or database price_item, do not attach the brand range to it.`;
+indicative_price_range is the brand's indicative range. Present it as "gama indicativa da marca", never as the price of a specific product or collection. Audited database price_items are the primary source for quotes; if a specific price appears in an official PDF price table excerpt from Vertex AI Search below, you may cite it explicitly with the PDF filename and page number (noting it comes from the brand's PDF price list). If a product has no price in SQL price_items, price_samples, or the PDF excerpts below, do not invent a price or attach the brand range to it.`;
 
 type Specialist = (typeof SPECIALISTS)[number];
 
@@ -84,6 +85,33 @@ async function matchingPriceTableBlock(specialist: Specialist, userQuestion: str
   }
 }
 
+async function matchingVertexPdfBlock(specialist: Specialist, userQuestion: string): Promise<string> {
+  if (!userQuestion.trim()) return "";
+  try {
+    const chunks = await searchVertexCatalog({
+      query: userQuestion,
+      segment: specialist.folder,
+      limit: 5,
+    });
+    if (chunks.length === 0) return "";
+    const formatted = chunks
+      .map((c, idx) => {
+        const meta = [c.brand, c.docType, c.filename].filter(Boolean).join(" | ");
+        const pages =
+          c.pageStart != null
+            ? c.pageEnd != null && c.pageEnd !== c.pageStart
+              ? `p.${c.pageStart}-${c.pageEnd}`
+              : `p.${c.pageStart}`
+            : "";
+        return `### Excerpt ${idx + 1}: ${meta}${pages ? ` (${pages})` : ""}\n${c.content}`;
+      })
+      .join("\n\n");
+    return `\n\n## Official Brand PDFs (Vertex AI Search — ${specialist.segmentPt})\nUse these excerpts from official catalogs, price tables, and technical sheets when answering. Always cite the PDF filename and page when quoting specs or prices from here:\n\n${formatted}`;
+  } catch {
+    return "";
+  }
+}
+
 async function systemPrompt(specialist: Specialist, catalogJson: string, userQuestion = "") {
   const templatePath = path.join(process.cwd(), "kit", "prompts", "specialist.md");
   const template = fs.readFileSync(templatePath, "utf8");
@@ -96,8 +124,11 @@ async function systemPrompt(specialist: Specialist, catalogJson: string, userQue
     .replaceAll("{{segment}}", specialist.segment)
     .replaceAll("{{human_owner}}", specialist.humanOwner)
     .replaceAll("{{catalog_json}}", catalogForPrompt(catalogJson.trim()));
-  const priceBlock = await matchingPriceTableBlock(specialist, userQuestion);
-  return `${body}${priceBlock}\n\n${PRICE_PRESENTATION_RULE}\n\n${REPLY_LANGUAGE_RULE}`;
+  const [priceBlock, pdfBlock] = await Promise.all([
+    matchingPriceTableBlock(specialist, userQuestion),
+    matchingVertexPdfBlock(specialist, userQuestion),
+  ]);
+  return `${body}${priceBlock}${pdfBlock}\n\n${PRICE_PRESENTATION_RULE}\n\n${REPLY_LANGUAGE_RULE}`;
 }
 
 async function emitText(text: string, onDelta: (text: string) => void) {

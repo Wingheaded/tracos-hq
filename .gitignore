@@ -58,3 +58,6 @@ scripts/.copy-tmp/
 graphify-out/.graphify_*
 graphify-out/cache/
 graphify-out/.needs_update
+
+# local PDF catalogs, price tables and technical docs for Vertex AI Search
+/kb-docs/

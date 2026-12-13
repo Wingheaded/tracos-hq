@@ -12,3 +12,4 @@ scripts/.copy-tmp
 *.tsbuildinfo
 next-env.d.ts
 *.pem
+kb-docs
